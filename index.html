@@ -324,6 +324,7 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
   background:linear-gradient(135deg,#f59e0b,#d97706);
   box-shadow:0 4px 20px rgba(245,158,11,0.4);
 }
+#panel-eanedit input[type=number]::-webkit-inner-spin-button,#panel-eanedit input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}#panel-eanedit input[type=number]{-moz-appearance:textfield}
 </style>
 </head>
 <body>
@@ -451,8 +452,11 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
         <input class="inp" type="number" id="ean-inp" placeholder="EAN (např. 8594043721012)" onkeydown="if(event.key==='Enter')handleEan()"/>
         <button onclick="handleEan()" style="padding:11px 16px;background:#6366f1;border:none;border-radius:10px;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap">Najít</button>
       </div>
-      <div style="font-size:11px;color:var(--muted);text-align:center">Data z Open Food Facts · zdarma · bez API klíče</div>
+      <div style="font-size:11px;color:var(--muted);text-align:center">Hledá se v tvých výrobcích, pak v Open Food Facts; chybějící údaje přečte Gemini z fotky tabulky na obalu</div>
+      <div id="ean-list"></div>
     </div>
+
+    <div id="panel-eanedit" style="display:none;flex-direction:column;gap:10px"></div>
 
     <div id="panel-saved" style="display:none;flex-direction:column;gap:10px">
       <div id="saved-view-list"></div>
@@ -1938,12 +1942,13 @@ function renderSlots(){ document.getElementById("slot-row").innerHTML=SLOTS.map(
 function setSlot(s){ activeSlot=s; renderSlots(); }
 function setMode(m){
   addMode=m;
-  ["ai","manual","ean","saved","foodeditor"].forEach(k=>{
+  ["ai","manual","ean","saved","foodeditor","eanedit"].forEach(k=>{
     const t=document.getElementById("tab-"+k), p=document.getElementById("panel-"+k);
     if(t)t.classList.toggle("active",k===m);
-    if(p)p.style.display=k===m?(["ean","saved","foodeditor"].includes(k)?"flex":"block"):"none";
+    if(p)p.style.display=k===m?(["ean","saved","foodeditor","eanedit"].includes(k)?"flex":"block"):"none";
   });
   if(m==="saved") renderSavedList();
+  if(m==="ean") renderEanList();
 }
 
 let editorIngredients = [];
@@ -2029,7 +2034,7 @@ async function forceUpload(){
         profile: Object.assign({}, profile, {_profileTs: profile._profileTs || Date.now()}),
         entries: {[TODAY()]: entries},
         history: hist,
-        receptar: ls("saved_foods",[]),
+        receptar: ls("saved_foods",[]), ...syncExtras(),
         aktivity: ls("act_log",[]),
         weight_log: ls("weight_log",[])
       })
@@ -2335,6 +2340,7 @@ async function doSync(){
       sv("act_log", mergedA);
     }
 
+    mergeUserFoods(serverData);
     if(serverData.receptar && serverData.receptar.length){
       const local = ls("saved_foods", []);
       const localMap = new Map(local.map(f => [f.jidlo, f]));
@@ -2356,7 +2362,7 @@ async function doSync(){
         profile: {...profile, _profileTs: profile._profileTs || Date.now()},
         entries: {[today]: entries},
         history: hist,
-        receptar: ls("saved_foods", []),
+        receptar: ls("saved_foods", []), ...syncExtras(),
         aktivity: ls("act_log", []),
         weight_log: ls("weight_log", [])
       })
@@ -2418,7 +2424,7 @@ async function pushProfile(){
   try {
     const r = await fetch(BACKEND_URL + "/sync", {
       method: "POST", headers: syncHeaders(),
-      body: JSON.stringify({ device_id: DEVICE_ID, username, profile, entries: {[TODAY()]: entries}, history: hist, receptar: ls("saved_foods",[]), aktivity: ls("act_log",[]), weight_log: ls("weight_log",[]) })
+      body: JSON.stringify({ device_id: DEVICE_ID, username, profile, entries: {[TODAY()]: entries}, history: hist, receptar: ls("saved_foods",[]), ...syncExtras(), aktivity: ls("act_log",[]), weight_log: ls("weight_log",[]) })
     });
     if(!r.ok) throw new Error("HTTP "+r.status);
     setSyncStatus("✅ Profil nahrán · váha: "+profile.vaha+"kg");
@@ -2438,6 +2444,7 @@ async function forceDownload(){
     clearTimeout(timeout);
     if(!r.ok) throw new Error("HTTP "+r.status);
     const serverData = await r.json();
+    mergeUserFoods(serverData);
     if(!serverData.profile || Object.keys(serverData.profile).length === 0){
       setToast("⚠️ Server nemá profil pro: " + username);
       setSyncStatus("⚠️ Profil nenalezen na serveru");
@@ -2549,33 +2556,233 @@ async function handleEan(){
   lookupBarcode(code);
 }
 
-async function lookupBarcode(code){
-  clearMsg();
+// ── Vlastní výrobky podle EAN · čtení tabulky z obalu · porovnání · opravy databáze ──
+const NUT_ROWS=[["kcal","Energie","kcal"],["b","Bílkoviny","g"],["s","Sacharidy","g"],["cukry","z toho cukry","g"],["t","Tuky","g"],["nas","z toho nasycené","g"],["vl","Vláknina","g"],["sul","Sůl","g"]];
+const escH=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function eanDB(){ return ls("ean_db",{}); }
+function dbUpravy(){ return ls("db_upravy",{}); }
+function syncExtras(){ return {produkty:Object.values(eanDB()), db_upravy:Object.values(dbUpravy())}; }
+function prodKey(p){ return dbKey(p.jidlo)+"#"+p.ean; }   // nikdy nepřepíše obecnou položku db.json
+function prodEntry(p){ const m={...(p.m||{})}; return [p.jidlo,p.kcal||0,p.b||0,p.s||0,p.t||0,p.vl||0,"moje",Object.keys(m).length?m:undefined]; }
+function applyUserFoods(){
+  Object.values(dbUpravy()).forEach(u=>{ if(!u||!u.key) return; if(u._del){ if(u.orig) FOOD_DB[u.key]=u.orig; } else if(Array.isArray(u.e)) FOOD_DB[u.key]=u.e; });
+  Object.values(eanDB()).forEach(p=>{ if(!p||!p.jidlo) return; if(p._del) delete FOOD_DB[prodKey(p)]; else FOOD_DB[prodKey(p)]=prodEntry(p); });
+}
+function mergeUserFoods(sd){
+  if(!sd) return;
+  const mg=(key,list,idf)=>{ if(!Array.isArray(list)||!list.length) return; const loc=ls(key,{}); list.forEach(x=>{ const id=x&&idf(x); if(!id) return; if(!loc[id]||(x._t||0)>(loc[id]._t||0)) loc[id]=x; }); sv(key,loc); };
+  mg("ean_db",sd.produkty,x=>x.ean); mg("db_upravy",sd.db_upravy,x=>x.key);
+  applyUserFoods();
+}
+
+let _ean=null;
+async function fetchOff(code){
   try{
-    showErr("Hledám produkt…");
-    const r=await fetch(`https://world.openfoodfacts.org/api/v0/product/${code}.json`);
+    const r=await fetch(`https://world.openfoodfacts.org/api/v0/product/${encodeURIComponent(code)}.json`);
     const d=await r.json();
-    if(d.status!==1||!d.product){showErr("Produkt nenalezen (EAN: "+code+")");return;}
-    const p=d.product; const n=p.nutriments||{};
-    const kcal=Math.round(n["energy-kcal_100g"]||n["energy_100g"]/4.184||0);
-    const b=parseFloat((n.proteins_100g||0).toFixed(1));
-    const s=parseFloat((n.carbohydrates_100g||0).toFixed(1));
-    const t=parseFloat((n.fat_100g||0).toFixed(1));
-    const vl=parseFloat((n.fiber_100g||0).toFixed(1));
-    const name=p.product_name||p.product_name_cs||p.product_name_en||"Produkt "+code;
-    const servingG=parseFloat(p.serving_quantity)||100;
-    clearMsg();
-    _currentManualEntry=[name,kcal,b,s,t,vl,"off",offMicro(n)];
-    document.getElementById("m-name").value=name;
-    document.getElementById("m-kcal").value=Math.round(kcal*servingG/100);
-    document.getElementById("m-g").value=servingG;
-    document.getElementById("m-b").value=(b*servingG/100).toFixed(1);
-    document.getElementById("m-s").value=(s*servingG/100).toFixed(1);
-    document.getElementById("m-t").value=(t*servingG/100).toFixed(1);
-    document.getElementById("m-vl").value=(vl*servingG/100).toFixed(1);
-    setMode("manual");
-    showOk("✓ "+name+" načteno z Open Food Facts");
-  }catch(e){showErr("Chyba: "+e.message);}
+    if(d.status!==1||!d.product) return {status:"nenalezeno",off:null};
+    const p=d.product, n=p.nutriments||{};
+    const num=k=>{ const v=parseFloat(n[k]); return isNaN(v)?null:v; };
+    let kcal=num("energy-kcal_100g"); if(kcal==null){ const kj=num("energy-kj_100g")??num("energy_100g"); if(kj!=null) kcal=Math.round(kj/4.184); }
+    const m=offMicro(n)||{};
+    const off={jidlo:(p.product_name_cs||p.product_name||p.product_name_en||"").trim(), brand:(p.brands||"").split(",")[0].trim(),
+      porce_g:parseFloat(p.serving_quantity)||null, kcal, b:num("proteins_100g"), s:num("carbohydrates_100g"), t:num("fat_100g"), vl:num("fiber_100g"),
+      cukry:m.cukry??null, nas:m.nas??null, sul:m.sul??null, m};
+    const complete=["kcal","b","s","t"].every(k=>off[k]!=null);
+    return {status:complete?"ok":"neúplné",off};
+  }catch(e){ return {status:"offline",off:null}; }
+}
+
+async function lookupBarcode(code){
+  clearMsg(); code=String(code||"").trim(); if(!code) return;
+  const mine=eanDB()[code];
+  if(mine && !mine._del){ useProduct(mine,true); return; }
+  _ean={code,mine:null,off:null,label:null,offStatus:"…",name:"",porce:"",vals:null,dbIdx:0};
+  showErr("Hledám v Open Food Facts…");
+  const {status,off}=await fetchOff(code);
+  clearMsg(); _ean.off=off; _ean.offStatus=status;
+  openEanEdit();
+}
+function editProduct(code){
+  const mine=eanDB()[code]; if(!mine) return;
+  _ean={code,mine,off:null,label:null,offStatus:"…",name:mine.jidlo,porce:mine.porce_g||"",vals:null,dbIdx:0};
+  openEanEdit();
+  fetchOff(code).then(({status,off})=>{ if(!_ean||_ean.code!==code) return; _ean.off=off; _ean.offStatus=status; if(addMode==="eanedit") renderEanEdit(); });
+}
+function useProduct(p,fromSaved){
+  const e=prodEntry(p); setMode("manual");
+  const nm=document.getElementById("m-name"); if(nm) nm.value=p.jidlo;
+  const g=p.porce_g||100; const gi=document.getElementById("m-g"); if(gi) gi.value=g;
+  fillManualFromEntry(e,g); _currentManualEntry=e;
+  const info=document.getElementById("m-autofill-info");
+  if(info){ info.innerHTML=`${fromSaved?"✓ Tvůj uložený výrobek":"✓ Výrobek uložen"} · EAN ${escH(p.ean)} <button onclick="editProduct('${escH(p.ean)}')" style="margin-left:6px;padding:3px 8px;border-radius:6px;border:1px solid #16a34a;background:transparent;color:#16a34a;font-size:11px;font-weight:700;cursor:pointer">✏️ Upravit / porovnat</button>`; info.style.display="block"; }
+}
+
+function dbCands(){
+  const n=(_ean&&_ean.name||"").trim(); if(!n) return [];
+  if(_ean._candFor===n) return _ean._cands;
+  const words=n.split(/\s+/); let out=[];
+  for(let k=words.length;k>=1&&out.length<5;k--){
+    searchDB(words.slice(0,k).join(" "),8).forEach(e=>{ if(e[6]!=="moje" && out.length<5 && !out.some(o=>o[0]===e[0])) out.push(e); });
+  }
+  _ean._candFor=n; _ean._cands=out; _ean.dbIdx=0; return out;
+}
+function entObj(e){ if(!e) return null; const m=e[7]||{}; return {jidlo:e[0],kcal:e[1],b:e[2],s:e[3],t:e[4],vl:e[5],cukry:m.cukry??null,nas:m.nas??null,sul:m.sul??null}; }
+function eeCols(){
+  const e=_ean, c=[];
+  if(e.mine) c.push(["mine","Uloženo",e.mine]);
+  if(e.off) c.push(["off","OFF",e.off]);
+  if(e.label) c.push(["label","Obal",e.label]);
+  const d=dbCands()[e.dbIdx]; if(d) c.push(["db","Datab.",entObj(d)]);
+  return c;
+}
+function eeDefaults(){
+  const e=_ean, v={};
+  NUT_ROWS.forEach(([k])=>{ for(const s of [e.label,e.mine,e.off]){ if(s&&s[k]!=null){ v[k]=s[k]; break; } } if(v[k]===undefined) v[k]=null; });
+  return v;
+}
+function openEanEdit(){
+  const e=_ean;
+  if(!e.name) e.name=(e.mine&&e.mine.jidlo)||(e.off&&[e.off.jidlo,e.off.brand&&!e.off.jidlo.toLowerCase().includes(e.off.brand.toLowerCase())?e.off.brand:""].filter(Boolean).join(" "))||"";
+  if(!e.porce) e.porce=(e.mine&&e.mine.porce_g)||(e.off&&e.off.porce_g)||"";
+  if(!e.vals) e.vals=eeDefaults();
+  setMode("eanedit"); renderEanEdit();
+}
+const eeFmt=(k,v)=>v==null?"–":(k==="kcal"?String(Math.round(v)):(Math.round(v*100)/100).toString().replace(".",","));
+function eeDiff(k,a,b){ if(a==null||b==null) return false; const tol=Math.max(Math.abs(Math.max(a,b))*0.10, k==="kcal"?5:(k==="sul"?0.1:0.5)); return Math.abs(a-b)>tol; }
+function eeStatus(msg,err){ const el=document.getElementById("ee-status"); if(!el) return; el.textContent=msg||""; el.style.display=msg?"block":"none"; el.style.color=err?"#ef4444":"var(--muted)"; }
+function eeEnergyCheck(){
+  const v=_ean.vals; if(v.kcal==null||v.b==null||v.s==null||v.t==null) return "";
+  const calc=4*v.b+4*v.s+9*v.t+2*(v.vl||0); if(!calc) return "";
+  const dev=Math.abs(calc-v.kcal)/Math.max(v.kcal,1);
+  return dev>0.12 ? `⚠️ Z maker vychází ${Math.round(calc)} kcal, zadáno ${Math.round(v.kcal)} kcal – zkontroluj hodnoty.` : "";
+}
+function renderEanEdit(){
+  const el=document.getElementById("panel-eanedit"); if(!el||!_ean) return;
+  const e=_ean, cols=eeCols(), cands=dbCands(), dsel=cands[e.dbIdx];
+  const chip=(t,ok)=>`<span style="font-size:11px;padding:2px 7px;border-radius:6px;background:${ok?"rgba(22,163,74,.15)":"var(--surface)"};color:${ok?"#16a34a":"var(--muted)"}">${t}</span>`;
+  const th=`<th style="text-align:left;padding:4px 2px;font-size:11px;color:var(--muted);font-weight:600">na 100 g</th>`+
+    cols.map(([id,l])=>`<th style="padding:4px 2px;font-size:11px;font-weight:700"><button onclick="eeTakeAll('${id}')" title="Převzít vše" style="background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:11px;font-weight:700;padding:3px 5px;cursor:pointer">${l} ⤵</button></th>`).join("")+
+    `<th style="padding:4px 2px;font-size:11px;color:#6366f1">Hodnota</th>`;
+  const rows=NUT_ROWS.map(([k,l,u])=>`<tr style="border-top:1px solid var(--border)">
+    <td style="padding:5px 2px;font-size:12px;${k==="cukry"||k==="nas"?"padding-left:10px;color:var(--muted)":"font-weight:600"}">${l}<span style="color:var(--muted);font-weight:400"> ${u}</span></td>
+    ${cols.map(([id,,o])=>`<td data-ee="${k}" data-v="${o[k]==null?"":o[k]}" onclick="eeTake('${id}','${k}')" style="padding:5px 2px;text-align:center;font-size:12px;cursor:pointer;border-radius:6px">${eeFmt(k,o[k])}</td>`).join("")}
+    <td style="padding:3px 0;width:64px"><input id="ee-v-${k}" type="number" inputmode="decimal" step="any" value="${e.vals[k]==null?"":e.vals[k]}" oninput="eeSet('${k}',this.value)" style="width:62px;padding:6px 4px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;text-align:right"/></td></tr>`).join("");
+  const offTxt={ok:"OFF ✓","neúplné":"OFF neúplné",nenalezeno:"OFF nenalezeno",offline:"OFF nedostupné","…":"OFF…"}[e.offStatus]||"OFF";
+  el.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <span style="font-weight:700;font-size:15px">${e.mine?"Upravit výrobek":"Nový výrobek"}</span>
+      <span style="font-size:11px;color:var(--muted);font-family:monospace">EAN ${escH(e.code)}</span>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${e.mine?chip("Uloženo ✓",true):""}${chip(offTxt,e.offStatus==="ok")}${chip(e.label?"Obal ✓":"Obal –",!!e.label)}</div>
+    <input class="inp" id="ee-name" placeholder="Název výrobku (např. Jogurt bílý Olma)" value="${escH(e.name)}" onchange="eeName(this.value)"/>
+    <div style="display:flex;gap:8px;align-items:center">
+      <label style="font-size:12px;color:var(--muted);white-space:nowrap">Obvyklá porce (g/ml):</label>
+      <input class="inp" id="ee-porce" type="number" inputmode="decimal" placeholder="100" value="${escH(e.porce)}" oninput="_ean.porce=this.value" style="width:90px"/>
+    </div>
+    <input type="file" id="ee-photo" accept="image/*" capture="environment" style="display:none" onchange="eeLabelPhoto(this)"/>
+    <button onclick="document.getElementById('ee-photo').click()" style="padding:12px;background:var(--surface);border:2px solid #a5b4fc;border-radius:12px;color:#6366f1;font-weight:700;font-size:14px;cursor:pointer">📷 ${e.label?"Znovu vyfotit":"Vyfotit"} nutriční tabulku z obalu</button>
+    <div id="ee-status" style="display:none;font-size:12px"></div>
+    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr>${th}</tr></thead><tbody>${rows}</tbody></table></div>
+    <div style="font-size:11px;color:var(--muted)">Klepnutím na číslo nebo na záhlaví sloupce hodnotu převezmeš. <span style="background:rgba(245,158,11,.3);padding:0 4px;border-radius:4px">Žlutě</span> = rozdíl nad 10 % od zvolené hodnoty.</div>
+    <div id="ee-echeck" style="font-size:12px;color:#f59e0b">${eeEnergyCheck()}</div>
+    ${cands.length?`<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px">
+      <label style="font-size:12px;color:var(--muted)">Porovnat s položkou databáze:</label>
+      <select class="inp" onchange="_ean.dbIdx=+this.value;renderEanEdit()" style="font-size:13px">${cands.map((c,i)=>`<option value="${i}" ${i===e.dbIdx?"selected":""}>${escH(c[0])} · ${Math.round(c[1])} kcal</option>`).join("")}</select>
+      <label style="font-size:12px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="ee-dbfix" ${e.dbFix?"checked":""} onchange="_ean.dbFix=this.checked"/> Přepsat i tuto položku databáze hodnotami výše</label>
+    </div>`:""}
+    <button class="btn-pri" onclick="eeSave()">💾 Uložit výrobek a použít</button>
+    <div style="display:flex;gap:8px">
+      <button onclick="setMode('ean')" style="flex:1;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--muted);font-weight:600;cursor:pointer">Zrušit</button>
+      ${e.mine?`<button onclick="eeDelete()" style="flex:1;padding:10px;background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;color:#ef4444;font-weight:600;cursor:pointer">🗑 Smazat výrobek</button>`:""}
+    </div>`;
+  eeHighlight();
+}
+function eeHighlight(){
+  document.querySelectorAll("#panel-eanedit [data-ee]").forEach(td=>{
+    const k=td.dataset.ee, a=td.dataset.v===""?null:parseFloat(td.dataset.v), b=_ean.vals[k];
+    td.style.background=eeDiff(k,a,b)?"rgba(245,158,11,.3)":(a!=null&&b!=null&&Math.abs(a-b)<1e-9?"rgba(99,102,241,.15)":"");
+  });
+  const ec=document.getElementById("ee-echeck"); if(ec) ec.textContent=eeEnergyCheck();
+}
+function eeSet(k,val){ const x=parseFloat(String(val).replace(",",".")); _ean.vals[k]=isNaN(x)?null:x; eeHighlight(); }
+function eeSrc(id){ const c=eeCols().find(c=>c[0]===id); return c?c[2]:null; }
+function eeTake(id,k){ const o=eeSrc(id); if(!o||o[k]==null) return; _ean.vals[k]=o[k]; const inp=document.getElementById("ee-v-"+k); if(inp) inp.value=o[k]; eeHighlight(); }
+function eeTakeAll(id){ const o=eeSrc(id); if(!o) return; NUT_ROWS.forEach(([k])=>{ if(o[k]!=null) _ean.vals[k]=o[k]; }); if(id!=="db"&&o.jidlo&&!_ean.name) _ean.name=o.jidlo; renderEanEdit(); }
+function eeName(v){ _ean.name=v.trim(); renderEanEdit(); }
+
+const LABEL_PROMPT=`Na fotce je výživová tabulka z obalu potraviny. Opiš hodnoty ze sloupce NA 100 g (nebo 100 ml), ne na porci. Odpověz POUZE tímto JSON bez dalšího textu:
+{"jidlo":"","kcal":null,"kj":null,"b":null,"s":null,"cukry":null,"t":null,"nas":null,"vl":null,"sul":null,"porce_g":null}
+kcal = energie v kcal, kj = energie v kJ, b = bílkoviny, s = sacharidy, cukry = z toho cukry, t = tuky, nas = z toho nasycené mastné kyseliny, vl = vláknina, sul = sůl v gramech. Čísla s desetinnou tečkou. Co na obalu není nebo nejde přečíst, nech null – nic neodhaduj. jidlo = název výrobku, jen pokud je na fotce vidět. porce_g = velikost porce v gramech, jen pokud je uvedena.`;
+function imgToB64(file,max=1600){
+  return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onerror=rej; fr.onload=()=>{ const img=new Image(); img.onerror=rej; img.onload=()=>{
+    const r=Math.min(1,max/Math.max(img.width,img.height)); const c=document.createElement("canvas"); c.width=Math.round(img.width*r); c.height=Math.round(img.height*r);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height); res(c.toDataURL("image/jpeg",0.88).split(",")[1]); }; img.src=fr.result; }; fr.readAsDataURL(file); });
+}
+async function eeLabelPhoto(inp){
+  const f=inp.files&&inp.files[0]; inp.value=""; if(!f) return;
+  const key=profile.geminiKey; if(!key){ eeStatus("Chybí Gemini klíč (Profil → 🔑 API).",true); return; }
+  eeStatus("⏳ Čtu tabulku z obalu…");
+  try{
+    const b64=await imgToB64(f);
+    const d=await callGemini(key,LABEL_PROMPT,b64,"image/jpeg");
+    const raw=gemText(d).replace(/```json|```/g,"").trim();
+    const j=JSON.parse(raw.slice(raw.indexOf("{"),raw.lastIndexOf("}")+1));
+    const num=v=>{ if(v==null||v==="") return null; const x=parseFloat(String(v).replace(",",".")); return isNaN(x)?null:x; };
+    const L={}; NUT_ROWS.forEach(([k])=>L[k]=num(j[k]));
+    if(L.kcal==null&&num(j.kj)!=null) L.kcal=Math.round(num(j.kj)/4.184);
+    if(L.kcal==null&&L.b==null&&L.t==null) throw new Error("Tabulku se nepodařilo přečíst – vyfoť ji zblízka a rovně.");
+    _ean.label=L;
+    if(j.jidlo&&!_ean.name) _ean.name=String(j.jidlo).trim();
+    if(num(j.porce_g)&&!_ean.porce) _ean.porce=num(j.porce_g);
+    NUT_ROWS.forEach(([k])=>{ if(L[k]!=null) _ean.vals[k]=L[k]; });
+    renderEanEdit(); eeStatus("✓ Hodnoty z obalu převzaty – zkontroluj je s obalem.");
+  }catch(e){ eeStatus("❌ "+(e&&e.message||e),true); }
+}
+function eeSave(){
+  const e=_ean, v=e.vals;
+  const name=(document.getElementById("ee-name")?.value||"").trim(); if(!name){ eeStatus("Zadej název výrobku.",true); return; }
+  if(v.kcal==null){ eeStatus("Chybí energie (kcal).",true); return; }
+  const porce=parseFloat(document.getElementById("ee-porce")?.value)||null;
+  const m={...((e.mine&&e.mine.m)||{}),...((e.off&&e.off.m)||{})};
+  ["cukry","nas","sul"].forEach(k=>{ if(v[k]!=null) m[k]=v[k]; else delete m[k]; });
+  const zdroj=e.label?"obal":(e.off?"OFF":(e.mine&&e.mine.zdroj)||"ručně");
+  const db=eanDB();
+  if(e.mine && e.mine.jidlo!==name) delete FOOD_DB[prodKey(e.mine)];
+  const p={ean:e.code,jidlo:name,porce_g:porce,kcal:v.kcal,b:v.b||0,s:v.s||0,t:v.t||0,vl:v.vl||0,m,zdroj,_t:Date.now()};
+  db[e.code]=p; sv("ean_db",db);
+  const d=dbCands()[e.dbIdx];
+  if(e.dbFix && d){
+    const key=dbKey(d[0]), up=dbUpravy(), orig=(up[key]&&up[key].orig)||FOOD_DB[key]||d;
+    const om={...(orig[7]||{})}; ["cukry","nas","sul"].forEach(k=>{ if(v[k]!=null) om[k]=v[k]; });
+    up[key]={key,e:[orig[0],v.kcal,v.b||0,v.s||0,v.t||0,v.vl||0,"moje",om],orig,ean:e.code,_t:Date.now()};
+    sv("db_upravy",up);
+  }
+  applyUserFoods(); markDirty(); scheduleSync();
+  useProduct(p,false); showOk(name+" uloženo pod EAN "+e.code+(e.dbFix&&d?" · opraveno i v databázi":""));
+}
+function eeDelete(){
+  const e=_ean; if(!e||!e.mine) return; if(!confirm("Smazat uložený výrobek „"+e.mine.jidlo+"“?")) return;
+  const db=eanDB(); delete FOOD_DB[prodKey(db[e.code]||e.mine)]; db[e.code]={...db[e.code],_del:true,_t:Date.now()}; sv("ean_db",db);
+  markDirty(); scheduleSync(); setMode("ean"); setToast("🗑 Výrobek smazán");
+}
+function restoreDbItem(key){
+  const up=dbUpravy(); const u=up[key]; if(!u) return; up[key]={...u,_del:true,_t:Date.now()}; sv("db_upravy",up);
+  if(u.orig) FOOD_DB[key]=u.orig; markDirty(); scheduleSync(); renderEanList(); setToast("↺ Původní hodnoty obnoveny");
+}
+function renderEanList(){
+  const el=document.getElementById("ean-list"); if(!el) return;
+  const prods=Object.values(eanDB()).filter(p=>p&&!p._del).sort((a,b)=>(b._t||0)-(a._t||0));
+  const ups=Object.values(dbUpravy()).filter(u=>u&&!u._del);
+  if(!prods.length&&!ups.length){ el.innerHTML=""; return; }
+  el.innerHTML=(prods.length?`<div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.05em;margin:6px 0">MOJE VÝROBKY (${prods.length})</div>`+
+    prods.map(p=>`<div style="display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:6px">
+      <div style="flex:1;min-width:0" onclick="useProduct(eanDB()['${escH(p.ean)}'],true)"><div style="font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escH(p.jidlo)}</div>
+      <div style="font-size:11px;color:var(--muted)">${Math.round(p.kcal)} kcal/100 g · ${escH(p.zdroj||"")} · ${escH(p.ean)}</div></div>
+      <button onclick="editProduct('${escH(p.ean)}')" style="background:transparent;border:1px solid var(--border);border-radius:8px;padding:6px 8px;cursor:pointer;color:var(--text)">✏️</button></div>`).join(""):"")+
+    (ups.length?`<div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.05em;margin:10px 0 6px">OPRAVY DATABÁZE (${ups.length})</div>`+
+    ups.map(u=>`<div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:4px 2px"><span style="flex:1">${escH(u.e[0])}: ${Math.round(u.orig?u.orig[1]:0)} → <b>${Math.round(u.e[1])}</b> kcal</span>
+      <button onclick="restoreDbItem('${escH(u.key)}')" style="background:transparent;border:1px solid var(--border);border-radius:8px;padding:4px 8px;cursor:pointer;color:var(--muted);font-size:11px">↺ Původní</button></div>`).join(""):"");
 }
 
 // ── AUTO-ROLLOVER: přesuň stará jídla do historie automaticky ────────────────
@@ -2635,7 +2842,7 @@ function checkDayChange(){
 }
 setInterval(checkDayChange, 60000);
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) checkDayChange(); });
-loadFoodDB().then(()=>{ render(); return doSync(); }).catch(err=>{console.error(err);render();});
+loadFoodDB().then(()=>{ applyUserFoods(); render(); return doSync(); }).catch(err=>{console.error(err);render();});
 if(profile.notifEnabled) scheduleNotification();
 
 // ── Auto-sync ─────────────────────────────────────────────────────────────────
@@ -2648,7 +2855,8 @@ function _stateHash(){
   const h = Object.keys(hist).length;
   const w = ls("weight_log",[]).length;
   const a = ls("act_log",[]).length;
-  return e+"|"+p+"|"+h+"|"+w+"|"+a;
+  const u = Object.values(ls("ean_db",{})).concat(Object.values(ls("db_upravy",{}))).reduce((x,y)=>Math.max(x,(y&&y._t)||0),0);
+  return e+"|"+p+"|"+h+"|"+w+"|"+a+"|"+u;
 }
 
 function markDirty(){ _dirty = true; }
