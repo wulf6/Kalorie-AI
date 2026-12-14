@@ -612,6 +612,8 @@ function parseCSVtoDB(text){
 }
 
 const SLOTS = ["Snídaně","Svačina","Oběd","Svačina 2","Večeře","Druhá večeře"];
+const SLOT_LABEL = {"Svačina":"Dopolední svačina","Svačina 2":"Odpolední svačina"};
+const slotLabel = s => SLOT_LABEL[s] || s;
 const GEMINI_PROMPT = `Odpověz POUZE tímto JSON formátem bez jakéhokoli dalšího textu nebo markdown:
 {"jidlo":"Název česky","porce_g":100,"kcal":100,"b":10,"s":10,"t":5,"vl":2}
 Doplň reálné hodnoty pro zadané jídlo. Vždy vrať validní JSON.`;
@@ -831,7 +833,7 @@ function render(){
         <div style="font-weight:700;font-size:13px;margin-bottom:10px;color:var(--muted)">ULOŽIT DO JÍDELNÍČKU</div>
         <input id="rec-final-name" class="inp" placeholder="Název jídla (Guláš, Smoothie…)" style="margin-bottom:8px" value="${editId?entries.find(e=>e.id===editId)?.jidlo||"":""}"/>
         <select id="rec-meal-sel" class="inp" style="margin-bottom:12px">
-          ${SLOTS.map(s=>`<option value="${s}" ${s===activeSlot?"selected":""}>${s}</option>`).join("")}
+          ${SLOTS.map(s=>`<option value="${s}" ${s===activeSlot?"selected":""}>${slotLabel(s)}</option>`).join("")}
         </select>
         <button onclick="saveRecipe()" style="width:100%;padding:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;color:#fff;font-weight:700;font-size:14px;cursor:pointer">
           ${editId?"💾 Uložit změny":"✅ Přidat do jídelníčku"}
@@ -893,17 +895,17 @@ function render(){
         ${tipHTML}${ydItems.map((e,i)=>`<button class="quick-btn" onclick="repeatYesterday(${i})">🔁 <span>${e.jidlo}<br><span class="quick-sub">${Math.round(e.kcal||0)} kcal · včera</span></span></button>`).join("")}</div>
       ${tip?`<div style="text-align:right;margin:-8px 0 10px"><button class="link-btn" onclick="toggleExpand('tips')">${expanded.has("tips")?"skrýt další tipy":"další tipy na doplnění maker"}</button></div>`:""}`;
     // jídla podle chodů
-    const mainSlots=["Snídaně","Oběd","Večeře"];
-    const mealCards = bySlot.filter(({slot,items})=>items.some(e=>!(e.isWater&&!e.kcal))||mainSlots.includes(slot)).map(({slot,items})=>{
+    const mainSlots=["Snídaně","Svačina","Oběd","Svačina 2","Večeře"];
+    const mealCards = bySlot.filter(({slot,items})=>items.length||mainSlots.includes(slot)).map(({slot,items})=>{
       const k=Math.round(items.reduce((a,e)=>a+(e.kcal||0),0));
-      const shown=items.filter(e=>!(e.isWater&&!e.kcal));
+      const shown=items;
       const mb=items.reduce((a,e)=>a+(e.b||0),0), ms=items.reduce((a,e)=>a+(e.s||0),0), mt=items.reduce((a,e)=>a+(e.t||0),0);
       const row=e=>{
         if(expanded.has(e.id)) return entryHTML(e);
         const liq=e.isWater||isLiquid(e.jidlo);
         return `<div class="entry-row" onclick="toggleExpand(${e.id})">
           <div style="flex:1;min-width:0">
-            <div class="item-name">${e.jidlo}</div>
+            <div class="item-name">${liq?"💧 ":""}${e.jidlo}</div>
             <div class="item-meta">${e.porce_g} ${liq?"ml":"g"}${(e.b||e.s||e.t)?` · B ${Math.round(e.b||0)} · S ${Math.round(e.s||0)} · T ${Math.round(e.t||0)}`:""}</div>
           </div>
           <div class="item-kcal">${Math.round(e.kcal||0)} kcal</div>
@@ -919,38 +921,17 @@ function render(){
           <button class="meal-toggle" onclick="toggleExpand('mc_${slot}')">
             <span class="meal-emoji">${emoji}</span>
             <span style="min-width:0">
-              <span class="meal-title-line"><span class="meal-name">${slot}</span>${shown.length?`<span class="meal-count">${shown.length}</span>`:""}<span class="meal-chev">${closed?"▸":"▾"}</span></span>
+              <span class="meal-title-line"><span class="meal-name">${slotLabel(slot)}</span>${shown.length?`<span class="meal-count">${shown.length}</span>`:""}<span class="meal-chev">${closed?"▸":"▾"}</span></span>
               <span class="meal-sub">${shown.length?k.toLocaleString("cs-CZ")+" kcal":"Doporučeno "+rec}</span>
             </span>
           </button>
-          <button class="plus-btn" onclick="openAddFor('${slot}')" aria-label="Přidat do ${slot}">+</button>
+          <button class="plus-btn" onclick="openAddFor('${slot}')" aria-label="Přidat do ${slotLabel(slot)}">+</button>
         </div>
         ${closed?"":`<div class="meal-body">
           ${shown.length?shown.map(row).join("")+`<div class="meal-sum"><span>Součet chodu</span><span><b style="color:#06b6d4">B ${Math.round(mb)} g</b> <b style="color:#f59e0b">S ${Math.round(ms)} g</b> <b style="color:#f43f5e">T ${Math.round(mt)} g</b></span></div>`:`<div class="meal-empty">Zatím žádné položky · doporučeno ${rec}</div>`}
         </div>`}
       </div>`;
     }).join("");
-    // pití bez kalorií – vlastní karta, aby šlo smazat
-    const drinks=entries.filter(e=>!e._del&&e.isWater&&!e.kcal);
-    const drinksClosed=expanded.has("mc_piti");
-    const drinkCard = drinks.length ? `<div class="meal-card">
-      <div class="meal-head">
-        <button class="meal-toggle" onclick="toggleExpand('mc_piti')">
-          <span class="meal-emoji">💧</span>
-          <span style="min-width:0">
-            <span class="meal-title-line"><span class="meal-name">Pití</span><span class="meal-count">${drinks.length}</span><span class="meal-chev">${drinksClosed?"▸":"▾"}</span></span>
-            <span class="meal-sub">${Math.round(drinks.reduce((a,e)=>a+(e.porce_g||0),0)).toLocaleString("cs-CZ")} ml bez kalorií</span>
-          </span>
-        </button>
-        <button class="plus-btn" onclick="openAddDrink()" aria-label="Přidat nápoj">+</button>
-      </div>
-      ${drinksClosed?"":`<div class="meal-body">${drinks.map(e=>`<div class="entry-row">
-          <div style="flex:1;min-width:0"><div class="item-name">${e.jidlo}</div><div class="item-meta">${e.porce_g} ml · ${e.slot}</div></div>
-          <div class="item-kcal">0 kcal</div>
-          <button class="del-btn" onclick="event.stopPropagation();removeEntry(${e.id})" aria-label="Smazat ${e.jidlo}">✕</button>
-        </div>`).join("")}</div>`}
-    </div>` : "";
-
     html += `<div style="max-width:640px;margin:0 auto;padding:6px 14px 14px">
       <div class="week-strip">
         ${week.map(w=>{
@@ -1039,7 +1020,6 @@ function render(){
 
 
       ${mealCards}
-      ${drinkCard}
 
       ${entries.filter(e=>!e._del).length>0?`<div style="display:flex;gap:8px;margin-top:10px">
         <button onclick="showDailyReport()" class="ghost-btn">📋 Report dne</button>
@@ -1461,7 +1441,7 @@ function render(){
     const act=(ic,l,fn)=>`<button class="plus-item" onclick="togglePlus();${fn}"><span class="plus-ic">${ic}</span><span>${l}</span></button>`;
     html += `<div class="plus-overlay" onclick="if(event.target===this)togglePlus()">
       <div class="plus-sheet">
-        <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Přidat do: <b style="color:var(--text)">${slotByTime()}</b></div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Přidat do: <b style="color:var(--text)">${slotLabel(slotByTime())}</b></div>
         <div class="plus-grid">
           ${act("📸","Foto / AI","openAddFor(slotByTime(),'ai')")}
           ${act("✏️","Jídlo","openAddFor(slotByTime(),'manual')")}
@@ -1505,7 +1485,7 @@ function entryHTML(e){ if(e._del) return "";
       ${icon?`<span style="font-size:15px">${icon}</span>`:""}
       <div style="flex:1;min-width:0">
         <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e.jidlo}</div>
-        <div style="font-size:11px;color:var(--muted)">${e.porce_g}${(e.isWater||isLiquid(e.jidlo))?"ml":"g"} · ${e.slot}</div>
+        <div style="font-size:11px;color:var(--muted)">${e.porce_g}${(e.isWater||isLiquid(e.jidlo))?"ml":"g"} · ${slotLabel(e.slot)}</div>
         ${(e.b||e.s||e.t||e.vl)?`<div style="font-size:11px;color:var(--muted)">B:${(e.b||0).toFixed(1)} S:${(e.s||0).toFixed(1)} T:${(e.t||0).toFixed(1)}${e.vl?` Vl:${(e.vl).toFixed(1)}`:""}g</div>`:""}
       </div>
       <div style="text-align:right;flex-shrink:0">
@@ -1518,7 +1498,7 @@ function entryHTML(e){ if(e._del) return "";
       <div style="margin-bottom:10px">
         <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:6px">KDY JSEM TO JEDL</div>
         <div style="display:flex;gap:5px;flex-wrap:wrap">
-          ${SLOTS.map(s=>`<button onclick="moveEntry(${e.id},'${s}')" style="padding:7px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:2px solid ${s===e.slot?'var(--accent)':'var(--border)'};background:${s===e.slot?'var(--accent)':'var(--surface)'};color:${s===e.slot?'#fff':'var(--muted)'};font-weight:${s===e.slot?700:400};transition:all .15s">${s}</button>`).join("")}
+          ${SLOTS.map(s=>`<button onclick="moveEntry(${e.id},'${s}')" style="padding:7px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:2px solid ${s===e.slot?'var(--accent)':'var(--border)'};background:${s===e.slot?'var(--accent)':'var(--surface)'};color:${s===e.slot?'#fff':'var(--muted)'};font-weight:${s===e.slot?700:400};transition:all .15s">${slotLabel(s)}</button>`).join("")}
         </div>
       </div>
       <div style="background:var(--surface);border-radius:10px;padding:10px 12px;margin-bottom:8px">
@@ -1649,7 +1629,7 @@ function closeAddDrink(){ document.getElementById("drink-modal").style.display="
 
 function renderDrinkSlots(){
   const el = document.getElementById("drink-slot-btns"); if(!el) return;
-  el.innerHTML = SLOTS.map(s=>"<button onclick=\"setDrinkSlot(\'"+s+"\')\" style=\"padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:2px solid "+(s===_drinkSlot?"#3b82f6":"var(--border)")+";background:"+(s===_drinkSlot?"#3b82f6":"var(--surface)")+";color:"+(s===_drinkSlot?"#fff":"var(--muted)")+";transition:all .15s\">"+s+"</button>").join("");
+  el.innerHTML = SLOTS.map(s=>"<button onclick=\"setDrinkSlot(\'"+s+"\')\" style=\"padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:2px solid "+(s===_drinkSlot?"#3b82f6":"var(--border)")+";background:"+(s===_drinkSlot?"#3b82f6":"var(--surface)")+";color:"+(s===_drinkSlot?"#fff":"var(--muted)")+";transition:all .15s\">"+slotLabel(s)+"</button>").join("");
 }
 function setDrinkSlot(s){ _drinkSlot=s; renderDrinkSlots(); }
 
@@ -1883,7 +1863,7 @@ function closeModal(){ document.getElementById("modal").style.display="none"; mo
 function modalYes(){ if(modalCb)modalCb(); closeModal(); }
 function openAdd(){ document.getElementById("add-sheet").style.display="flex"; renderSlots(); setMode(addMode); clearMsg(); }
 function closeAdd(){ document.getElementById("add-sheet").style.display="none"; }
-function renderSlots(){ document.getElementById("slot-row").innerHTML=SLOTS.map(s=>`<button class="slot-btn${s===activeSlot?" active":""}" onclick="setSlot('${s}')">${s}</button>`).join(""); }
+function renderSlots(){ document.getElementById("slot-row").innerHTML=SLOTS.map(s=>`<button class="slot-btn${s===activeSlot?" active":""}" onclick="setSlot('${s}')">${slotLabel(s)}</button>`).join(""); }
 function setSlot(s){ activeSlot=s; renderSlots(); }
 function setMode(m){
   addMode=m;
@@ -2639,7 +2619,7 @@ function showDailyReport(date){
     const slotItems = bySlot[slot];
     if(!slotItems||!slotItems.length) return;
     const slotKcal = Math.round(slotItems.reduce((a,e)=>a+(e.kcal||0),0));
-    text += `\n🍽 ${slot.toUpperCase()} (${slotKcal} kcal)\n`;
+    text += `\n🍽 ${slotLabel(slot).toUpperCase()} (${slotKcal} kcal)\n`;
     slotItems.forEach(e=>{
       const liquid = e.isWater||isLiquid(e.jidlo);
       text += `  • ${e.jidlo}\n    ${e.porce_g}${liquid?"ml":"g"} · ${Math.round(e.kcal)} kcal · B:${(e.b||0).toFixed(1)}g · S:${(e.s||0).toFixed(1)}g · T:${(e.t||0).toFixed(1)}g`;
@@ -2697,7 +2677,7 @@ function downloadReport(){
     </div>
     <label style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:6px">SLOT</label>
     <select id="qa-slot" class="inp" style="margin-bottom:12px">
-      <option>Snídaně</option><option>Svačina</option><option selected>Oběd</option><option>Svačina 2</option><option>Večeře</option><option>Druhá večeře</option>
+      <option value="Snídaně">Snídaně</option><option value="Svačina">Dopolední svačina</option><option value="Oběd" selected>Oběd</option><option value="Svačina 2">Odpolední svačina</option><option value="Večeře">Večeře</option><option value="Druhá večeře">Druhá večeře</option>
     </select>
     <div id="qa-base" style="font-size:11px;color:var(--muted);margin:-6px 0 4px"></div>
     <div class="qa-presets" id="qa-presets"></div>
