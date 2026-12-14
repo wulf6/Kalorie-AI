@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kalorie"/>
 <meta name="application-name" content="Kalorie"/>
 <link rel="manifest" href="manifest.json"/>
-<link rel="apple-touch-icon" href="icon.svg"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <title>Kalorie</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -515,7 +515,7 @@ function normKey(s){
   return s.toLowerCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").trim();
 }
 function lookupLocal(q){
-  const k = normKey(q);
+  const k = dbKey(q);
   if(!k) return null;
   if(FOOD_DB[k]) return FOOD_DB[k];
   const startMatch = Object.entries(FOOD_DB).find(([key]) => key.startsWith(k));
@@ -529,7 +529,8 @@ function makeEntry(entry, grams){
   return {jidlo:name, porce_g:g, kcal:k100*r, b:b100*r, s:s100*r, t:t100*r, vl:vl100*r, source:"ai"};
 }
 
-const TODAY = () => new Date().toISOString().slice(0,10);
+const dayStr = (d=new Date()) => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const TODAY = () => dayStr();
 const ls = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch{ return d; } };
 const sv = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} };
 
@@ -804,7 +805,7 @@ function render(){
         return html;
       })()}
       ${(()=>{
-        const yesterday = new Date(Date.now()-86400000).toISOString().slice(0,10);
+        const yesterday = dayStr(new Date(Date.now()-86400000));
         const yd = hist[yesterday]||[];
         if(!yd.length) return '';
         const unique = [];
@@ -839,7 +840,7 @@ function render(){
     const days = Object.entries(hist).sort(([a],[b])=>b.localeCompare(a));
     const chartDays = [];
     for(let i=13;i>=0;i--){
-      const d = new Date(Date.now()-i*86400000).toISOString().slice(0,10);
+      const d = dayStr(new Date(Date.now()-i*86400000));
       const items = d===TODAY() ? entries : (hist[d]||[]);
       chartDays.push({d, kcal:Math.round(items.reduce((a,e)=>a+(e.kcal||0),0))});
     }
@@ -1613,7 +1614,7 @@ function renderEditorIngredients(){
 }
 function removeEditorIng(id){ editorIngredients=editorIngredients.filter(i=>String(i.id)!==String(id)); renderEditorIngredients(); }
 let _selectedEditorEntry = null;
-function onEditorIngInput(){ _selectedEditorEntry=null; const inp=document.getElementById("editor-ing-name"); const q=normKey(inp.value); if(q.length<2){hideGlobalSuggest();return;} const matches=Object.entries(FOOD_DB).filter(([k])=>k.includes(q)).slice(0,8).map(([,e])=>e); showGlobalSuggest(inp,matches,(entry)=>{_selectedEditorEntry=entry; document.getElementById("editor-ing-name").value=entry[0]; document.getElementById("editor-ing-g").value=isLiquid(entry[0])?250:100; hideGlobalSuggest();}); }
+function onEditorIngInput(){ _selectedEditorEntry=null; const inp=document.getElementById("editor-ing-name"); const q=dbKey(inp.value); if(q.length<2){hideGlobalSuggest();return;} const matches=Object.entries(FOOD_DB).filter(([k])=>k.includes(q)).slice(0,8).map(([,e])=>e); showGlobalSuggest(inp,matches,(entry)=>{_selectedEditorEntry=entry; document.getElementById("editor-ing-name").value=entry[0]; document.getElementById("editor-ing-g").value=isLiquid(entry[0])?250:100; hideGlobalSuggest();}); }
 function onEditorIngKey(ev){ if(ev.key==="Enter"){ev.preventDefault();addEditorIngredient();} if(ev.key==="Escape"){hideGlobalSuggest();} }
 function addEditorIngredient(){ const name=document.getElementById("editor-ing-name").value.trim(); if(!name)return; const g=parseFloat(document.getElementById("editor-ing-g").value)||100; const entry=_selectedEditorEntry||lookupLocal(name)||[name,0,0,0,0,0]; _selectedEditorEntry=null; const r=g/100; editorIngredients.push({id:Date.now()+Math.random(),j:entry[0]||name,g,k:entry[1]*r,b:entry[2]*r,s:entry[3]*r,t:entry[4]*r,vl:(entry[5]||0)*r,isWater:isLiquid(name)}); document.getElementById("editor-ing-name").value=""; document.getElementById("editor-ing-g").value=100; renderEditorIngredients(); }
 function saveFoodEditorAndAdd(){ const name=document.getElementById("food-editor-name").value.trim(); if(!name){alert("Zadej název.");return;} if(!editorIngredients.length){alert("Přidej složku.");return;} const tot=editorIngredients.reduce((a,i)=>({k:a.k+i.k,b:a.b+i.b,s:a.s+i.s,t:a.t+i.t,vl:a.vl+(i.vl||0),g:a.g+i.g}),{k:0,b:0,s:0,t:0,vl:0,g:0}); const food={jidlo:name,porce_g:Math.round(tot.g),kcal:tot.k,b:tot.b,s:tot.s,t:tot.t,vl:tot.vl,isWater:false,source:"moje",slozky:[...editorIngredients]}; const saved=ls("saved_foods",[]); const existing=saved.findIndex(s=>s.jidlo===name); if(existing>=0){saved[existing]=food;}else{saved.push(food);} sv("saved_foods",saved); addEntry({...food,slot:activeSlot}); editorEditIdx=null; editorIngredients=[]; closeAdd(); setToast("✓ "+name+" uloženo a přidáno"); }
@@ -1670,7 +1671,7 @@ async function forceUpload(){
 }
 
 let _aiMatches=[];
-function onAiInput(){ const inp=document.getElementById("ai-input"); const q=normKey(inp.value); if(q.length<2){hideGlobalSuggest();return;} const matches=Object.entries(FOOD_DB).filter(([k])=>k.includes(q)).slice(0,8).map(([,e])=>e); showGlobalSuggest(inp,matches,(entry)=>{inp.value=entry[0];hideGlobalSuggest();const gInp=document.getElementById("ai-g");if(gInp)gInp.value=getTypicalGrams(entry[0]);}); }
+function onAiInput(){ const inp=document.getElementById("ai-input"); const q=dbKey(inp.value); if(q.length<2){hideGlobalSuggest();return;} const matches=Object.entries(FOOD_DB).filter(([k])=>k.includes(q)).slice(0,8).map(([,e])=>e); showGlobalSuggest(inp,matches,(entry)=>{inp.value=entry[0];hideGlobalSuggest();const gInp=document.getElementById("ai-g");if(gInp)gInp.value=getTypicalGrams(entry[0]);}); }
 
 let _photoBase64=null, _photoMime="image/jpeg";
 function handlePhotoSelect(inp){ const file=inp.files[0]; if(!file)return; loadPhoto(file); }
@@ -1865,7 +1866,7 @@ function repeatEntry(id){ const orig=entries.find(e=>e.id===id);if(!orig)return;
 function repeatYesterday(idx){ const items=window._ydItems||[];const e=items[idx];if(!e)return; addEntry({...e,id:undefined});setToast("✓ "+e.jidlo+" přidáno znovu"); }
 function requestNotifications(){ if(!("Notification"in window)){setToast("Notifikace nejsou podporovány");return;} Notification.requestPermission().then(p=>{if(p==="granted"){updProf("notifEnabled",true);scheduleNotification();setToast("✓ Notifikace zapnuty");}else setToast("Notifikace zamítnuty");}); }
 function disableNotifications(){ updProf("notifEnabled",false);setToast("Notifikace vypnuty"); }
-function scheduleNotification(){ if(!profile.notifEnabled||Notification.permission!=="granted")return; const now=new Date(),next=new Date(); next.setHours(20,0,0,0);if(next<=now)next.setDate(next.getDate()+1); setTimeout(()=>{const T=totals();new Notification("🍽 Kalorie AI",{body:`Dnes: ${Math.round(T.kcal)} kcal | B:${T.b.toFixed(0)}g S:${T.s.toFixed(0)}g T:${T.t.toFixed(0)}g`,icon:"icon.svg"});scheduleNotification();},next-now); }
+function scheduleNotification(){ if(!profile.notifEnabled||Notification.permission!=="granted")return; const now=new Date(),next=new Date(); next.setHours(20,0,0,0);if(next<=now)next.setDate(next.getDate()+1); setTimeout(()=>{const T=totals();new Notification("🍽 Kalorie AI",{body:`Dnes: ${Math.round(T.kcal)} kcal | B:${T.b.toFixed(0)}g S:${T.s.toFixed(0)}g T:${T.t.toFixed(0)}g`,icon:"icon-192.png"});scheduleNotification();},next-now); }
 
 // ── BACKEND SYNC ──────────────────────────────────────────────────────────────
 function getDeviceId(){ let id=localStorage.getItem("device_id");if(!id){id=crypto.randomUUID();localStorage.setItem("device_id",id);}return id; }
@@ -2177,9 +2178,11 @@ function autoRollover() {
     try {
       const dayEntries = JSON.parse(localStorage.getItem(key) || '[]');
       const valid = dayEntries.filter(e => !e._del);
-      if (valid.length > 0 && !hist[date]) {
-        hist[date] = valid;
-        changed = true;
+      if (valid.length > 0) {
+        // Slouč podle id – nepřepisuj ani neztrácej už uložená jídla
+        const have = new Set((hist[date] || []).map(e => String(e.id)));
+        const add = valid.filter(e => !have.has(String(e.id)));
+        if (add.length) { hist[date] = [...(hist[date] || []), ...add]; changed = true; }
       }
       // Smaž starý klíč – data jsou bezpečně v hist
       localStorage.removeItem(key);
@@ -2200,6 +2203,20 @@ setTimeout(()=>{const s=document.getElementById("splash");if(s&&s.style.display!
 
 // ← OPRAVA: autoRollover se volá před načtením DB a renderem
 autoRollover();
+let _currentDay = TODAY();
+function checkDayChange(){
+  const today = TODAY();
+  if(today === _currentDay) return;
+  const oldDay = _currentDay;
+  _currentDay = today;
+  sv("ent_"+oldDay, entries);   // dojedená data starého dne
+  autoRollover();               // přesune je do historie
+  entries = ls("ent_"+today, []);
+  render();
+  scheduleSync();
+}
+setInterval(checkDayChange, 60000);
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) checkDayChange(); });
 loadFoodDB().then(()=>{ render(); return doSync(); }).catch(err=>{console.error(err);render();});
 if(profile.notifEnabled) scheduleNotification();
 
