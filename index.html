@@ -2077,8 +2077,8 @@ async function callGemini(key,prompt,imageBase64=null,imageMime="image/jpeg"){
     if(i===order.length-1 && !discovered){ discovered=true; const more=(await discoverGeminiModels(key)).filter(m=>!order.includes(m)); order.push(...more); }
     try{
       const proxyUrl=profile.proxyUrl; let resp;
-      if(proxyUrl){resp=await fetch(proxyUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key,body,model})});}
-      else{const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;resp=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});}
+      if(proxyUrl){ try{ resp=await fetch(proxyUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key,body,model})}); if(!resp.ok) resp=null; }catch(_){ resp=null; } }
+      if(!resp){const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;resp=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});}
       const data=await resp.json().catch(()=>({})); if(resp.status===200){ try{localStorage.setItem("gemini_model",model);}catch(_){} return data; }
       if(resp.status===404||resp.status===429||resp.status===503){ if(model===ok) localStorage.removeItem("gemini_model"); lastError=new Error((data?.error?.message||"HTTP "+resp.status)); continue; }
       if(resp.status===404||(data?.error?.message||"").includes("not found"))continue;
