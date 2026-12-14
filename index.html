@@ -71,7 +71,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:1}
 .skin-kobalt .week-strip .day{background:var(--card);border:1px solid var(--border);border-radius:14px}
 .skin-kobalt .week-strip .day.today{background:linear-gradient(180deg,#3b82f6,#2563eb);border-color:rgba(147,197,253,.45);box-shadow:0 6px 18px rgba(37,99,235,.35)}
 .skin-kobalt .nav-plus{border-radius:16px;border:none;width:50px;height:50px;margin-top:-20px;background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 10px 24px rgba(37,99,235,.35)}
-.skin-kobalt .nav-plus.open{transform:rotate(45deg)}
+
 .skin-kobalt.dark .bottom-nav{background:rgba(18,18,18,.96);backdrop-filter:blur(14px)}
 .skin-kobalt .nav-item.active{color:var(--accent)}
 .skin-kobalt.dark .nav-item.active{color:#60a5fa}
@@ -127,7 +127,8 @@ body{background:var(--bg);color:var(--text);transition:background .3s,color .3s}
 .week-strip .dot{width:4px;height:4px;border-radius:50%;background:currentColor;margin-top:2px}
 .hero-lbl{font-size:11px;color:var(--muted)}
 .macro-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.macro-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:9px 9px 8px;cursor:pointer;min-width:0}
+.macro-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:9px 7px 8px;cursor:pointer;min-width:0}
+.macro-box>div:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .day-stepper{display:flex;align-items:center;gap:5px}
 .step-btn{width:30px;height:30px;border-radius:10px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:16px;font-weight:700;cursor:pointer}
 .date-chip{padding:6px 11px;border-radius:11px;background:var(--card);border:1px solid var(--border);font-size:13px;font-weight:700}
@@ -223,7 +224,7 @@ body{background:var(--bg);color:var(--text);transition:background .3s,color .3s}
 .nav-item.active{color:var(--accent);font-weight:700}
 .nav-item.active .nav-ic{filter:none;opacity:1}
 .nav-plus{width:54px;height:54px;margin-top:-26px;border-radius:50%;border:4px solid var(--bg);background:var(--accent);color:#fff;font-size:30px;line-height:1;cursor:pointer;transition:transform .2s}
-.nav-plus.open{transform:rotate(45deg)}
+.nav-plus.open{font-size:28px}
 .plus-overlay{position:fixed;inset:0;z-index:240;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
 .plus-sheet{width:100%;max-width:640px;background:var(--card);border-radius:20px 20px 0 0;padding:16px 16px calc(90px + env(safe-area-inset-bottom));animation:slideUp .2s ease}
 .plus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -1431,7 +1432,7 @@ function render(){
   html += `<nav class="bottom-nav">
     ${navItem("dnes","🏠","Dnes")}
     ${navItem("historie","📈","Přehledy")}
-    <div style="display:flex;justify-content:center"><button class="nav-plus${plusMenu?" open":""}" onclick="togglePlus()" aria-label="Přidat">+</button></div>
+    <div style="display:flex;justify-content:center"><button class="nav-plus${plusMenu?" open":""}" onclick="togglePlus()" aria-label="Přidat">${plusMenu?"×":"+"}</button></div>
     ${navItem("aktivity","🏃","Aktivity")}
     ${navItem("profil","⚙️","Profil")}
   </nav>`;
