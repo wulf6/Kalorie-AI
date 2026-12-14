@@ -64,6 +64,20 @@ input[type=number]::-webkit-inner-spin-button{opacity:1}
 .skin-slate{--bg:#f8fafc;--card:#fff;--surface:#f1f5f9;--border:#cbd5e1;--text:#0f172a;--muted:#475569;--track:#cbd5e1;--accent:#475569;--accent2:#334155}
 .skin-slate.dark{--bg:#020617;--card:#0f172a;--surface:#1e293b;--border:#334155;--text:#f8fafc;--muted:#94a3b8;--track:#334155}
 
+/* Kobalt – tmavý, kobaltově modrý */
+.skin-kobalt,.skin-kobalt.dark{--bg:#121212;--card:#1e1e1e;--surface:#262626;--border:rgba(255,255,255,.08);--text:#f8fafc;--muted:#9ca3af;--track:rgba(255,255,255,.08);--accent:#3b82f6;--accent2:#2563eb}
+.skin-kobalt .card{border-radius:22px}
+.skin-kobalt .week-strip .day{background:var(--card);border:1px solid var(--border);border-radius:14px}
+.skin-kobalt .week-strip .day.today{background:linear-gradient(180deg,#3b82f6,#2563eb);border-color:rgba(147,197,253,.45);box-shadow:0 6px 18px rgba(37,99,235,.35)}
+.skin-kobalt .nav-plus{border-radius:16px;border:none;width:50px;height:50px;margin-top:-20px;background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 10px 24px rgba(37,99,235,.35)}
+.skin-kobalt .nav-plus.open{transform:rotate(45deg)}
+.skin-kobalt .bottom-nav{background:rgba(18,18,18,.96);backdrop-filter:blur(14px)}
+.skin-kobalt .nav-item.active{color:#60a5fa}
+.skin-kobalt .plus-btn{border-radius:10px;width:30px;height:30px;font-size:18px;background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.35)}
+.skin-kobalt .btn-pri{background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 8px 20px rgba(37,99,235,.35)}
+.skin-kobalt .plus-sheet{background:#17191f}
+.skin-kobalt .meal-card{border-radius:20px}
+
 @media all and (display-mode: standalone){
   body{ padding-top:var(--top-safe); }
   .sticky-header{ top:var(--top-safe) !important; }
@@ -113,7 +127,25 @@ body{background:var(--bg);color:var(--text);transition:background .3s,color .3s}
 .hero-num{font-size:20px;font-weight:800}
 .hero-lbl{font-size:11px;color:var(--muted)}
 .macro-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.macro-mini{cursor:pointer}
+.macro-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:9px 9px 8px;cursor:pointer;min-width:0}
+.macro-head{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.macro-dot{width:8px;height:8px;border-radius:50%}
+.macro-main{font-size:13px;font-weight:700;margin-bottom:6px;white-space:nowrap}
+.sec-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.quick-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.quick-row::-webkit-scrollbar{display:none}
+.quick-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px 12px;color:var(--text);font-size:12px;font-weight:600;cursor:pointer;line-height:1.35}
+.quick-btn.tip{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.quick-sub{font-size:10px;color:var(--accent);font-weight:700}
+.meal-items{display:flex;flex-direction:column;gap:6px;padding:0 10px;margin-top:-2px}
+.meal-item{display:flex;align-items:center;gap:8px;background:var(--surface);padding:9px 10px 9px 12px;border-radius:12px;cursor:pointer}
+.item-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-meta{font-size:11px;color:var(--muted);margin-top:1px}
+.item-kcal{font-size:13px;font-weight:700;white-space:nowrap}
+.del-btn{border:none;background:rgba(244,63,94,.14);color:#fb7185;width:26px;height:26px;border-radius:8px;cursor:pointer;font-size:12px;flex-shrink:0}
+.meal-strip{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:8px 16px 12px}
+.meal-items .entry{margin-bottom:0}
+@media (max-width:359px){.macro-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .glass-row{display:flex;flex-wrap:wrap;gap:4px}
 .glass-row{flex-wrap:nowrap;justify-content:space-between}
 .glass{flex:1;max-width:28px;height:34px;border:none;background:transparent;cursor:pointer;padding:0 2px}
@@ -760,10 +792,12 @@ function render(){
     const macroBar = (label,val,max,color,type,name)=>{
       const pct=Math.min(val/(max||1),1), over=val>max*1.1, ok=val>=max*0.9&&!over;
       const col= over?"#ef4444":ok?"#22c55e":color;
-      return `<div class="macro-mini" onclick="showMacroDetail('${name}','${type}')">
-        <div style="font-size:11px;font-weight:600">${label}</div>
-        <div class="prog-bar" style="height:6px;margin:5px 0 4px"><div class="prog-fill" style="width:${pct*100}%;background:${col}"></div></div>
-        <div style="font-size:11px;color:var(--muted)">${Math.round(val)}/${max} g</div>
+      const rem=Math.round(max-val);
+      return `<div class="macro-box" onclick="showMacroDetail('${name}','${type}')">
+        <div class="macro-head"><span>${label}</span><span class="macro-dot" style="background:${color}"></span></div>
+        <div class="macro-main">${Math.round(val)} <span style="color:var(--muted);font-weight:500">/ ${max} g</span></div>
+        <div class="prog-bar" style="height:6px;margin-bottom:5px"><div class="prog-fill" style="width:${pct*100}%;background:${col}"></div></div>
+        <div style="font-size:10px;color:${over?"#ef4444":"var(--muted)"}">${rem>=0?"zbývá "+rem+" g":"přes "+(-rem)+" g"}</div>
       </div>`;
     };
     // voda – sklenice po 250 ml
@@ -793,27 +827,38 @@ function render(){
       }
       return null;
     })();
-    const tipHTML = tip ? `<div class="tip-row">
-        <span>💡 Chybí ${Math.round(tip.g.rem)} g ${tip.g.name}:</span>
-        <button class="chip" onclick="openQuickAdd('${tip.e[0].replace(/'/g,"\\'")}',${tip.e[1]},${tip.e[2]},${tip.e[3]},${tip.e[4]},${tip.e[5]||0})">${tip.e[0]} ${tip.gr} g <b style="color:var(--accent)">+${Math.round(tip.mac)} g</b></button>
-        <button class="link-btn" onclick="toggleExpand('tips')">${expanded.has("tips")?"méně":"více"}</button>
-      </div>` : "";
+    const tipHTML = tip ? `<button class="quick-btn tip" onclick="openQuickAdd('${tip.e[0].replace(/'/g,"\\'")}',${tip.e[1]},${tip.e[2]},${tip.e[3]},${tip.e[4]},${tip.e[5]||0})">💡 <span>${tip.e[0]} ${tip.gr} g<br><span class="quick-sub">+${Math.round(tip.mac)} g ${tip.g.name}</span></span></button>` : "";
+    const ydItems = (()=>{ const yd=hist[dayStr(new Date(Date.now()-86400000))]||[]; const seen=new Set(), u=[]; yd.forEach(e=>{ if(!seen.has(e.jidlo)){seen.add(e.jidlo);u.push(e);} }); window._ydItems=u; return u.slice(0,8); })();
+    const quickRow = (tipHTML||ydItems.length) ? `<div class="sec-row"><span class="sec-label" style="margin:0">Rychle přidat</span>${tip?`<button class="link-btn" onclick="toggleExpand('tips')">${expanded.has("tips")?"skrýt tipy":"další tipy"}</button>`:""}</div>
+      <div class="quick-row">${tipHTML}${ydItems.map((e,i)=>`<button class="quick-btn" onclick="repeatYesterday(${i})">🔁 <span>${e.jidlo}<br><span class="quick-sub">${Math.round(e.kcal||0)} kcal · včera</span></span></button>`).join("")}</div>` : "";
     // jídla podle chodů
     const mainSlots=["Snídaně","Oběd","Večeře"];
-    const mealCards = bySlot.filter(({slot,items})=>items.length||mainSlots.includes(slot)).map(({slot,items})=>{
+    const mealCards = bySlot.filter(({slot,items})=>items.some(e=>!(e.isWater&&!e.kcal))||mainSlots.includes(slot)).map(({slot,items})=>{
       const k=Math.round(items.reduce((a,e)=>a+(e.kcal||0),0));
-      const open=expanded.has("m_"+slot);
-      const names=items.filter(e=>!(e.isWater&&!e.kcal)).map(e=>e.jidlo).join(", ")||"jen pití";
-      return `<div class="meal-card${items.length?"":" empty"}">
-        <div class="meal-head" onclick="${items.length?`toggleExpand('m_${slot}')`:`openAddFor('${slot}')`}">
+      const shown=items.filter(e=>!(e.isWater&&!e.kcal));
+      const mb=items.reduce((a,e)=>a+(e.b||0),0), ms=items.reduce((a,e)=>a+(e.s||0),0), mt=items.reduce((a,e)=>a+(e.t||0),0);
+      const row=e=>{
+        if(expanded.has(e.id)) return entryHTML(e);
+        const liq=e.isWater||isLiquid(e.jidlo);
+        return `<div class="meal-item" onclick="toggleExpand(${e.id})">
           <div style="flex:1;min-width:0">
-            <div style="font-weight:700;font-size:15px">${slot}${items.length?` <span style="color:var(--muted);font-weight:500;font-size:13px">· ${k} kcal</span>`:""}</div>
-            <div class="meal-sub">${items.length?names:"Zatím nic"}</div>
+            <div class="item-name">${e.jidlo}</div>
+            <div class="item-meta">${e.porce_g} ${liq?"ml":"g"}${(e.b||e.s||e.t)?` · B ${Math.round(e.b||0)} · S ${Math.round(e.s||0)} · T ${Math.round(e.t||0)}`:""}</div>
           </div>
-          ${items.length?`<span style="color:var(--muted);font-size:12px">${open?"▲":"▼"}</span>`:""}
+          <div class="item-kcal">${Math.round(e.kcal||0)} kcal</div>
+          <button class="del-btn" onclick="event.stopPropagation();removeEntry(${e.id})" aria-label="Odebrat">✕</button>
+        </div>`;
+      };
+      return `<div class="meal-card${shown.length?"":" empty"}">
+        <div class="meal-head" onclick="openAddFor('${slot}')">
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700;font-size:15px">${slot}</div>
+            <div class="meal-sub">${shown.length?k+" kcal":"Zatím nic – přidej jídlo"}</div>
+          </div>
           <button class="plus-btn" onclick="event.stopPropagation();openAddFor('${slot}')" aria-label="Přidat do ${slot}">+</button>
         </div>
-        ${open?`<div style="padding:0 10px 4px">${items.map(e=>entryHTML(e)).join("")}</div>`:""}
+        ${shown.length?`<div class="meal-items">${shown.map(row).join("")}</div>
+        <div class="meal-strip"><span>B ${Math.round(mb)} g</span><span>S ${Math.round(ms)} g</span><span>T ${Math.round(mt)} g</span></div>`:""}
       </div>`;
     }).join("");
 
@@ -844,10 +889,10 @@ function render(){
         <div class="hero-side"><div class="hero-num">${actBurnToday}</div><div class="hero-lbl">Spáleno</div></div>
       </div>
       <div class="macro-row">
-        ${macroBar("Bílkoviny",T.b,tg.protein,"#3b82f6","protein","Bílkoviny")}
+        ${macroBar("Bílkoviny",T.b,tg.protein,"#06b6d4","protein","Bílkoviny")}
         ${macroBar("Sacharidy",T.s,tg.sacharidy,"#f59e0b","carbs","Sacharidy")}
-        ${macroBar("Tuky",T.t,tg.tuky,"#10b981","fat","Tuky")}
-        ${macroBar("Vláknina",T.vl,tg.vlaknina,"#8b5cf6","fiber","Vláknina")}
+        ${macroBar("Tuky",T.t,tg.tuky,"#f43f5e","fat","Tuky")}
+        ${macroBar("Vláknina",T.vl,tg.vlaknina,"#38bdf8","fiber","Vláknina")}
       </div>
       <div style="font-size:11px;color:var(--muted);text-align:center;margin:-4px 0 12px">Cíl ${kcalLimit} kcal${tg.hubnuti?` · deficit ${tg.deficit} kcal/den`:""}</div>
 
@@ -862,7 +907,7 @@ function render(){
         <div class="glass-row">${glasses}</div>
       </div>
 
-      ${tipHTML}
+      ${quickRow}
       ${expanded.has("tips")?`${(()=>{
         const pct = (val,max) => max>0 ? val/max : 1;
         const tips = [
@@ -910,20 +955,7 @@ function render(){
         html += '</div>';
         return html;
       })()}`:""}
-      ${(()=>{
-        const yesterday = dayStr(new Date(Date.now()-86400000));
-        const yd = hist[yesterday]||[];
-        if(!yd.length) return '';
-        const unique = [];
-        const seen = new Set();
-        yd.forEach(e=>{ if(!seen.has(e.jidlo)){seen.add(e.jidlo);unique.push(e);} });
-        window._ydItems = unique;
-        const chips = unique.slice(0,8).map((e,i)=>
-          '<button onclick="repeatYesterday('+i+')" style="padding:6px 11px;background:var(--surface);border:1px solid var(--border);border-radius:20px;font-size:12px;cursor:pointer;color:var(--text);white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis">'
-          +e.jidlo+' <span style="color:var(--muted)">'+Math.round(e.kcal||0)+'</span></button>'
-        ).join('');
-        return '<div style="margin:4px 0 14px"><div class="sec-label">🔁 Včera – přidat znovu</div><div class="chip-row">'+chips+'</div></div>';
-      })()}
+
 
       ${mealCards}
 
@@ -1249,9 +1281,9 @@ function render(){
           <div style="font-weight:700;font-size:13px;margin-bottom:10px">🎨 Skin / Barevné téma</div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
             ${(()=>{
-              const SKINS=[['indigo','Indigo','#6366f1','#8b5cf6'],['forest','Forest','#16a34a','#15803d'],['sunset','Sunset','#f97316','#ef4444'],['ocean','Ocean','#0ea5e9','#0284c7'],['midnight','Midnight','#e94560','#a855f7'],['rose','Rose','#f43f5e','#e11d48'],['amber','Amber','#f59e0b','#d97706'],['teal','Teal','#14b8a6','#0d9488'],['slate','Slate','#475569','#334155']];
+              const SKINS=[['kobalt','Kobalt','#3b82f6','#2563eb'],['indigo','Indigo','#6366f1','#8b5cf6'],['forest','Forest','#16a34a','#15803d'],['sunset','Sunset','#f97316','#ef4444'],['ocean','Ocean','#0ea5e9','#0284c7'],['midnight','Midnight','#e94560','#a855f7'],['rose','Rose','#f43f5e','#e11d48'],['amber','Amber','#f59e0b','#d97706'],['teal','Teal','#14b8a6','#0d9488'],['slate','Slate','#475569','#334155']];
               return SKINS.map(([id,name,c1,c2])=>{
-                const active=(profile.skin||'indigo')===id;
+                const active=(profile.skin||'kobalt')===id;
                 const border=active?c1:'var(--border)';
                 const shadow=active?'0 0 0 3px '+c1:'none';
                 const fw=active?700:500;
@@ -1410,7 +1442,7 @@ function entryHTML(e){ if(e._del) return "";
       <div style="margin-bottom:10px">
         <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:6px">KDY JSEM TO JEDL</div>
         <div style="display:flex;gap:5px;flex-wrap:wrap">
-          ${SLOTS.map(s=>`<button onclick="moveEntry(${e.id},'${s}')" style="padding:7px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:2px solid ${s===e.slot?'#6366f1':'var(--border)'};background:${s===e.slot?'#6366f1':'var(--surface)'};color:${s===e.slot?'#fff':'var(--muted)'};font-weight:${s===e.slot?700:400};transition:all .15s">${s}</button>`).join("")}
+          ${SLOTS.map(s=>`<button onclick="moveEntry(${e.id},'${s}')" style="padding:7px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:2px solid ${s===e.slot?'var(--accent)':'var(--border)'};background:${s===e.slot?'var(--accent)':'var(--surface)'};color:${s===e.slot?'#fff':'var(--muted)'};font-weight:${s===e.slot?700:400};transition:all .15s">${s}</button>`).join("")}
         </div>
       </div>
       <div style="background:var(--surface);border-radius:10px;padding:10px 12px;margin-bottom:8px">
@@ -1420,10 +1452,10 @@ function entryHTML(e){ if(e._del) return "";
             style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--text);font-size:15px;outline:none"
             onkeydown="if(event.key==='Enter')applyGram(${e.id})"/>
           <span style="color:var(--muted);font-size:13px">${(e.isWater||isLiquid(e.jidlo))?"ml":"g"}</span>
-          <button onclick="applyGram(${e.id})" style="padding:8px 14px;background:#6366f1;border:none;border-radius:8px;color:#fff;font-weight:700;cursor:pointer;font-size:13px">OK</button>
+          <button onclick="applyGram(${e.id})" style="padding:8px 14px;background:var(--accent);border:none;border-radius:8px;color:#fff;font-weight:700;cursor:pointer;font-size:13px">OK</button>
         </div>
       </div>
-      ${e.slozky&&e.slozky.length?`<button onclick="editEntrySlozky(${e.id})" style="width:100%;padding:9px;background:transparent;border:1px solid #a5b4fc;border-radius:8px;color:#6366f1;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:8px">✏️ Upravit složení</button>`:""}
+      ${e.slozky&&e.slozky.length?`<button onclick="editEntrySlozky(${e.id})" style="width:100%;padding:9px;background:transparent;border:1px solid var(--accent);border-radius:8px;color:var(--accent);font-size:13px;font-weight:600;cursor:pointer;margin-bottom:8px">✏️ Upravit složení</button>`:""}
       <div style="display:flex;gap:8px">
         <button onclick="repeatEntry(${e.id})" style="flex:1;padding:8px;background:transparent;border:1px solid #bbf7d0;border-radius:8px;color:#16a34a;font-size:13px;cursor:pointer">🔁 Přidat znovu</button>
         <button onclick="removeEntry(${e.id})" style="flex:1;padding:8px;background:transparent;border:1px solid #fca5a5;border-radius:8px;color:#ef4444;font-size:13px;cursor:pointer">🗑 Odebrat</button>
@@ -1657,7 +1689,7 @@ function slotByTime(){ const h=new Date().getHours(); return h<10?"Snídaně":h<
 function openAddFor(slot, mode){ activeSlot=slot; openAdd(); setMode(mode||"manual"); }
 function quickWater(ml){ addEntry({jidlo:"Voda", porce_g:ml, kcal:0, b:0, s:0, t:0, vl:0, isWater:true, source:"manual", slot:slotByTime()}); setToast("💧 +"+ml+" ml"); }
 function removeLastWater(){
-  const w=[...entries].reverse().find(e=>!e._del&&e.isWater&&e.jidlo==="Voda");
+  const w=[...entries].reverse().find(e=>!e._del&&e.isWater&&!e.kcal);
   if(w){ removeEntry(w.id); setToast("💧 −"+w.porce_g+" ml"); }
 }
 function openHistoryDay(d){ expanded.add("h_"+d); setTab("historie"); }
@@ -2340,7 +2372,7 @@ const _savedUsername = localStorage.getItem("_sync_username");
 if(_savedUsername) profile.syncUsername = _savedUsername;
 if(!profile._profileTs){ profile._profileTs = 1; sv("prof2", profile); }
 if(profile.fontSize) applyFontSize(profile.fontSize);
-if(profile.skin) applySkin(profile.skin);
+applySkin(profile.skin || 'kobalt');
 setTimeout(()=>{const s=document.getElementById("splash");if(s&&s.style.display!=="none"){s.style.opacity=0;setTimeout(()=>s.style.display="none",400);render();}},5000);
 
 // ← OPRAVA: autoRollover se volá před načtením DB a renderem
@@ -2401,17 +2433,17 @@ if('serviceWorker' in navigator){
 }
 
 function applySkin(skin){
-  const skins = ['indigo','forest','sunset','ocean','midnight','rose','amber','teal','slate'];
+  const skins = ['indigo','forest','sunset','ocean','midnight','rose','amber','teal','slate','kobalt'];
   skins.forEach(s => document.body.classList.remove('skin-'+s));
   if(skin && skin !== 'indigo') document.body.classList.add('skin-'+skin);
   // midnight je vždy tmavý
-  if(skin === 'midnight' && !dark){ dark=true; document.body.classList.add('dark'); sv('dark2',true); }
+  if((skin === 'midnight' || skin === 'kobalt') && !dark){ dark=true; document.body.classList.add('dark'); sv('dark2',true); }
 }
 function setSkin(skin){
   profile = {...profile, skin, _profileTs:Date.now()};
   sv('prof2', profile);
   applySkin(skin);
-  const names={indigo:'Indigo',forest:'Forest',sunset:'Sunset',ocean:'Ocean',midnight:'Midnight',rose:'Rose'};
+  const names={kobalt:'Kobalt',indigo:'Indigo',forest:'Forest',sunset:'Sunset',ocean:'Ocean',midnight:'Midnight',rose:'Rose'};
   setToast('🎨 Skin: '+(names[skin]||skin));
   render();
   scheduleSync();
