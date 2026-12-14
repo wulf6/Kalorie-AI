@@ -1340,6 +1340,19 @@ function render(){
           </div>
           <div id="api-test-result" style="display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:13px"></div>
         </div>
+        ${keyStatus?(()=>{ const cur=localStorage.getItem("gemini_model")||"–", pin=localStorage.getItem("gemini_model_manual")||"";
+          let avail=[]; try{avail=JSON.parse(localStorage.getItem("gemini_models_avail")||"[]");}catch(_){}
+          const opts=[...new Set([pin,...avail,...GEMINI_MODELS].filter(Boolean))];
+          const ts=parseInt(localStorage.getItem("gemini_check_ts")||"0");
+          return `<div>
+          <label style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:8px">GEMINI MODEL</label>
+          <select class="inp" onchange="setGeminiManual(this.value)" style="font-size:13px">
+            <option value="" ${pin?"":"selected"}>Automaticky (nejnovější fungující)</option>
+            ${opts.map(m=>`<option value="${m}" ${m===pin?"selected":""}>${m}</option>`).join("")}
+          </select>
+          <div id="gem-model-info" style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5">Používá se: <b>${pin||cur}</b>${pin?" (ručně)":""}<br>Kontrola nových modelů: ${ts?new Date(ts).toLocaleDateString("cs-CZ"):"zatím neproběhla"} · automaticky 1× týdně</div>
+          <button onclick="checkGeminiNow()" style="margin-top:8px;width:100%;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--text);font-weight:600;font-size:13px;cursor:pointer">🔄 Zkontrolovat modely nyní</button>
+        </div>`; })():""}
         <div style="padding:14px;background:var(--surface);border-radius:12px;border:1px solid ${syncOk?"#bbf7d0":"var(--border)"}">
           <div style="font-weight:700;font-size:13px;margin-bottom:4px">☁️ Sync mezi zařízeními</div>
           <div style="font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.6">
@@ -1378,7 +1391,7 @@ function render(){
 
         <div style="padding:14px;background:var(--surface);border-radius:12px;border:1px solid var(--border)">
           <div style="font-weight:700;font-size:13px;margin-bottom:4px">🔀 Proxy URL <span style="font-weight:400;color:var(--muted)">(volitelné – pro Gemini AI)</span></div>
-          <div style="font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.6">Pro AI z GitHub Pages potřebuješ Cloudflare Worker proxy.</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.6">Není potřeba – Gemini se volá přímo. Vyplň jen, pokud máš vlastní proxy; když neodpovídá, aplikace jde napřímo.</div>
           <input class="inp" type="text" id="proxy-url-inp" placeholder="https://tvuj-worker.workers.dev" style="margin-bottom:8px;font-size:13px" autocomplete="off" autocapitalize="off" spellcheck="false"/>
           <div style="display:flex;gap:8px">
             <button onclick="saveProxyUrl()" style="flex:1;padding:11px;background:linear-gradient(135deg,#0f766e,#0d9488);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:13px;cursor:pointer">💾 Uložit proxy</button>
@@ -2060,6 +2073,8 @@ function clearPhoto(){ _photoBase64=null; document.getElementById("ai-photo-prev
 // Modely s bezplatnou úrovní; starší Google postupně vypíná, proto fallback + automatické hledání
 const GEMINI_MODELS=["gemini-3.6-flash","gemini-3.8-flash","gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-3-flash-preview","gemini-2.5-flash-lite"];
 function gemText(d){ return ((d&&d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).filter(p=>p.text&&!p.thought).map(p=>p.text).join(""); }
+// Verze z názvu modelu (gemini-3.6-flash → 3.6); flash před flash-lite, pro až nakonec (zdarma bývá zřídka)
+function gemRank(n){ const v=parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/)||[0,0])[1])||0; return v*10 - (/lite/.test(n)?1:0) - (/pro/.test(n)?3:0) - (/preview|exp/.test(n)?0.5:0); }
 async function discoverGeminiModels(key){
   try{
     const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":key}});
@@ -2067,15 +2082,48 @@ async function discoverGeminiModels(key){
     const d=await r.json();
     return (d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent"))
       .map(m=>m.name.replace(/^models\//,""))
-      .filter(n=>/flash/.test(n) && !/image|tts|live|audio|transcribe|embed|thinking/.test(n))
-      .sort((a,b)=>{const v=x=>parseFloat((x.match(/gemini-(\d+(?:\.\d+)?)/)||[0,0])[1]);return (v(b)-v(a))||(/lite/.test(a)-/lite/.test(b));});
+      .filter(n=>/^gemini-/.test(n) && !/image|tts|live|audio|transcribe|embed|robotics|computer-use|banana|customtools|-\d{3}$/.test(n))
+      .sort((a,b)=>gemRank(b)-gemRank(a));
   }catch(_){return [];}
+}
+// Krátký zkušební dotaz – ověří, že model odpovídá a je pro tento klíč zdarma/dostupný
+async function probeGeminiModel(key,model){
+  try{
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:"Odpověz jen: OK"}]}]})});
+    return r.status===200;
+  }catch(_){ return false; }
+}
+// Jednou týdně (nebo na požádání): najdi nejnovější fungující model a přepni na něj (ruční volba má přednost)
+async function checkGeminiModels(force){
+  const key=profile.geminiKey; if(!key) return null;
+  const last=parseInt(localStorage.getItem("gemini_check_ts")||"0");
+  if(!force && Date.now()-last < 7*24*3600*1000) return null;
+  const list=await discoverGeminiModels(key);
+  if(!list.length) return null;   // offline nebo klíč neplatný – zkusí se příště
+  localStorage.setItem("gemini_models_avail",JSON.stringify(list.slice(0,25)));
+  localStorage.setItem("gemini_check_ts",String(Date.now()));
+  const cur=localStorage.getItem("gemini_model");
+  let best=null;
+  for(const m of list.slice(0,6)){
+    if(cur && gemRank(m)<=gemRank(cur)) break;          // nic novějšího než současný
+    if(await probeGeminiModel(key,m)){ best=m; break; }
+  }
+  if(best){ localStorage.setItem("gemini_model",best); }
+  else if(!cur){ for(const m of [...GEMINI_MODELS,...list]){ if(await probeGeminiModel(key,m)){ best=m; localStorage.setItem("gemini_model",m); break; } } }
+  return best;
+}
+function setGeminiManual(v){ if(v) localStorage.setItem("gemini_model_manual",v); else localStorage.removeItem("gemini_model_manual"); setToast(v?"🤖 Model: "+v:"🤖 Model: automaticky"); render(); }
+async function checkGeminiNow(){
+  const el=document.getElementById("gem-model-info"); if(el) el.textContent="⏳ Zjišťuji dostupné modely…";
+  const best=await checkGeminiModels(true);
+  setToast(best?"✅ Přepnuto na "+best:(localStorage.getItem("gemini_models_avail")?"✓ Současný model je nejnovější dostupný":"⚠️ Seznam modelů nejde načíst"));
+  render();
 }
 async function callGemini(key,prompt,imageBase64=null,imageMime="image/jpeg"){
   const parts=[]; if(imageBase64)parts.push({inline_data:{mime_type:imageMime,data:imageBase64}}); parts.push({text:prompt});
   const body={contents:[{parts}]}; let lastError=null;
-  const ok=localStorage.getItem("gemini_model");
-  let order=[...new Set([ok,...GEMINI_MODELS].filter(Boolean))];
+  const ok=localStorage.getItem("gemini_model"), pin=localStorage.getItem("gemini_model_manual");
+  let order=[...new Set([pin,ok,...GEMINI_MODELS].filter(Boolean))];
   let discovered=false;
   for(let i=0;i<order.length;i++){
     const model=order[i];
@@ -2085,7 +2133,7 @@ async function callGemini(key,prompt,imageBase64=null,imageMime="image/jpeg"){
       if(proxyUrl){ try{ resp=await fetch(proxyUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key,body,model})}); if(!resp.ok) resp=null; }catch(_){ resp=null; } }
       if(!resp){const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;resp=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});}
       const data=await resp.json().catch(()=>({})); if(resp.status===200){ try{localStorage.setItem("gemini_model",model);}catch(_){} return data; }
-      if(resp.status===404||resp.status===429||resp.status===503){ if(model===ok) localStorage.removeItem("gemini_model"); lastError=new Error((data?.error?.message||"HTTP "+resp.status)); continue; }
+      if(resp.status===404||resp.status===429||resp.status===503){ if(model===ok) localStorage.removeItem("gemini_model"); if(model===pin&&resp.status===404) localStorage.removeItem("gemini_model_manual"); lastError=new Error((data?.error?.message||"HTTP "+resp.status)); continue; }
       if(resp.status===404||(data?.error?.message||"").includes("not found"))continue;
       if((data?.error?.message||"").includes("quota")||(data?.error?.message||"").includes("limit: 0")||(data?.error?.message||"").includes("RESOURCE_EXHAUSTED"))continue;
       throw new Error(data?.error?.message||"HTTP "+resp.status);
@@ -2842,7 +2890,7 @@ function checkDayChange(){
 }
 setInterval(checkDayChange, 60000);
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) checkDayChange(); });
-loadFoodDB().then(()=>{ applyUserFoods(); render(); return doSync(); }).catch(err=>{console.error(err);render();});
+loadFoodDB().then(()=>{ applyUserFoods(); render(); setTimeout(()=>checkGeminiModels(false).catch(()=>{}),15000); return doSync(); }).catch(err=>{console.error(err);render();});
 if(profile.notifEnabled) scheduleNotification();
 
 // ── Auto-sync ─────────────────────────────────────────────────────────────────
