@@ -101,6 +101,49 @@ body{background:var(--bg);color:var(--text);transition:background .3s,color .3s}
 .sheet-footer{flex-shrink:0;padding-top:12px;border-top:1px solid var(--border);margin-top:8px}
 
 .entry{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:8px;animation:slideUp .22s ease}
+.entry{border-radius:12px;background:var(--surface);border-color:transparent}
+.top-bar{background:var(--bg);padding:10px 16px 6px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between}
+.icon-btn{background:var(--card);border:1px solid var(--border);border-radius:12px;width:38px;height:38px;font-size:17px;cursor:pointer}
+.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
+.week-strip .day{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border:none;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer}
+.week-strip .day.today{background:var(--accent);color:#fff;cursor:default}
+.week-strip .dot{width:4px;height:4px;border-radius:50%;background:currentColor;margin-top:2px}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:16px 12px;margin-bottom:12px}
+.hero-side{flex:1;text-align:center}
+.hero-num{font-size:20px;font-weight:800}
+.hero-lbl{font-size:11px;color:var(--muted)}
+.macro-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.macro-mini{cursor:pointer}
+.glass-row{display:flex;flex-wrap:wrap;gap:4px}
+.glass-row{flex-wrap:nowrap;justify-content:space-between}
+.glass{flex:1;max-width:28px;height:34px;border:none;background:transparent;cursor:pointer;padding:0 2px}
+.glass span{display:block;height:100%;border:2px solid #93c5fd;border-top-width:1px;border-radius:3px 3px 7px 7px;background:transparent}
+.glass.full span{background:#3b82f6;border-color:#3b82f6}
+.tip-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted);margin-bottom:12px}
+.chip{padding:6px 11px;background:var(--card);border:1px solid var(--border);border-radius:20px;font-size:12px;cursor:pointer;color:var(--text)}
+.chip-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip-row::-webkit-scrollbar{display:none}
+.chip-row button{flex-shrink:0}
+.sec-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.link-btn{background:none;border:none;color:var(--accent);font-size:12px;font-weight:600;cursor:pointer;padding:2px}
+.meal-card{background:var(--card);border:1px solid var(--border);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.meal-card.empty{border-style:dashed;background:transparent}
+.meal-head{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;cursor:pointer}
+.meal-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.plus-btn{width:34px;height:34px;flex-shrink:0;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.ghost-btn{flex:1;padding:10px;background:transparent;border:1px solid var(--border);border-radius:12px;color:var(--muted);font-size:13px;cursor:pointer}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:250;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:var(--card);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;border:none;background:none;color:var(--muted);font-size:11px;cursor:pointer;padding:4px 0}
+.nav-item .nav-ic{font-size:20px;filter:grayscale(1);opacity:.7}
+.nav-item.active{color:var(--accent);font-weight:700}
+.nav-item.active .nav-ic{filter:none;opacity:1}
+.nav-plus{width:54px;height:54px;margin-top:-26px;border-radius:50%;border:4px solid var(--bg);background:var(--accent);color:#fff;font-size:30px;line-height:1;cursor:pointer;transition:transform .2s}
+.nav-plus.open{transform:rotate(45deg)}
+.plus-overlay{position:fixed;inset:0;z-index:240;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.plus-sheet{width:100%;max-width:640px;background:var(--card);border-radius:20px 20px 0 0;padding:16px 16px calc(90px + env(safe-area-inset-bottom));animation:slideUp .2s ease}
+.plus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.plus-item{display:flex;flex-direction:column;align-items:center;gap:6px;border:none;background:none;color:var(--text);font-size:12px;cursor:pointer;padding:4px 0}
+.plus-ic{width:52px;height:52px;border-radius:16px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:24px}
 
 .slot-btn{padding:5px 11px;border-radius:99px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .2s}
 .slot-btn.active{border-color:var(--accent);color:var(--accent);font-weight:700}
@@ -638,22 +681,21 @@ function render(){
   const vodaPct   = Math.min(T.voda/tg.voda*100,100);
   const bySlot    = SLOTS.map(s=>({slot:s,items:entries.filter(e=>e.slot===s&&!e._del)}));
 
-  let html = `<div style="min-height:100vh;padding-bottom:80px;max-width:1200px;margin:0 auto">
-  <div class="sticky-header" style="background:var(--card);border-bottom:1px solid var(--border);padding:0 14px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between">
-    <div style="display:flex;overflow-x:auto">
-      <button class="tab-btn${tab==="dnes"?" active":""}" onclick="setTab('dnes')">🍽 Dnes</button>
-      <button class="tab-btn${tab==="recept"?" active":""}" onclick="setTab('recept')">👨‍🍳 Recept</button>
-      <button class="tab-btn${tab==="historie"?" active":""}" onclick="setTab('historie')">📅 Historie</button>
-      <button class="tab-btn${tab==="aktivity"?" active":""}" onclick="setTab('aktivity')">🏃 Aktivity</button>
-      <button class="tab-btn${tab==="profil"?" active":""}" onclick="setTab('profil')">⚙️ Profil</button>
+  const _dnyTydne = ["neděle","pondělí","úterý","středa","čtvrtek","pátek","sobota"];
+  const _now = new Date();
+  let html = `<div style="min-height:100vh;padding-bottom:96px;max-width:1200px;margin:0 auto">
+  <div class="sticky-header top-bar">
+    <div>
+      <div style="font-size:17px;font-weight:800">${{dnes:"Dnes",recept:"Recept",historie:"Historie",aktivity:"Aktivity",profil:"Profil"}[tab]||"Kalorie"}</div>
+      ${tab==="dnes"?`<div style="font-size:11px;color:var(--muted)">${_dnyTydne[_now.getDay()]} ${_now.getDate()}. ${_now.getMonth()+1}.</div>`:""}
     </div>
-    <button onclick="toggleDark()" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:18px;flex-shrink:0">${dark?"☀️":"🌙"}</button>
+    <button onclick="toggleDark()" class="icon-btn" aria-label="Tmavý režim">${dark?"☀️":"🌙"}</button>
   </div>`;
 
   if(tab==="recept"){
     const rTot = recipe.reduce((a,i)=>({k:a.k+i.k,b:a.b+i.b,s:a.s+i.s,t:a.t+i.t,g:a.g+i.g}),{k:0,b:0,s:0,t:0,g:0});
     html += `<div style="max-width:900px;margin:0 auto;padding:14px 16px">
-      <div style="font-size:18px;font-weight:800;margin-bottom:4px">👨‍🍳 ${editId?"Editace jídla":"Receptář"}</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">${editId?"Editace jídla":"Receptář"}</div>
       <div style="font-size:13px;color:var(--muted);margin-bottom:16px">${editId?"Uprav složení a ulož zpět":"Sestav jídlo ze složek, přiřaď porci a ulož"}</div>
       <div class="card" style="padding:16px;margin-bottom:12px">
         <div style="font-weight:700;font-size:13px;margin-bottom:10px;color:var(--muted)">PŘIDAT SLOŽKU</div>
@@ -706,65 +748,122 @@ function render(){
 
   if(tab==="dnes"){
     const actBurnToday = Math.round((ls("act_log",[])).filter(a=>a.d===TODAY()).reduce((s,e)=>s+(e.kcal||0),0));
-    html += `<div style="max-width:900px;margin:0 auto;padding:14px 16px">
+    const zbyva = Math.round(kcalLimit - T.kcal + actBurnToday);
+    const ringPct = Math.min(T.kcal/((kcalLimit+actBurnToday)||1),1);
+    const ringCol = zbyva<0 ? "#ef4444" : "var(--accent)";
+    const R=58, C=2*Math.PI*R;
+    // týdenní pás
+    const week = [];
+    for(let i=6;i>=0;i--){ const d=new Date(Date.now()-i*86400000); week.push({d, key:dayStr(d)}); }
+    const zkratky=["Ne","Po","Út","St","Čt","Pá","So"];
+    // makro lišty
+    const macroBar = (label,val,max,color,type,name)=>{
+      const pct=Math.min(val/(max||1),1), over=val>max*1.1, ok=val>=max*0.9&&!over;
+      const col= over?"#ef4444":ok?"#22c55e":color;
+      return `<div class="macro-mini" onclick="showMacroDetail('${name}','${type}')">
+        <div style="font-size:11px;font-weight:600">${label}</div>
+        <div class="prog-bar" style="height:6px;margin:5px 0 4px"><div class="prog-fill" style="width:${pct*100}%;background:${col}"></div></div>
+        <div style="font-size:11px;color:var(--muted)">${Math.round(val)}/${max} g</div>
+      </div>`;
+    };
+    // voda – sklenice po 250 ml
+    const GLASS=250, nGlass=Math.min(Math.max(Math.ceil(tg.voda/GLASS),4),12), full=Math.floor(T.voda/GLASS);
+    let glasses="";
+    for(let i=0;i<nGlass;i++){
+      const f=i<full;
+      glasses += `<button class="glass${f?" full":""}" onclick="${f?"removeLastWater()":"quickWater(250)"}" aria-label="${f?"Odebrat sklenici":"Přidat 250 ml"}"><span></span></button>`;
+    }
+    // tip – jedno doporučení z běžných potravin
+    const tip = (()=>{
+      const gaps=[
+        {name:"bílkovin",idx:2,rem:tg.protein-T.b,pct:T.b/(tg.protein||1),list:["tvaroh","řecký jogurt","kuřecí prsa","skyr","cottage","vejce slepičí","tuňák"]},
+        {name:"vlákniny",idx:5,rem:tg.vlaknina-T.vl,pct:T.vl/(tg.vlaknina||1),list:["ovesné vločky","jablko","čočka","brokolice","chléb celozrnný","hruška"]},
+        {name:"sacharidů",idx:3,rem:tg.sacharidy-T.s,pct:T.s/(tg.sacharidy||1),list:["rýže","brambory vařené","banán","chléb","těstoviny"]},
+        {name:"tuků",idx:4,rem:tg.tuky-T.t,pct:T.t/(tg.tuky||1),list:["vlašské ořechy","mandle","avokádo","olivový olej"]}
+      ].filter(g=>g.rem>3).sort((a,b)=>a.pct-b.pct);
+      for(const g of gaps){
+        for(const n of g.list){
+          const k=dbKey(n);
+          const e=FOOD_DB[k]||Object.entries(FOOD_DB).filter(([key])=>key.startsWith(k)).map(([,v])=>v).sort((a,b)=>a[0].length-b[0].length)[0];
+          if(!e) continue;
+          const gr=getTypicalGrams(e[0]), kc=e[1]*gr/100, mac=(e[g.idx]||0)*gr/100;
+          if(mac<2 || kc>Math.max(zbyva,150)) continue;
+          return {g, e, gr, kc, mac};
+        }
+      }
+      return null;
+    })();
+    const tipHTML = tip ? `<div class="tip-row">
+        <span>💡 Chybí ${Math.round(tip.g.rem)} g ${tip.g.name}:</span>
+        <button class="chip" onclick="openQuickAdd('${tip.e[0].replace(/'/g,"\\'")}',${tip.e[1]},${tip.e[2]},${tip.e[3]},${tip.e[4]},${tip.e[5]||0})">${tip.e[0]} ${tip.gr} g <b style="color:var(--accent)">+${Math.round(tip.mac)} g</b></button>
+        <button class="link-btn" onclick="toggleExpand('tips')">${expanded.has("tips")?"méně":"více"}</button>
+      </div>` : "";
+    // jídla podle chodů
+    const mainSlots=["Snídaně","Oběd","Večeře"];
+    const mealCards = bySlot.filter(({slot,items})=>items.length||mainSlots.includes(slot)).map(({slot,items})=>{
+      const k=Math.round(items.reduce((a,e)=>a+(e.kcal||0),0));
+      const open=expanded.has("m_"+slot);
+      const names=items.filter(e=>!(e.isWater&&!e.kcal)).map(e=>e.jidlo).join(", ")||"jen pití";
+      return `<div class="meal-card${items.length?"":" empty"}">
+        <div class="meal-head" onclick="${items.length?`toggleExpand('m_${slot}')`:`openAddFor('${slot}')`}">
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700;font-size:15px">${slot}${items.length?` <span style="color:var(--muted);font-weight:500;font-size:13px">· ${k} kcal</span>`:""}</div>
+            <div class="meal-sub">${items.length?names:"Zatím nic"}</div>
+          </div>
+          ${items.length?`<span style="color:var(--muted);font-size:12px">${open?"▲":"▼"}</span>`:""}
+          <button class="plus-btn" onclick="event.stopPropagation();openAddFor('${slot}')" aria-label="Přidat do ${slot}">+</button>
+        </div>
+        ${open?`<div style="padding:0 10px 4px">${items.map(e=>entryHTML(e)).join("")}</div>`:""}
+      </div>`;
+    }).join("");
 
-      <!-- 4 RYCHLÉ AKCE -->
-      <div style="display:flex;justify-content:space-around;align-items:center;margin-bottom:16px;padding:16px 8px;background:var(--card);border-radius:18px;border:1px solid var(--border)">
-        <button onclick="openAddFood()" style="display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:none;cursor:pointer;padding:4px 8px">
-          <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#ef4444,#dc2626);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 12px rgba(239,68,68,.35)">🍽</div>
-          <span style="font-size:12px;font-weight:600;color:var(--text)">Zapsat jídlo</span>
-        </button>
-        <button onclick="openAddDrink()" style="display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:none;cursor:pointer;padding:4px 8px">
-          <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 12px rgba(59,130,246,.35)">💧</div>
-          <span style="font-size:12px;font-weight:600;color:var(--text)">Zapsat pití</span>
-        </button>
-        <button onclick="openAddActivity()" style="display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:none;cursor:pointer;padding:4px 8px">
-          <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 12px rgba(34,197,94,.35)">🏃</div>
-          <span style="font-size:12px;font-weight:600;color:var(--text)">Aktivita</span>
-        </button>
-        <button onclick="openAddWeight()" style="display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:none;cursor:pointer;padding:4px 8px">
-          <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#f97316,#c2410c);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 12px rgba(249,115,22,.35)">⚖️</div>
-          <span style="font-size:12px;font-weight:600;color:var(--text)">Hmotnost</span>
-        </button>
+    html += `<div style="max-width:640px;margin:0 auto;padding:6px 14px 14px">
+      <div class="week-strip">
+        ${week.map(w=>{
+          const isT=w.key===TODAY(), has=isT?entries.some(e=>!e._del):(hist[w.key]||[]).length>0;
+          return `<button class="day${isT?" today":""}" onclick="${isT?"":`openHistoryDay('${w.key}')`}">
+            <span style="font-size:11px">${zkratky[w.d.getDay()]}</span>
+            <span style="font-size:15px;font-weight:700">${w.d.getDate()}</span>
+            <span class="dot" style="opacity:${has?1:0}"></span>
+          </button>`;}).join("")}
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
-        <div class="card" style="padding:14px">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
-            <span style="color:#6366f1;font-weight:700;font-size:13px">Kalorie</span>
-            <span style="color:var(--muted);font-size:11px">${Math.round(T.kcal)}/${kcalLimit}</span>
-          </div>
-          <div class="prog-bar"><div class="prog-fill" style="width:${kcalPct}%;background:${kcalPct>100?"#ef4444":"linear-gradient(90deg,#6366f1,#8b5cf6)"}"></div></div>
-          <div style="margin-top:5px;font-size:11px;color:${T.kcal>kcalLimit?"#ef4444":"#22c55e"};font-weight:600;text-align:right">
-            ${T.kcal>kcalLimit?"⚠️ +"+Math.round(T.kcal-kcalLimit)+" kcal":Math.round(kcalLimit-T.kcal)+" zbývá"}
-          </div>
-          ${tg.hubnuti?`<div style="margin-top:4px;font-size:10px;color:var(--muted)">Deficit: −${tg.deficit} kcal/den</div>`:""}
-          ${actBurnToday>0?`<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border)">
-            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
-              <span style="color:#f97316;font-weight:700;font-size:11px">🏃 Výdej</span>
-              <span style="color:var(--muted);font-size:11px">−${actBurnToday} kcal</span>
-            </div>
-            <div class="prog-bar"><div class="prog-fill" style="width:${Math.min(actBurnToday/kcalLimit*100,100)}%;background:linear-gradient(90deg,#f97316,#fb923c)"></div></div>
-            <div style="font-size:11px;font-weight:700;color:${(T.kcal-actBurnToday)<kcalLimit?"#22c55e":"#ef4444"};text-align:right;margin-top:3px">${Math.round(T.kcal-actBurnToday)} čistě</div>
-          </div>`:""}
-        </div>
-        <div class="card" style="padding:14px">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
-            <span style="font-weight:700;color:#3b82f6;font-size:13px">💧 Tekutiny</span>
-            <span style="font-size:11px;font-weight:700;color:#3b82f6">${Math.round(T.voda)}/${tg.voda}</span>
-          </div>
-          <div class="prog-bar"><div class="prog-fill" style="width:${vodaPct}%;background:linear-gradient(90deg,#3b82f6,#60a5fa)"></div></div>
-          <div style="font-size:11px;color:${T.voda>=tg.voda?"#22c55e":"#3b82f6"};margin-top:5px;text-align:right;font-weight:600">
-            ${T.voda>=tg.voda?"✓ Splněno!":"zbývá "+Math.round(tg.voda-T.voda)+" ml"}
+
+      <div class="card hero">
+        <div class="hero-side"><div class="hero-num">${Math.round(T.kcal)}</div><div class="hero-lbl">Snědeno</div></div>
+        <div style="position:relative;width:150px;height:150px;flex-shrink:0">
+          <svg width="150" height="150" style="transform:rotate(-90deg)">
+            <circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--track)" stroke-width="12"/>
+            <circle cx="75" cy="75" r="${R}" fill="none" stroke="${ringCol}" stroke-width="12" stroke-linecap="round"
+              stroke-dasharray="${ringPct*C} ${C}" style="transition:stroke-dasharray .5s ease"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div style="font-size:28px;font-weight:800;color:${zbyva<0?"#ef4444":"var(--text)"}">${Math.abs(zbyva).toLocaleString("cs-CZ")}</div>
+            <div style="font-size:12px;color:var(--muted)">${zbyva<0?"kcal přes":"kcal zbývá"}</div>
           </div>
         </div>
+        <div class="hero-side"><div class="hero-num">${actBurnToday}</div><div class="hero-lbl">Spáleno</div></div>
       </div>
-      <div class="card" style="padding:16px;margin-bottom:12px;display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;align-items:flex-start">
-        <div onclick="showMacroDetail('Bílkoviny','protein')" style="cursor:pointer">${ring(T.b,tg.protein,"#3b82f6","Bílkoviny","g")}</div>
-        <div onclick="showMacroDetail('Sacharidy','carbs')" style="cursor:pointer">${ring(T.s,tg.sacharidy,"#f59e0b","Sacharidy","g")}</div>
-        <div onclick="showMacroDetail('Tuky','fat')" style="cursor:pointer">${ring(T.t,tg.tuky,"#10b981","Tuky","g")}</div>
-        <div onclick="showMacroDetail('Vláknina','fiber')" style="cursor:pointer">${ring(T.vl,tg.vlaknina,"#8b5cf6","Vláknina","g")}</div>
+      <div class="macro-row">
+        ${macroBar("Bílkoviny",T.b,tg.protein,"#3b82f6","protein","Bílkoviny")}
+        ${macroBar("Sacharidy",T.s,tg.sacharidy,"#f59e0b","carbs","Sacharidy")}
+        ${macroBar("Tuky",T.t,tg.tuky,"#10b981","fat","Tuky")}
+        ${macroBar("Vláknina",T.vl,tg.vlaknina,"#8b5cf6","fiber","Vláknina")}
       </div>
-      ${(()=>{
+      <div style="font-size:11px;color:var(--muted);text-align:center;margin:-4px 0 12px">Cíl ${kcalLimit} kcal${tg.hubnuti?` · deficit ${tg.deficit} kcal/den`:""}</div>
+
+      <div class="card" style="padding:12px 14px;margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-weight:700">💧 Voda</span>
+          <span style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:12px;color:${T.voda>=tg.voda?"#22c55e":"var(--muted)"}">${(T.voda/1000).toLocaleString("cs-CZ",{maximumFractionDigits:2})} / ${(tg.voda/1000).toLocaleString("cs-CZ",{maximumFractionDigits:1})} l</span>
+            <button class="link-btn" onclick="openAddDrink()">jiný nápoj</button>
+          </span>
+        </div>
+        <div class="glass-row">${glasses}</div>
+      </div>
+
+      ${tipHTML}
+      ${expanded.has("tips")?`${(()=>{
         const pct = (val,max) => max>0 ? val/max : 1;
         const tips = [
           {key:'b', label:'Bílkoviny', color:'#3b82f6', pct:pct(T.b,tg.protein),   dbIdx:2, rem:Math.max(0,Math.round(tg.protein-T.b))},
@@ -810,7 +909,7 @@ function render(){
         });
         html += '</div>';
         return html;
-      })()}
+      })()}`:""}
       ${(()=>{
         const yesterday = dayStr(new Date(Date.now()-86400000));
         const yd = hist[yesterday]||[];
@@ -823,23 +922,15 @@ function render(){
           '<button onclick="repeatYesterday('+i+')" style="padding:6px 11px;background:var(--surface);border:1px solid var(--border);border-radius:20px;font-size:12px;cursor:pointer;color:var(--text);white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis">'
           +e.jidlo+' <span style="color:var(--muted)">'+Math.round(e.kcal||0)+'</span></button>'
         ).join('');
-        return '<div class="card" style="padding:14px;margin-bottom:12px"><div style="font-weight:700;font-size:12px;color:var(--muted);letter-spacing:.05em;margin-bottom:10px">🔁 VČERA — PŘIDAT ZNOVU</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+chips+'</div></div>';
+        return '<div style="margin:4px 0 14px"><div class="sec-label">🔁 Včera – přidat znovu</div><div class="chip-row">'+chips+'</div></div>';
       })()}
-      ${bySlot.filter(s=>s.items.length>0).map(({slot,items})=>`
-        <div style="margin-bottom:14px">
-          <div style="padding:4px 3px 8px;display:flex;justify-content:space-between;align-items:center">
-            <span style="color:#6366f1;font-size:11px;font-weight:700;letter-spacing:.05em">${slot.toUpperCase()}</span>
-            <span style="color:var(--muted);font-size:12px">${Math.round(items.reduce((a,e)=>a+e.kcal,0))} kcal</span>
-          </div>
-          ${items.map(e=>entryHTML(e)).join("")}
-        </div>`).join("")}
-      ${entries.length===0?`
-        <div style="text-align:center;padding:60px 20px;color:var(--muted)">
-          <div style="font-size:56px;margin-bottom:12px">🍽</div>
-          <div style="font-size:17px;font-weight:600;margin-bottom:6px">Nic ještě nezapsáno</div>
-          <div style="font-size:13px">Klikni na + dole pro přidání jídla</div>
-        </div>` : ""}
-      ${entries.length>0?`<div style="display:flex;gap:8px;margin-top:4px"><button onclick="showDailyReport()" style="flex:1;padding:11px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;border-radius:12px;color:#fff;font-size:13px;cursor:pointer;font-weight:700">📋 Report dne</button><button onclick="confirmReset()" style="flex:1;padding:11px;background:transparent;border:1px solid var(--border);border-radius:12px;color:var(--muted);font-size:13px;cursor:pointer">🗑 Reset dne</button></div>`:""}
+
+      ${mealCards}
+
+      ${entries.filter(e=>!e._del).length>0?`<div style="display:flex;gap:8px;margin-top:10px">
+        <button onclick="showDailyReport()" class="ghost-btn">📋 Report dne</button>
+        <button onclick="confirmReset()" class="ghost-btn">🗑 Reset dne</button>
+      </div>`:""}
     </div>`;
   }
 
@@ -866,7 +957,7 @@ function render(){
       return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:default" title="'+d.d+': '+d.kcal+' kcal">'+valLabel+'<div style="width:100%;height:'+h+'px;background:'+col+';border-radius:3px 3px 0 0;'+outline+'"></div><div style="font-size:8px;color:'+labelCol+';font-weight:'+labelW+'">'+label+'</div></div>';
     }).join("");
     html += '<div style="max-width:900px;margin:0 auto;padding:14px 16px">'+
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-size:18px;font-weight:800">📅 Historie jídel</div><button onclick="showDailyReport()" style="padding:8px 14px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;border-radius:10px;color:#fff;font-size:12px;font-weight:700;cursor:pointer">📋 Report dne</button></div>'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-size:13px;color:var(--muted)">Uložené dny</div><button onclick="showDailyReport()" style="padding:8px 14px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;border-radius:10px;color:#fff;font-size:12px;font-weight:700;cursor:pointer">📋 Report dne</button></div>'+
       '<div class="card" style="padding:16px;margin-bottom:16px">'+
         '<div style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.05em;margin-bottom:12px">KALORIE — POSLEDNÍCH 14 DNÍ</div>'+
         '<div style="display:flex;align-items:flex-end;gap:3px;height:80px;position:relative">'+
@@ -925,7 +1016,6 @@ function render(){
     const todayActs = actLog.filter(a=>a.d===TODAY());
     const totalBurn = Math.round(todayActs.reduce((a,e)=>a+(e.kcal||0),0));
     html += `<div style="max-width:900px;margin:0 auto;padding:14px 16px">
-      <div style="font-size:18px;font-weight:800;margin-bottom:4px">🏃 Aktivity</div>
       <div style="font-size:13px;color:var(--muted);margin-bottom:14px">Zaznamenej pohyb a zjisti výdej kalorií</div>
       ${totalBurn>0?`<div class="card" style="padding:14px;margin-bottom:12px;background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(139,92,246,.08));border-color:#a5b4fc">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -986,7 +1076,6 @@ function render(){
   if(tab==="profil"){
     const tg2 = targets();
     html += `<div id="profil-container" style="max-width:500px;margin:0 auto;padding:14px">
-      <div style="font-size:18px;font-weight:800;margin-bottom:14px">⚙️ Profil</div>
       <div style="display:flex;gap:0;margin-bottom:16px;background:var(--surface);border-radius:10px;padding:3px;border:1px solid var(--border)">
         ${[["zakladni","👤 Základní"],["hubnuti","⚖️ Hubnutí"],["vaha","⚖️ Váha"],["makra","🎯 Makra"],["api","🔑 API"]].map(([k,l])=>`
           <button onclick="setProfTab('${k}')" style="flex:1;padding:8px;border:none;border-radius:8px;font-size:12px;font-weight:${profTab===k?700:500};cursor:pointer;background:${profTab===k?"#6366f1":"transparent"};color:${profTab===k?"#fff":"var(--muted)"}">
@@ -1252,6 +1341,32 @@ function render(){
   }
 
   html += `</div>`;
+  const navItem=(t,ic,l)=>`<button class="nav-item${tab===t?" active":""}" onclick="setTab('${t}')"><span class="nav-ic">${ic}</span><span>${l}</span></button>`;
+  html += `<nav class="bottom-nav">
+    ${navItem("dnes","🏠","Dnes")}
+    ${navItem("historie","📊","Historie")}
+    <div style="display:flex;justify-content:center"><button class="nav-plus${plusMenu?" open":""}" onclick="togglePlus()" aria-label="Přidat">+</button></div>
+    ${navItem("aktivity","🏃","Aktivity")}
+    ${navItem("profil","⚙️","Profil")}
+  </nav>`;
+  if(plusMenu){
+    const act=(ic,l,fn)=>`<button class="plus-item" onclick="togglePlus();${fn}"><span class="plus-ic">${ic}</span><span>${l}</span></button>`;
+    html += `<div class="plus-overlay" onclick="if(event.target===this)togglePlus()">
+      <div class="plus-sheet">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Přidat do: <b style="color:var(--text)">${slotByTime()}</b></div>
+        <div class="plus-grid">
+          ${act("📸","Foto / AI","openAddFor(slotByTime(),'ai')")}
+          ${act("✏️","Jídlo","openAddFor(slotByTime(),'manual')")}
+          ${act("📷","Čárový kód","openAddFor(slotByTime(),'ean')")}
+          ${act("⭐","Moje jídla","openAddFor(slotByTime(),'saved')")}
+          ${act("💧","Pití","openAddDrink()")}
+          ${act("🏃","Aktivita","openAddActivity()")}
+          ${act("⚖️","Hmotnost","openAddWeight()")}
+          ${act("👨‍🍳","Recept","setTab('recept')")}
+        </div>
+      </div>
+    </div>`;
+  }
   document.getElementById("app").innerHTML = html;
 
   const splash = document.getElementById("splash");
@@ -1276,17 +1391,17 @@ function render(){
 
 function entryHTML(e){ if(e._del) return ""; 
   const open = expanded.has(e.id);
-  const icon = e.source==="barcode"?"📦":e.source==="recept"?"👨‍🍳":e.source==="moje"?"⭐":e.source==="manual"?"✏️":"🤖";
+  const icon = e.source==="barcode"?"📦":e.source==="recept"?"👨‍🍳":e.source==="moje"?"⭐":"";
   return `<div class="entry">
-    <div onclick="toggleExpand(${e.id})" style="padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer">
-      <span style="font-size:20px">${icon}</span>
+    <div onclick="toggleExpand(${e.id})" style="padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer">
+      ${icon?`<span style="font-size:15px">${icon}</span>`:""}
       <div style="flex:1;min-width:0">
         <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e.jidlo}</div>
         <div style="font-size:11px;color:var(--muted)">${e.porce_g}${(e.isWater||isLiquid(e.jidlo))?"ml":"g"} · ${e.slot}</div>
         ${(e.b||e.s||e.t||e.vl)?`<div style="font-size:11px;color:var(--muted)">B:${(e.b||0).toFixed(1)} S:${(e.s||0).toFixed(1)} T:${(e.t||0).toFixed(1)}${e.vl?` Vl:${(e.vl).toFixed(1)}`:""}g</div>`:""}
       </div>
       <div style="text-align:right;flex-shrink:0">
-        <div style="font-size:18px;font-weight:800;color:#f97316">${Math.round(e.kcal)}</div>
+        <div style="font-size:16px;font-weight:700">${Math.round(e.kcal)}</div>
         <div style="font-size:10px;color:var(--muted)">kcal</div>
       </div>
       <span style="color:var(--muted);font-size:12px">${open?"▲":"▼"}</span>
@@ -1384,7 +1499,7 @@ function saveQuickAdd(){
 
 // ── Rychlé akce z hlavní obrazovky ───────────────────────────────────────────
 function openAddFood(){
-  activeSlot = "Oběd";
+  activeSlot = slotByTime();
   openAdd();
   setMode("manual");
 }
@@ -1535,10 +1650,20 @@ function applyGram(id){
 
 function toggleExpand(id){ expanded.has(id)?expanded.delete(id):expanded.add(id); render(); }
 function removeEntry(id){ entries=entries.map(e=>String(e.id)===String(id)?{...e,_del:true,_t:Date.now()}:e); sv("ent_"+TODAY(),entries); render(); scheduleSync(); }
-function setTab(t){ tab=t; render(); }
+function setTab(t){ tab=t; plusMenu=false; render(); window.scrollTo(0,0); }
+let plusMenu = false;
+function togglePlus(){ plusMenu=!plusMenu; render(); }
+function slotByTime(){ const h=new Date().getHours(); return h<10?"Snídaně":h<12?"Svačina":h<15?"Oběd":h<18?"Svačina 2":h<21?"Večeře":"Druhá večeře"; }
+function openAddFor(slot, mode){ activeSlot=slot; openAdd(); setMode(mode||"manual"); }
+function quickWater(ml){ addEntry({jidlo:"Voda", porce_g:ml, kcal:0, b:0, s:0, t:0, vl:0, isWater:true, source:"manual", slot:slotByTime()}); setToast("💧 +"+ml+" ml"); }
+function removeLastWater(){
+  const w=[...entries].reverse().find(e=>!e._del&&e.isWater&&e.jidlo==="Voda");
+  if(w){ removeEntry(w.id); setToast("💧 −"+w.porce_g+" ml"); }
+}
+function openHistoryDay(d){ expanded.add("h_"+d); setTab("historie"); }
 function setProfTab(t){ profTab=t; render(); }
 function toggleDark(){ dark=!dark; document.body.classList.toggle("dark",dark); sv("dark2",dark); render(); }
-function addEntry(data){ entries=[...entries,{...data,id:Date.now(),slot:activeSlot}]; sv("ent_"+TODAY(),entries); render(); markDirty(); scheduleSync(); }
+function addEntry(data){ entries=[...entries,{...data,id:Date.now(),slot:data.slot||activeSlot}]; sv("ent_"+TODAY(),entries); render(); markDirty(); scheduleSync(); }
 function updProf(k,v){ profile={...profile,[k]:v,_profileTs:Date.now()}; sv("prof2",profile); render(); scheduleSync(); }
 
 function saveApiKey(){
