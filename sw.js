@@ -1,4 +1,4 @@
-const CACHE = "kalorie-v10";
+const CACHE = "kalorie-v11";
 const ASSETS = [
   "./index.html",
   "./manifest.json",
@@ -30,6 +30,20 @@ self.addEventListener("fetch", e => {
   // Gemini API a OpenFoodFacts jdou vždy přes síť
   if (url.hostname.includes("googleapis.com") ||
       url.hostname.includes("openfoodfacts.org")) {
+    return;
+  }
+
+  // Stránka (HTML): nejdřív síť, aby se nové verze projevily hned; offline z cache
+  if (e.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/")) {
+    e.respondWith(
+      fetch(e.request).then(resp => {
+        if (resp.ok && url.origin === self.location.origin) {
+          const clone = resp.clone();
+          caches.open(CACHE).then(c => c.put(e.request, clone));
+        }
+        return resp;
+      }).catch(() => caches.match(e.request).then(c => c || caches.match("./index.html")))
+    );
     return;
   }
 
