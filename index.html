@@ -2564,6 +2564,7 @@ setInterval(()=>{
 }, 5 * 60 * 1000);
 
 if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(reg=>reg.update()).catch(()=>{});
   navigator.serviceWorker.getRegistrations().then(regs=>{ regs.forEach(reg=>reg.update()); });
 }
 
