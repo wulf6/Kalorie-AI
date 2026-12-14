@@ -709,6 +709,10 @@ const dayStr = (d=new Date()) => d.getFullYear()+"-"+String(d.getMonth()+1).padS
 const TODAY = () => dayStr();
 const ls = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch{ return d; } };
 const sv = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} };
+// Bezpečnost: texty z cizích zdrojů (Open Food Facts, Gemini, server) nikdy nevkládat do HTML neošetřené
+const escH = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const jsArg = s => escH(String(s==null?"":s).replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/[\r\n]/g," "));   // pro '…' uvnitř onclick
+const cleanName = s => String(s==null?"":s).replace(/[<>"`\\\u0000-\u001f]/g," ").replace(/\s+/g," ").trim().slice(0,120);
 
 let dark       = ls("dark2", false);
 let tab        = "dnes";
@@ -867,7 +871,7 @@ function render(){
         ${recipe.map(i=>`
           <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
             <div>
-              <div style="font-weight:600;font-size:14px">${i.j}</div>
+              <div style="font-weight:600;font-size:14px">${escH(i.j)}</div>
               <div style="font-size:12px;color:var(--muted)">${i.g}g · ${Math.round(i.k)} kcal · B:${i.b.toFixed(1)} S:${i.s.toFixed(1)} T:${i.t.toFixed(1)}</div>
             </div>
             <button onclick="removeRecipeItem(${i.id})" style="background:#fef2f2;border:none;color:#ef4444;padding:4px 10px;border-radius:8px;cursor:pointer;font-size:16px">×</button>
@@ -935,14 +939,14 @@ function render(){
       }
       return null;
     })();
-    const tipHTML = tip ? `<button class="quick-btn tip" onclick="openQuickAdd('${tip.e[0].replace(/'/g,"\\'")}',${tip.e[1]},${tip.e[2]},${tip.e[3]},${tip.e[4]},${tip.e[5]||0})">💡 <span>${tip.e[0]} ${tip.gr} g<br><span class="quick-sub">+${Math.round(tip.mac)} g ${tip.g.name}</span></span></button>` : "";
+    const tipHTML = tip ? `<button class="quick-btn tip" onclick="openQuickAdd('${jsArg(tip.e[0])}',${tip.e[1]},${tip.e[2]},${tip.e[3]},${tip.e[4]},${tip.e[5]||0})">💡 <span>${escH(tip.e[0])} ${tip.gr} g<br><span class="quick-sub">+${Math.round(tip.mac)} g ${tip.g.name}</span></span></button>` : "";
     const ydItems = (()=>{ const yd=hist[dayStr(new Date(Date.now()-86400000))]||[]; const seen=new Set(), u=[]; yd.forEach(e=>{ if(!seen.has(e.jidlo)){seen.add(e.jidlo);u.push(e);} }); window._ydItems=u; return u.slice(0,8); })();
     const quickRow = `<div class="sec-row"><span class="sec-label" style="margin:0">Rychlé akce</span><span class="water-lbl" style="color:${T.voda>=tg.voda?"#22c55e":"#38bdf8"}">💧 ${(T.voda/1000).toFixed(2).replace(".",",")} / ${(tg.voda/1000).toFixed(2).replace(".",",")} l</span></div>
       <div class="quick-row">
         <button class="quick-btn water" onclick="quickWater(250)">💧 <span>+250 ml voda<br><span class="quick-sub">celkem ${Math.round(T.voda).toLocaleString("cs-CZ")} ml</span></span></button>
         ${T.voda>0?`<button class="quick-btn" onclick="removeLastWater()">↩️ <span>Vrátit<br><span class="quick-sub">poslední vodu</span></span></button>`:""}
         <button class="quick-btn" onclick="openAddDrink()">🥤 <span>Jiný nápoj<br><span class="quick-sub">čaj, káva, džus…</span></span></button>
-        ${tipHTML}${ydItems.map((e,i)=>`<button class="quick-btn" onclick="repeatYesterday(${i})">🔁 <span>${e.jidlo}<br><span class="quick-sub">${Math.round(e.kcal||0)} kcal · včera</span></span></button>`).join("")}</div>
+        ${tipHTML}${ydItems.map((e,i)=>`<button class="quick-btn" onclick="repeatYesterday(${i})">🔁 <span>${escH(e.jidlo)}<br><span class="quick-sub">${Math.round(e.kcal||0)} kcal · včera</span></span></button>`).join("")}</div>
       ${tip?`<div style="text-align:right;margin:-8px 0 10px"><button class="link-btn" onclick="toggleExpand('tips')">${expanded.has("tips")?"skrýt další tipy":"další tipy na doplnění maker"}</button></div>`:""}`;
     // jídla podle chodů
     const mainSlots=["Snídaně","Svačina","Oběd","Svačina 2","Večeře"];
@@ -955,7 +959,7 @@ function render(){
         const liq=e.isWater||isLiquid(e.jidlo);
         return `<div class="entry-row" onclick="toggleExpand(${e.id})">
           <div style="flex:1;min-width:0">
-            <div class="item-name">${liq?"💧 ":""}${e.jidlo}</div>
+            <div class="item-name">${liq?"💧 ":""}${escH(e.jidlo)}</div>
             <div class="item-meta">${e.porce_g} ${liq?"ml":"g"}${(e.b||e.s||e.t)?` · B ${Math.round(e.b||0)} · S ${Math.round(e.s||0)} · T ${Math.round(e.t||0)}`:""}</div>
           </div>
           <div class="item-kcal">${Math.round(e.kcal||0)} kcal</div>
@@ -1063,7 +1067,7 @@ function render(){
           top.forEach(({e, g, macroInPorce}) => {
             const name = e[0];
             const val = Math.round(macroInPorce);
-            html += `<button onclick="openQuickAdd('${name.replace(/'/g,"\\'")}',${e[1]},${e[2]},${e[3]},${e[4]},${e[5]||0})" style="padding:6px 11px;background:var(--surface);border:1px solid ${m.color}33;border-radius:20px;font-size:12px;cursor:pointer;color:var(--text);display:flex;align-items:center;gap:5px;max-width:200px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${name}</span><span style="color:${m.color};font-weight:700;font-size:11px;flex-shrink:0">${val}g</span></button>`;
+            html += `<button onclick="openQuickAdd('${jsArg(name)}',${e[1]},${e[2]},${e[3]},${e[4]},${e[5]||0})" style="padding:6px 11px;background:var(--surface);border:1px solid ${m.color}33;border-radius:20px;font-size:12px;cursor:pointer;color:var(--text);display:flex;align-items:center;gap:5px;max-width:200px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escH(name)}</span><span style="color:${m.color};font-weight:700;font-size:11px;flex-shrink:0">${val}g</span></button>`;
           });
           html += '</div></div>';
         });
@@ -1129,7 +1133,7 @@ function render(){
           </div>
           ${open?`<div style="border-top:1px solid var(--border);padding:10px 16px">
             ${items.map(e=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px">
-              <span>${e.jidlo} <span style="color:var(--muted)">${e.porce_g}g</span></span>
+              <span>${escH(e.jidlo)} <span style="color:var(--muted)">${e.porce_g}g</span></span>
               <span style="color:#f97316;font-weight:600">${Math.round(e.kcal)} kcal</span>
             </div>`).join("")}
             <button onclick="showDailyReport('${date}')" style="width:100%;margin-top:10px;padding:9px;background:var(--surface);border:1px solid #a5b4fc;border-radius:10px;color:#6366f1;font-weight:700;font-size:13px;cursor:pointer">📋 Report tohoto dne</button>
@@ -1171,7 +1175,7 @@ function render(){
           </div>
         </div>
         ${todayActs.map(a=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid rgba(99,102,241,.15);margin-top:8px;font-size:13px">
-          <span>${a.name}</span>
+          <span>${escH(a.name)}</span>
           <span style="color:var(--muted)">${a.min} min</span>
           <span style="font-weight:700;color:#6366f1">${a.kcal} kcal</span>
           <button onclick="deleteActivity('${a.id}')" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:14px;padding:0 4px">×</button>
@@ -1205,7 +1209,7 @@ function render(){
             <div style="margin-bottom:10px">
               <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${d}</div>
               ${acts.map(a=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--border)">
-                <span>${a.name}</span>
+                <span>${escH(a.name)}</span>
                 <span style="color:var(--muted)">${a.min} min · <b style="color:#6366f1">${a.kcal} kcal</b></span>
               </div>`).join("")}
             </div>`).join("")}
@@ -1365,7 +1369,7 @@ function render(){
           <button onclick="saveSyncConfig()" style="width:100%;padding:11px;background:linear-gradient(135deg,#0ea5e9,#0284c7);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:13px;cursor:pointer">💾 Uložit a synchronizovat</button>
           ${syncOk
             ?`<div style="font-size:11px;color:#16a34a;margin-top:8px;padding:8px 10px;background:#f0fdf4;border-radius:8px">
-                ✅ Sync aktivní · <b>${profile.syncUsername}</b><br>
+                ✅ Sync aktivní · <b>${escH(profile.syncUsername)}</b><br>
                 <span style="color:var(--muted)">Stejné jméno zadej na Androidu pro sdílení dat</span>
               </div>`
             :`<div style="font-size:11px;color:var(--muted);margin-top:6px">Data se ukládají jen lokálně, dokud nezadáš jméno a heslo.</div>`}
@@ -1550,7 +1554,7 @@ function entryHTML(e){ if(e._del) return "";
     <div onclick="toggleExpand(${e.id})" style="padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer">
       ${icon?`<span style="font-size:15px">${icon}</span>`:""}
       <div style="flex:1;min-width:0">
-        <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e.jidlo}</div>
+        <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escH(e.jidlo)}</div>
         <div style="font-size:11px;color:var(--muted)">${e.porce_g}${(e.isWater||isLiquid(e.jidlo))?"ml":"g"} · ${slotLabel(e.slot)}</div>
         ${(e.b||e.s||e.t||e.vl)?`<div style="font-size:11px;color:var(--muted)">B:${(e.b||0).toFixed(1)} S:${(e.s||0).toFixed(1)} T:${(e.t||0).toFixed(1)}${e.vl?` Vl:${(e.vl).toFixed(1)}`:""}g</div>`:""}
       </div>
@@ -1916,7 +1920,8 @@ function stepWeight(d){ const i=document.getElementById("weight-modal-inp"); if(
 function openHistoryDay(d){ expanded.add("h_"+d); setTab("historie"); }
 function setProfTab(t){ profTab=t; render(); }
 function toggleDark(){ dark=!dark; document.body.classList.toggle("dark",dark); sv("dark2",dark); render(); }
-function addEntry(data){ entries=[...entries,{...data,id:Date.now(),slot:data.slot||activeSlot}]; sv("ent_"+TODAY(),entries); render(); markDirty(); scheduleSync(); }
+function addEntry(data){ const num={}; ["kcal","b","s","t","vl","porce_g"].forEach(k=>{ if(k in data){ const v=parseFloat(data[k]); num[k]=isFinite(v)?v:0; } });
+  entries=[...entries,{...data,...num,jidlo:cleanName(data.jidlo),id:Date.now(),slot:SLOTS.includes(data.slot)?data.slot:activeSlot}]; sv("ent_"+TODAY(),entries); render(); markDirty(); scheduleSync(); }
 function updProf(k,v){ profile={...profile,[k]:v,_profileTs:Date.now()}; sv("prof2",profile); render(); scheduleSync(); }
 
 function saveApiKey(){
@@ -1978,7 +1983,7 @@ function renderSavedList(){
     return `<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px">
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div style="flex:1">
-          <div style="font-weight:700;font-size:14px">${f.jidlo}</div>
+          <div style="font-weight:700;font-size:14px">${escH(f.jidlo)}</div>
           <div style="font-size:11px;color:var(--muted);margin-top:2px">${f.porce_g||0}g · ${kcal} kcal</div>
         </div>
         <div style="display:flex;gap:6px;flex-shrink:0;margin-left:8px">
@@ -1999,7 +2004,7 @@ function closeEditor(){ hideGlobalSuggest(); setMode("saved"); }
 function renderEditorIngredients(){
   const el=document.getElementById("editor-ingredients"); if(!el)return;
   if(!editorIngredients.length){ el.innerHTML=`<div style="color:var(--muted);font-size:12px;padding:8px 0">Zatím žádné složky</div>`; }
-  else { el.innerHTML=editorIngredients.map(i=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--surface);border-radius:10px;border:1px solid var(--border)"><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">${i.j}</div><div style="color:var(--muted);font-size:11px">${i.g}g · ${Math.round(i.k)} kcal</div></div><button onclick="removeEditorIng('${i.id}')" style="background:#fef2f2;border:none;color:#ef4444;font-size:15px;cursor:pointer;padding:5px 10px;border-radius:8px;margin-left:8px">×</button></div>`).join(""); }
+  else { el.innerHTML=editorIngredients.map(i=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--surface);border-radius:10px;border:1px solid var(--border)"><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">${escH(i.j)}</div><div style="color:var(--muted);font-size:11px">${i.g}g · ${Math.round(i.k)} kcal</div></div><button onclick="removeEditorIng('${i.id}')" style="background:#fef2f2;border:none;color:#ef4444;font-size:15px;cursor:pointer;padding:5px 10px;border-radius:8px;margin-left:8px">×</button></div>`).join(""); }
   const tot=editorIngredients.reduce((a,i)=>({k:a.k+i.k,b:a.b+i.b,s:a.s+i.s,t:a.t+i.t,vl:a.vl+(i.vl||0)}),{k:0,b:0,s:0,t:0,vl:0});
   const tel=document.getElementById("editor-totals"); if(tel)tel.innerHTML=`<b style="color:#f97316">${Math.round(tot.k)} kcal</b> · B:${tot.b.toFixed(1)} S:${tot.s.toFixed(1)} T:${tot.t.toFixed(1)} Vl:${tot.vl.toFixed(1)}g`;
 }
@@ -2203,7 +2208,7 @@ async function searchOpenFoodFacts(query){
       .filter(p => p.nutriments && p.product_name)
       .map(p => {
         const n = p.nutriments;
-        const name = p.product_name_cs || p.product_name || query;
+        const name = cleanName(p.product_name_cs || p.product_name || query);
         const kcal = Math.round(n["energy-kcal_100g"] || (n["energy_100g"]||0)/4.184 || 0);
         const b = parseFloat((n.proteins_100g||0).toFixed(1));
         const s = parseFloat((n.carbohydrates_100g||0).toFixed(1));
@@ -2254,7 +2259,7 @@ function showGlobalSuggest(inputEl,items,onSelect){
   sug.innerHTML=items.map((e,i)=>{
     const isOFF = e[6]==="off";
     const badge = isOFF ? `<span style="font-size:10px;background:#e0f2fe;color:#0369a1;padding:1px 5px;border-radius:4px;margin-left:4px;flex-shrink:0">OFF</span>` : '';
-    return `<div data-idx="${i}" style="padding:11px 14px;cursor:pointer;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px" onmouseenter="this.style.background='var(--surface)'" onmouseleave="this.style.background=''"><span style="font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e[0]}${badge}</span><span style="color:var(--muted);font-size:12px;flex-shrink:0">${Math.round(e[1])} kcal/100g</span></div>`;
+    return `<div data-idx="${i}" style="padding:11px 14px;cursor:pointer;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px" onmouseenter="this.style.background='var(--surface)'" onmouseleave="this.style.background=''"><span style="font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escH(e[0])}${badge}</span><span style="color:var(--muted);font-size:12px;flex-shrink:0">${Math.round(e[1])} kcal/100g</span></div>`;
   }).join("");
   sug.querySelectorAll("[data-idx]").forEach(el=>{
     const pick=(ev)=>{ev.preventDefault();ev.stopPropagation();const cb=_sugCallback;hideGlobalSuggest();if(cb)cb(items[+el.dataset.idx]);};
@@ -2313,7 +2318,7 @@ function showMacroDetail(label,type){
   const total=entries.filter(e=>!e._del).reduce((s,e)=>s+(e[key]||0),0); 
   document.getElementById("macro-detail-list").innerHTML=items.map(e=>`
     <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">
-      <span style="flex:1">${e.jidlo} <span style="color:var(--muted)">${e.porce_g}${(e.isWater||isLiquid(e.jidlo))?"ml":"g"}</span></span>
+      <span style="flex:1">${escH(e.jidlo)} <span style="color:var(--muted)">${e.porce_g}${(e.isWater||isLiquid(e.jidlo))?"ml":"g"}</span></span>
       <span style="font-weight:700;margin-right:12px">${(e[key]||0).toFixed(1)}g</span>
       <button onclick="removeEntry(${e.id});closeMacroDetail();showMacroDetail('${label}','${type}')" 
         style="background:#fef2f2;border:none;color:#ef4444;padding:2px 8px;border-radius:6px;cursor:pointer;font-size:14px;flex-shrink:0">×</button>
@@ -2606,7 +2611,6 @@ async function handleEan(){
 
 // ── Vlastní výrobky podle EAN · čtení tabulky z obalu · porovnání · opravy databáze ──
 const NUT_ROWS=[["kcal","Energie","kcal"],["b","Bílkoviny","g"],["s","Sacharidy","g"],["cukry","z toho cukry","g"],["t","Tuky","g"],["nas","z toho nasycené","g"],["vl","Vláknina","g"],["sul","Sůl","g"]];
-const escH=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function eanDB(){ return ls("ean_db",{}); }
 function dbUpravy(){ return ls("db_upravy",{}); }
 function syncExtras(){ return {produkty:Object.values(eanDB()), db_upravy:Object.values(dbUpravy())}; }
@@ -2633,7 +2637,7 @@ async function fetchOff(code){
     const num=k=>{ const v=parseFloat(n[k]); return isNaN(v)?null:v; };
     let kcal=num("energy-kcal_100g"); if(kcal==null){ const kj=num("energy-kj_100g")??num("energy_100g"); if(kj!=null) kcal=Math.round(kj/4.184); }
     const m=offMicro(n)||{};
-    const off={jidlo:(p.product_name_cs||p.product_name||p.product_name_en||"").trim(), brand:(p.brands||"").split(",")[0].trim(),
+    const off={jidlo:cleanName(p.product_name_cs||p.product_name||p.product_name_en||""), brand:cleanName((p.brands||"").split(",")[0]),
       porce_g:parseFloat(p.serving_quantity)||null, kcal, b:num("proteins_100g"), s:num("carbohydrates_100g"), t:num("fat_100g"), vl:num("fiber_100g"),
       cukry:m.cukry??null, nas:m.nas??null, sul:m.sul??null, m};
     const complete=["kcal","b","s","t"].every(k=>off[k]!=null);
@@ -2781,7 +2785,7 @@ async function eeLabelPhoto(inp){
     if(L.kcal==null&&num(j.kj)!=null) L.kcal=Math.round(num(j.kj)/4.184);
     if(L.kcal==null&&L.b==null&&L.t==null) throw new Error("Tabulku se nepodařilo přečíst – vyfoť ji zblízka a rovně.");
     _ean.label=L;
-    if(j.jidlo&&!_ean.name) _ean.name=String(j.jidlo).trim();
+    if(j.jidlo&&!_ean.name) _ean.name=cleanName(j.jidlo);
     if(num(j.porce_g)&&!_ean.porce) _ean.porce=num(j.porce_g);
     NUT_ROWS.forEach(([k])=>{ if(L[k]!=null) _ean.vals[k]=L[k]; });
     renderEanEdit(); eeStatus("✓ Hodnoty z obalu převzaty – zkontroluj je s obalem.");
@@ -2789,7 +2793,7 @@ async function eeLabelPhoto(inp){
 }
 function eeSave(){
   const e=_ean, v=e.vals;
-  const name=(document.getElementById("ee-name")?.value||"").trim(); if(!name){ eeStatus("Zadej název výrobku.",true); return; }
+  const name=cleanName(document.getElementById("ee-name")?.value||""); if(!name){ eeStatus("Zadej název výrobku.",true); return; }
   if(v.kcal==null){ eeStatus("Chybí energie (kcal).",true); return; }
   const porce=parseFloat(document.getElementById("ee-porce")?.value)||null;
   const m={...((e.mine&&e.mine.m)||{}),...((e.off&&e.off.m)||{})};
