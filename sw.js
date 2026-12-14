@@ -1,4 +1,4 @@
-const CACHE = "kalorie-v18";
+const CACHE = "kalorie-v19";
 const ASSETS = [
   "./index.html",
   "./manifest.json",
@@ -27,11 +27,8 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
 
-  // Gemini API a OpenFoodFacts jdou vždy přes síť
-  if (url.hostname.includes("googleapis.com") ||
-      url.hostname.includes("openfoodfacts.org")) {
-    return;
-  }
+  // Cizí servery (sync backend, Gemini, Open Food Facts…) service worker vůbec neřeší – jdou přímo
+  if (url.origin !== self.location.origin) return;
 
   // Stránka (HTML): nejdřív síť, aby se nové verze projevily hned; offline z cache
   if (e.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/")) {

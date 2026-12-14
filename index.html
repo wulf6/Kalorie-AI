@@ -2420,7 +2420,7 @@ async function doSync(){
         weight_log: ls("weight_log", [])
       })
     });
-    if(!postR.ok) throw new Error("POST " + postR.status);
+    if(!postR.ok){ let det=""; try{ det=(await postR.json()).detail||""; }catch(_){} throw new Error(postR.status===403?"server odmítl nový účet – jméno/heslo nesedí s účtem, kde máš data":("POST "+postR.status+(det?" "+det:""))); }
 
     const oneDayAgo = Date.now() - 86400000;
     entries = entries.filter(e => !e._del || (e._t||0) > oneDayAgo);
@@ -2495,28 +2495,52 @@ async function forceDownload(){
     const timeout = setTimeout(()=>controller.abort(), 15000);
     const r = await fetch(BACKEND_URL + "/data?v=" + Date.now(), {headers: syncHeaders(), signal: controller.signal});
     clearTimeout(timeout);
-    if(!r.ok) throw new Error("HTTP "+r.status);
+    if(!r.ok) throw new Error(r.status===401?"neplatné jméno/heslo (401)":"server odpověděl chybou "+r.status);
     const serverData = await r.json();
-    mergeUserFoods(serverData);
-    if(!serverData.profile || Object.keys(serverData.profile).length === 0){
-      setToast("⚠️ Server nemá profil pro: " + username);
-      setSyncStatus("⚠️ Profil nenalezen na serveru");
+    const hasProfile = serverData.profile && Object.keys(serverData.profile).length > 0;
+    const srvEnt = serverData.entries || {};
+    const nEntryDays = Object.keys(srvEnt).filter(d => (srvEnt[d]||[]).some(e=>!e._del)).length;
+    const nHist = Object.keys(serverData.history||{}).length;
+    if(!hasProfile && !nEntryDays && !nHist && !(serverData.receptar||[]).length && !(serverData.weight_log||[]).length){
+      const msg = "Pro účet „" + username + "“ nejsou na serveru žádná data. Jméno i heslo musí být přesně stejné jako na zařízení, kde data máš (heslo rozlišuje velká a malá písmena).";
+      setToast("⚠️ Na serveru nic není – zkontroluj jméno a heslo");
+      setSyncStatus("⚠️ " + msg);
+      alert(msg);
       return;
     }
-    const localUsername = localStorage.getItem("_sync_username") || username;
-    const winningKey = serverData.profile.geminiKey || profile.geminiKey || "";
-    profile = { ...serverData.profile, geminiKey: winningKey, geminiKeyTs: serverData.profile.geminiKeyTs || profile.geminiKeyTs || 0, backendUrl: BACKEND_URL, syncUsername: localUsername, _profileTs: (serverData.profile._profileTs || Date.now()) + 1 };
-    sv("prof2", profile);
-    if(profile.fontSize) applyFontSize(profile.fontSize);
+    mergeUserFoods(serverData);
+    // Jídla: všechny dny ze serveru (server vyhrává při novějším _t, smazané zůstanou smazané)
+    for(const [d, list] of Object.entries(srvEnt)){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(d) || !Array.isArray(list)) continue;
+      const loc = d === TODAY() ? entries : ls("ent_" + d, []);
+      const m = new Map(loc.map(e => [String(e.id), e]));
+      for(const se of list){ const k = String(se.id), le = m.get(k); if(!le || (se._t||0) >= (le._t||0)) m.set(k, se); }
+      const merged = Array.from(m.values());
+      sv("ent_" + d, merged);
+      if(d === TODAY()) entries = merged;
+    }
+    if(serverData.history){ hist = {...hist, ...serverData.history}; sv("hist2", hist); }
+    if(serverData.receptar && serverData.receptar.length){
+      const mp = new Map(ls("saved_foods", []).map(f => [f.jidlo, f]));
+      for(const sf of serverData.receptar){ const lf = mp.get(sf.jidlo); if(!lf || (sf._t||0) >= (lf._t||0)) mp.set(sf.jidlo, sf); }
+      sv("saved_foods", Array.from(mp.values()));
+    }
     if(serverData.weight_log && serverData.weight_log.length) sv("weight_log", serverData.weight_log);
     if(serverData.aktivity && serverData.aktivity.length) sv("act_log", serverData.aktivity);
-    if(serverData.history){ hist = serverData.history; sv("hist2", hist); }
+    if(hasProfile){
+      const localUsername = localStorage.getItem("_sync_username") || username;
+      const winningKey = serverData.profile.geminiKey || profile.geminiKey || "";
+      profile = { ...profile, ...serverData.profile, geminiKey: winningKey, geminiKeyTs: serverData.profile.geminiKeyTs || profile.geminiKeyTs || 0, backendUrl: BACKEND_URL, syncUsername: localUsername, _profileTs: (serverData.profile._profileTs || Date.now()) + 1 };
+      sv("prof2", profile);
+      if(profile.fontSize) applyFontSize(profile.fontSize);
+    }
     render();
     setTimeout(()=>{
       ["vyska","vaha","cilVaha","vek"].forEach(key=>{ const el=document.getElementById("prof-inp-"+key); if(el){el.value="";el.value=profile[key]||"";} });
       const ki=document.getElementById("gemini-key-inp"); if(ki){ki.value="";ki.value=profile.geminiKey||"";}
     }, 100);
-    setToast("✅ Staženo · váha: " + profile.vaha + "kg · API: " + (profile.geminiKey ? "✓" : "✗"));
+    const nToday = entries.filter(e=>!e._del).length;
+    setToast("✅ Staženo · " + (hasProfile ? "profil ✓" : "profil ✗") + " · dnes " + nToday + " jídel · " + (nEntryDays + nHist) + " dní");
     setSyncStatus("📥 Staženo · " + new Date().toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"}));
   } catch(e) {
     if(e.name==="AbortError"){
