@@ -930,6 +930,26 @@ function render(){
         </div>`}
       </div>`;
     }).join("");
+    // pití bez kalorií – vlastní karta, aby šlo smazat
+    const drinks=entries.filter(e=>!e._del&&e.isWater&&!e.kcal);
+    const drinksClosed=expanded.has("mc_piti");
+    const drinkCard = drinks.length ? `<div class="meal-card">
+      <div class="meal-head">
+        <button class="meal-toggle" onclick="toggleExpand('mc_piti')">
+          <span class="meal-emoji">💧</span>
+          <span style="min-width:0">
+            <span class="meal-title-line"><span class="meal-name">Pití</span><span class="meal-count">${drinks.length}</span><span class="meal-chev">${drinksClosed?"▸":"▾"}</span></span>
+            <span class="meal-sub">${Math.round(drinks.reduce((a,e)=>a+(e.porce_g||0),0)).toLocaleString("cs-CZ")} ml bez kalorií</span>
+          </span>
+        </button>
+        <button class="plus-btn" onclick="openAddDrink()" aria-label="Přidat nápoj">+</button>
+      </div>
+      ${drinksClosed?"":`<div class="meal-body">${drinks.map(e=>`<div class="entry-row">
+          <div style="flex:1;min-width:0"><div class="item-name">${e.jidlo}</div><div class="item-meta">${e.porce_g} ml · ${e.slot}</div></div>
+          <div class="item-kcal">0 kcal</div>
+          <button class="del-btn" onclick="event.stopPropagation();removeEntry(${e.id})" aria-label="Smazat ${e.jidlo}">✕</button>
+        </div>`).join("")}</div>`}
+    </div>` : "";
 
     html += `<div style="max-width:640px;margin:0 auto;padding:6px 14px 14px">
       <div class="week-strip">
@@ -1019,6 +1039,7 @@ function render(){
 
 
       ${mealCards}
+      ${drinkCard}
 
       ${entries.filter(e=>!e._del).length>0?`<div style="display:flex;gap:8px;margin-top:10px">
         <button onclick="showDailyReport()" class="ghost-btn">📋 Report dne</button>
