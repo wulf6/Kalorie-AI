@@ -138,6 +138,16 @@ body{background:var(--bg);color:var(--text);transition:background .3s,color .3s}
 .top-bar .icon-btn{width:32px;height:32px;font-size:15px;border-radius:10px}
 .summary-card{padding:14px;margin-bottom:14px;border-radius:24px}
 .card-kicker{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.pill-switch{display:inline-flex;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:2px;flex-shrink:0}
+.pill-switch button{border:none;background:transparent;color:var(--muted);font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;cursor:pointer}
+.pill-switch button.on{background:var(--accent);color:#fff}
+.micro-list{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.micro-row{display:grid;grid-template-columns:96px 1fr 64px 40px;align-items:center;gap:8px;font-size:12px}
+.micro-n{color:var(--text);font-weight:600;white-space:nowrap}
+.micro-bar{height:5px;background:var(--track);border-radius:99px;overflow:hidden}
+.micro-bar span{display:block;height:100%;border-radius:99px}
+.micro-v{text-align:right;color:var(--text);font-weight:700;white-space:nowrap}
+.micro-p{text-align:right;color:var(--muted);font-size:11px}
 .energy-row{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}
 .hero-side{width:78px;text-align:center;background:none;border:none;color:inherit;padding:6px 2px;border-radius:14px}
 .hero-side.burn{cursor:pointer}
@@ -514,11 +524,11 @@ function getTypicalGrams(name){
 
 async function loadFoodDB(){
   const splashStatus = document.getElementById("splash-status");
-  const CACHE_KEY = "food_db_cache_v12";
-  const CACHE_TIME_KEY = "food_db_cache_time_v12";
+  const CACHE_KEY = "food_db_cache_v13";
+  const CACHE_TIME_KEY = "food_db_cache_time_v13";
   const GITHUB_RAW = "https://raw.githubusercontent.com/wulf6/Kalorie-AI/main/db.json";
 
-  ["food_db_cache_v8","food_db_cache_v9","food_db_cache_v10","food_db_cache_v11","food_db_cache_time_v8","food_db_cache_time_v9","food_db_cache_time_v10","food_db_cache_time_v11"]
+  ["food_db_cache_v8","food_db_cache_v9","food_db_cache_v10","food_db_cache_v11","food_db_cache_v12","food_db_cache_time_v8","food_db_cache_time_v9","food_db_cache_time_v10","food_db_cache_time_v11","food_db_cache_time_v12"]
     .forEach(k=>{ try{localStorage.removeItem(k);}catch(_){} });
 
   try {
@@ -571,12 +581,41 @@ async function loadFoodDB(){
   if(splashStatus) splashStatus.textContent = "záložní DB: "+Object.keys(FOOD_DB).length+" položek";
 }
 
+// Mikroživiny: klíč v záznamu, sloupec v db.json, název, jednotka, referenční hodnota příjmu dospělého (EU 1169/2011)
+const MICRO = [
+  {k:"cukry",col:"cukry",n:"Cukry",u:"g",ref:90,max:true},
+  {k:"sul",col:"sul",n:"Sůl",u:"g",ref:6,max:true},
+  {k:"nas",col:"nasycene_tuky",n:"Nasycené tuky",u:"g",ref:20,max:true},
+  {k:"ca",col:"vapnik_mg",n:"Vápník",u:"mg",ref:800},
+  {k:"fe",col:"zelezo_mg",n:"Železo",u:"mg",ref:14},
+  {k:"mg",col:"horcik_mg",n:"Hořčík",u:"mg",ref:375},
+  {k:"k",col:"draslik_mg",n:"Draslík",u:"mg",ref:2000},
+  {k:"zn",col:"zinek_mg",n:"Zinek",u:"mg",ref:10},
+  {k:"a",col:"vita_ug",n:"Vitamín A",u:"µg",ref:800},
+  {k:"c",col:"vitc_mg",n:"Vitamín C",u:"mg",ref:80},
+  {k:"d",col:"vitd_ug",n:"Vitamín D",u:"µg",ref:5},
+  {k:"e",col:"vite_mg",n:"Vitamín E",u:"mg",ref:12},
+  {k:"b12",col:"vitb12_ug",n:"Vitamín B12",u:"µg",ref:2.5},
+  {k:"fol",col:"folat_ug",n:"Kyselina listová",u:"µg",ref:200},
+];
+function sumMicro(list){ const o={}; let any=false; list.forEach(m=>{ if(!m) return; any=true; for(const k in m) o[k]=(o[k]||0)+m[k]; }); return any?o:undefined; }
+function scaleMicro(m, grams){ if(!m) return undefined; const r=(parseFloat(grams)||100)/100, o={}; for(const k in m) o[k]=m[k]*r; return o; }
+function microOfName(name){ const e=FOOD_DB[dbKey(name||"")]; return e && e[7] ? e[7] : null; }
+// Open Food Facts uvádí minerály a vitamíny v g / 100 g
+function offMicro(n){
+  const g=(key,mult=1)=>{ const v=parseFloat(n[key]); return isNaN(v)?undefined:v*mult; };
+  const m={cukry:g("sugars_100g"),sul:g("salt_100g"),nas:g("saturated-fat_100g"),ca:g("calcium_100g",1000),fe:g("iron_100g",1000),
+    mg:g("magnesium_100g",1000),k:g("potassium_100g",1000),zn:g("zinc_100g",1000),a:g("vitamin-a_100g",1e6),c:g("vitamin-c_100g",1000),
+    d:g("vitamin-d_100g",1e6),e:g("vitamin-e_100g",1000),b12:g("vitamin-b12_100g",1e6),fol:g("folates_100g",1e6)};
+  Object.keys(m).forEach(k=>m[k]===undefined&&delete m[k]);
+  return Object.keys(m).length?m:null;
+}
 function parseCSVtoDB(text){
   // Odstraň BOM (byte order mark) pokud existuje
   text = text.replace(/^\uFEFF/, '');
   const lines = text.split(/\r?\n/);
   if(!lines.length) return {};
-  const rawHeader = lines[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const rawHeader = lines[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");  // např. vita_ug
   const headers = rawHeader.split(",").map(h=>h.trim().replace(/^"|"$/g,""));
   const idx = {
     nazev: headers.findIndex(h=>h==="nazev"||h==="name"),
@@ -587,6 +626,7 @@ function parseCSVtoDB(text){
     vlak:  headers.findIndex(h=>h.startsWith("vlak")||h.startsWith("fib")||h==="vl"),
   };
   if(idx.nazev===-1){ console.warn("CSV: chybí sloupec nazev. Hlavička:", headers); return {}; }
+  const microIdx = MICRO.map(m=>[m.k, headers.indexOf(m.col)]).filter(([,i])=>i>=0);
   const db = {};
   for(let i=1; i<lines.length; i++){
     const line = lines[i].trim(); if(!line) continue;
@@ -605,7 +645,9 @@ function parseCSVtoDB(text){
     const t=idx.tuky>=0?parseFloat(vals[idx.tuky])||0:0;
     const vl=idx.vlak>=0?parseFloat(vals[idx.vlak])||0:0;
     const key=nazev.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
-    if(key) db[key]=[nazev,kcal,b,s,t,vl];
+    let micro=null;
+    for(const [k,i] of microIdx){ const v=parseFloat(vals[i]); if(!isNaN(v)){ (micro||(micro={}))[k]=v; } }
+    if(key) db[key]= micro ? [nazev,kcal,b,s,t,vl,"db",micro] : [nazev,kcal,b,s,t,vl];
   }
   return db;
 }
@@ -614,7 +656,7 @@ const SLOTS = ["Snídaně","Svačina","Oběd","Svačina 2","Večeře","Druhá ve
 const SLOT_LABEL = {"Svačina":"Dopolední svačina","Svačina 2":"Odpolední svačina"};
 const slotLabel = s => SLOT_LABEL[s] || s;
 const GEMINI_PROMPT = `Odpověz POUZE tímto JSON formátem bez jakéhokoli dalšího textu nebo markdown:
-{"jidlo":"Název česky","porce_g":100,"kcal":100,"b":10,"s":10,"t":5,"vl":2}
+{"jidlo":"Název česky","porce_g":100,"kcal":100,"b":10,"s":10,"t":5,"vl":2,"cukry":3,"sul":0.5,"nas":1.5}
 Doplň reálné hodnoty pro zadané jídlo. Vždy vrať validní JSON.`;
 
 const WATER_WORDS = [
@@ -656,7 +698,7 @@ function lookupLocal(q){
 function makeEntry(entry, grams){
   const [name,k100,b100,s100,t100,vl100] = entry;
   const g = parseFloat(grams)||100, r=g/100;
-  return {jidlo:name, porce_g:g, kcal:k100*r, b:b100*r, s:s100*r, t:t100*r, vl:vl100*r, source:"ai"};
+  return {jidlo:name, porce_g:g, kcal:k100*r, b:b100*r, s:s100*r, t:t100*r, vl:vl100*r, m:scaleMicro(entry[7],g), source:"ai"};
 }
 
 const dayStr = (d=new Date()) => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -707,6 +749,11 @@ function targets(){
     sacharidy: p.macroSach!=null ? p.macroSach : Math.round(cilKcal*0.42/4),
     vlaknina:  p.macroVlak!=null ? p.macroVlak : 30,
     voda: p.vodaCil || Math.round(p.vaha*35) };
+}
+function microTotals(list){
+  const live=list.filter(e=>!e._del), o={}; let withData=0;
+  live.forEach(e=>{ if(e.m && Object.keys(e.m).length){ withData++; for(const k in e.m) o[k]=(o[k]||0)+e.m[k]; } });
+  return {sum:o, withData, food:live.filter(e=>!(e.isWater&&!e.kcal)).length};
 }
 function totals(){
   return entries.filter(e=>!e._del).reduce((a,e)=>({
@@ -943,7 +990,10 @@ function render(){
       </div>
 
       <div class="card summary-card">
-        <div class="card-kicker">Denní kalorický cíl · ${kcalLimit.toLocaleString("cs-CZ")} kcal${tg.hubnuti?` · deficit ${tg.deficit}`:""}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div class="card-kicker">${nutriTab==="mikro"?"Mikroživiny dnes":`Cíl ${kcalLimit.toLocaleString("cs-CZ")} kcal${tg.hubnuti?` · deficit ${tg.deficit}`:""}`}</div>
+          <div class="pill-switch"><button class="${nutriTab!=="mikro"?"on":""}" onclick="setNutriTab('makra')">Makra</button><button class="${nutriTab==="mikro"?"on":""}" onclick="setNutriTab('mikro')">Mikro</button></div>
+        </div>
         <div class="energy-row">
           <div class="hero-side"><div class="hero-lbl">Příjem</div><div class="hero-num">${Math.round(T.kcal).toLocaleString("cs-CZ")}</div><div class="hero-hint">kcal</div></div>
           <button class="ring-btn" onclick="toggleRing()" title="Ťukni pro přepnutí zbývá / snědeno">
@@ -960,12 +1010,12 @@ function render(){
           </button>
           <button class="hero-side burn" onclick="setTab('aktivity')"><div class="hero-lbl">Výdej 🏃</div><div class="hero-num" style="color:var(--accent)">+${actBurnToday}</div><div class="hero-hint">aktivita</div></button>
         </div>
-        <div class="macro-row">
+        ${nutriTab==="mikro" ? microHTML() : `<div class="macro-row">
           ${macroBar("Bílkoviny",T.b,tg.protein,"#06b6d4","protein","Bílkoviny")}
           ${macroBar("Sacharidy",T.s,tg.sacharidy,"#f59e0b","carbs","Sacharidy")}
           ${macroBar("Tuky",T.t,tg.tuky,"#f43f5e","fat","Tuky")}
           ${macroBar("Vláknina",T.vl,tg.vlaknina,"#38bdf8","fiber","Vláknina")}
-        </div>
+        </div>`}
       </div>
 
       ${quickRow}
@@ -1591,7 +1641,7 @@ function saveQuickAdd(){
   const r = g/100;
   const [name,k,b,s,t,vl] = _quickAddEntry;
   const slot = document.getElementById("qa-slot")?.value || activeSlot;
-  addEntry({jidlo:name, porce_g:g, kcal:k*r, b:b*r, s:s*r, t:t*r, vl:vl*r, isWater:isLiquid(name), source:"manual", slot});
+  addEntry({jidlo:name, porce_g:g, kcal:k*r, b:b*r, s:s*r, t:t*r, vl:vl*r, m:scaleMicro(microOfName(name),g), isWater:isLiquid(name), source:"manual", slot});
   closeQuickAdd();
   setToast("✅ "+name+" přidáno");
 }
@@ -1740,7 +1790,8 @@ function applyGram(id){
   entries = entries.map(e=>{
     if(e.id!==id) return e;
     const ratio = newG / (e.porce_g||100);
-    return {...e, porce_g:Math.round(newG), kcal:(e.kcal||0)*ratio, b:(e.b||0)*ratio, s:(e.s||0)*ratio, t:(e.t||0)*ratio, vl:(e.vl||0)*ratio, _t:Date.now()};
+    const m = e.m ? Object.fromEntries(Object.entries(e.m).map(([k,v])=>[k,v*ratio])) : e.m;
+    return {...e, porce_g:Math.round(newG), kcal:(e.kcal||0)*ratio, b:(e.b||0)*ratio, s:(e.s||0)*ratio, t:(e.t||0)*ratio, vl:(e.vl||0)*ratio, m, _t:Date.now()};
   });
   sv("ent_"+TODAY(), entries);
   render();
@@ -1814,6 +1865,24 @@ function prehledyHTML(tg){
       </div>
       <div class="bars">${bars("b",Math.max(tg.protein*1.3,...days.map(x=>x.b)),tg.protein,"linear-gradient(180deg,#22d3ee,#06b6d4)","g")}</div>
     </div>`;
+}
+let nutriTab = "makra";
+function setNutriTab(t){ nutriTab=t; render(); }
+function microHTML(){
+  const M=microTotals(entries), S=M.sum;
+  const fmt=(v,u)=> v==null ? "–" : (v>=100?Math.round(v):v>=10?v.toFixed(0):v.toFixed(1)).toString().replace(".",",")+" "+u;
+  const lim=MICRO.filter(m=>m.max).map(m=>{
+    const v=S[m.k], pct=v==null?0:Math.min(v/m.ref,1), over=v!=null&&v>m.ref;
+    return `<div class="macro-box" style="cursor:default"><div class="macro-head" style="color:${over?"#f43f5e":"var(--muted)"}"><span>${m.n}</span></div>
+      <div class="macro-main">${fmt(v,m.u)}</div>
+      <div class="prog-bar" style="height:6px;margin-bottom:5px"><div class="prog-fill" style="width:${pct*100}%;background:${over?"#f43f5e":"#f59e0b"}"></div></div>
+      <div style="font-size:10px;color:var(--muted)">max ${m.ref} ${m.u}</div></div>`;}).join("");
+  const rows=MICRO.filter(m=>!m.max).map(m=>{
+    const v=S[m.k], pct=v==null?0:Math.round(v/m.ref*100);
+    return `<div class="micro-row"><span class="micro-n">${m.n}</span><span class="micro-bar"><span style="width:${Math.min(pct,100)}%;background:${pct>=100?"#22c55e":"var(--accent)"}"></span></span><span class="micro-v">${fmt(v,m.u)}</span><span class="micro-p">${v==null?"":pct+" %"}</span></div>`;}).join("");
+  return `<div class="macro-row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${lim}</div>
+    <div class="micro-list">${rows}</div>
+    <div style="font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.5">Údaje má ${M.withData} z ${M.food} dnešních položek (USDA, Open Food Facts, AI). % = podíl z referenční hodnoty příjmu pro dospělé (EU). Součty jsou proto spíš orientační.</div>`;
 }
 let ringMode = "remaining";
 function toggleRing(){ ringMode = ringMode==="remaining"?"eaten":"remaining"; render(); }
@@ -2010,7 +2079,8 @@ async function handleAI(){
     if(!raw)throw new Error("Prázdná odpověď");
     const parsed=JSON.parse(raw);
     if(!parsed.jidlo||typeof parsed.kcal!=="number")throw new Error("Neplatná data");
-    addEntry({...parsed,porce_g:parsed.porce_g||g,source:"ai"});
+    const aiM={}; ["cukry","sul","nas"].forEach(k=>{ if(typeof parsed[k]==="number") aiM[k]=parsed[k]; delete parsed[k]; });
+    addEntry({...parsed,porce_g:parsed.porce_g||g,m:Object.keys(aiM).length?aiM:undefined,source:"ai"});
     document.getElementById("ai-input").value=""; document.getElementById("ai-g").value="100"; clearPhoto(); hideGlobalSuggest();
     showOk(parsed.jidlo+" přidáno ("+Math.round(parsed.kcal)+" kcal)");
     setTimeout(closeAdd,1200);
@@ -2068,7 +2138,7 @@ async function searchOpenFoodFacts(query){
         const t = parseFloat((n.fat_100g||0).toFixed(1));
         const vl = parseFloat((n.fiber_100g||0).toFixed(1));
         if(!kcal && !b && !s && !t) return null;
-        return [name, kcal, b, s, t, vl, "off"];
+        return [name, kcal, b, s, t, vl, "off", offMicro(n)];
       })
       .filter(Boolean);
   } catch(e) {
@@ -2145,7 +2215,7 @@ function selectManualSug(entry){ _currentManualEntry=entry; const inp=document.g
 function fillManualFromEntry(entry,g){ const r=(parseFloat(g)||100)/100; const liquid=isLiquid(entry[0]); const glabel=document.getElementById("m-g-label"); if(glabel)glabel.textContent=liquid?"MNOŽSTVÍ (ml)":"MNOŽSTVÍ (g)"; const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;}; set("m-kcal",Math.round(entry[1]*r));set("m-b",(entry[2]*r).toFixed(1));set("m-s",(entry[3]*r).toFixed(1));set("m-t",(entry[4]*r).toFixed(1));set("m-vl",((entry[5]||0)*r).toFixed(1)); const info=document.getElementById("m-autofill-info"); if(info){info.textContent="✓ Načteno z databáze";info.style.display="block";} }
 function onManualGrams(){ if(!_currentManualEntry)return; const g=parseFloat(document.getElementById("m-g")?.value)||100; fillManualFromEntry(_currentManualEntry,g); }
 function onManualKey(ev){ if(ev.key==="Escape"){hideGlobalSuggest();return;} if(ev.key==="Enter"){ev.preventDefault();hideGlobalSuggest();handleManual();} }
-function handleManual(){ const name=document.getElementById("m-name").value.trim();if(!name){showErr("Zadej název.");return;}   const liquid=isLiquid(name); const g=parseFloat(document.getElementById("m-g").value)||(liquid?250:100); const kcal=parseFloat(document.getElementById("m-kcal").value)||0; if(!liquid&&!kcal){showErr("Zadej kalorie.");return;} addEntry({jidlo:name,porce_g:g,kcal,b:parseFloat(document.getElementById("m-b").value)||0,s:parseFloat(document.getElementById("m-s").value)||0,t:parseFloat(document.getElementById("m-t").value)||0,vl:parseFloat(document.getElementById("m-vl").value)||0,isWater:liquid,source:"manual"});
+function handleManual(){ const name=document.getElementById("m-name").value.trim();if(!name){showErr("Zadej název.");return;}   const liquid=isLiquid(name); const g=parseFloat(document.getElementById("m-g").value)||(liquid?250:100); const kcal=parseFloat(document.getElementById("m-kcal").value)||0; if(!liquid&&!kcal){showErr("Zadej kalorie.");return;} const mSrc=(_currentManualEntry&&_currentManualEntry[0]===name)?_currentManualEntry[7]:microOfName(name); addEntry({jidlo:name,porce_g:g,kcal,m:scaleMicro(mSrc,g),b:parseFloat(document.getElementById("m-b").value)||0,s:parseFloat(document.getElementById("m-s").value)||0,t:parseFloat(document.getElementById("m-t").value)||0,vl:parseFloat(document.getElementById("m-vl").value)||0,isWater:liquid,source:"manual"});
   ["m-name","m-kcal","m-b","m-s","m-t","m-vl"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
   document.getElementById("m-g").value="100";
   document.getElementById("m-autofill-info").style.display="none";
@@ -2155,9 +2225,9 @@ function handleManual(){ const name=document.getElementById("m-name").value.trim
 
 function onRecInput(){ const inp=document.getElementById("rec-name");if(!inp)return; if(inp.value.trim().length<1){hideGlobalSuggest();return;} const matches=searchDB(inp.value,10);if(!matches.length){hideGlobalSuggest();return;} showGlobalSuggest(inp,matches,(entry)=>{inp.value=entry[0];const gInp=document.getElementById("rec-gram");if(gInp)gInp.value=getTypicalGrams(entry[0]);hideGlobalSuggest();}); }
 function onRecKey(ev){ if(ev.key==="Enter"){ev.preventDefault();addRecipeItem();} if(ev.key==="Escape")hideGlobalSuggest(); }
-function addRecipeItem(){ const nameEl=document.getElementById("rec-name");if(!nameEl)return; const name=nameEl.value.trim();if(!name)return; const g=parseFloat(document.getElementById("rec-gram")?.value)||100; const found=lookupLocal(name);const entry=found||[name,0,0,0,0,0];const r=g/100; recipe.push({id:Date.now()+Math.random(),j:entry[0]||name,g,k:entry[1]*r,b:entry[2]*r,s:entry[3]*r,t:entry[4]*r}); nameEl.value="";const gramEl=document.getElementById("rec-gram");if(gramEl)gramEl.value=100; render(); }
+function addRecipeItem(){ const nameEl=document.getElementById("rec-name");if(!nameEl)return; const name=nameEl.value.trim();if(!name)return; const g=parseFloat(document.getElementById("rec-gram")?.value)||100; const found=lookupLocal(name);const entry=found||[name,0,0,0,0,0];const r=g/100; recipe.push({id:Date.now()+Math.random(),j:entry[0]||name,g,k:entry[1]*r,b:entry[2]*r,s:entry[3]*r,t:entry[4]*r,vl:(entry[5]||0)*r,m:scaleMicro(entry[7],g)}); nameEl.value="";const gramEl=document.getElementById("rec-gram");if(gramEl)gramEl.value=100; render(); }
 function removeRecipeItem(id){ recipe=recipe.filter(i=>i.id!==id); render(); }
-function saveRecipe(){ const name=document.getElementById("rec-final-name")?.value?.trim(); if(!name){alert("Zadej název.");return;}if(!recipe.length){alert("Přidej složku.");return;} const slot=document.getElementById("rec-meal-sel")?.value||activeSlot; const tot=recipe.reduce((a,i)=>({k:a.k+i.k,b:a.b+i.b,s:a.s+i.s,t:a.t+i.t,g:a.g+i.g}),{k:0,b:0,s:0,t:0,g:0}); if(editId){entries=entries.map(e=>e.id===editId?{...e,jidlo:name,porce_g:Math.round(tot.g),kcal:tot.k,b:tot.b,s:tot.s,t:tot.t,slot}:e);sv("ent_"+TODAY(),entries);editId=null;recipe=[];} else{activeSlot=slot;addEntry({jidlo:name,porce_g:Math.round(tot.g),kcal:tot.k,b:tot.b,s:tot.s,t:tot.t,vl:0,isWater:false,source:"recept"});recipe=[];} setTab("dnes");setToast("✓ "+name+" přidáno!"); }
+function saveRecipe(){ const name=document.getElementById("rec-final-name")?.value?.trim(); if(!name){alert("Zadej název.");return;}if(!recipe.length){alert("Přidej složku.");return;} const slot=document.getElementById("rec-meal-sel")?.value||activeSlot; const tot=recipe.reduce((a,i)=>({k:a.k+i.k,b:a.b+i.b,s:a.s+i.s,t:a.t+i.t,g:a.g+i.g}),{k:0,b:0,s:0,t:0,g:0}); if(editId){entries=entries.map(e=>e.id===editId?{...e,jidlo:name,porce_g:Math.round(tot.g),kcal:tot.k,b:tot.b,s:tot.s,t:tot.t,slot}:e);sv("ent_"+TODAY(),entries);editId=null;recipe=[];} else{activeSlot=slot;addEntry({jidlo:name,porce_g:Math.round(tot.g),kcal:tot.k,b:tot.b,s:tot.s,t:tot.t,vl:recipe.reduce((a,i)=>a+(i.vl||0),0),m:sumMicro(recipe.map(i=>i.m)),isWater:false,source:"recept"});recipe=[];} setTab("dnes");setToast("✓ "+name+" přidáno!"); }
 function cancelEdit(){ editId=null;recipe=[];render(); }
 
 function logActivity(){ const sel=document.getElementById("act-select"),minEl=document.getElementById("act-min");if(!sel||!minEl)return; const met=parseFloat(sel.value)||3.5; const name=sel.options[sel.selectedIndex]?.dataset?.name||sel.options[sel.selectedIndex]?.text||"Aktivita"; const min=parseFloat(minEl.value)||30,kcal=Math.round(met*profile.vaha*(min/60)); const log=ls("act_log",[]);log.push({id:Date.now(),d:TODAY(),name,min,met,kcal,_t:Date.now()});sv("act_log",log); setToast("✓ "+name+" (−"+kcal+" kcal)");render(); }
@@ -2476,6 +2546,7 @@ async function lookupBarcode(code){
     const name=p.product_name||p.product_name_cs||p.product_name_en||"Produkt "+code;
     const servingG=parseFloat(p.serving_quantity)||100;
     clearMsg();
+    _currentManualEntry=[name,kcal,b,s,t,vl,"off",offMicro(n)];
     document.getElementById("m-name").value=name;
     document.getElementById("m-kcal").value=Math.round(kcal*servingG/100);
     document.getElementById("m-g").value=servingG;
