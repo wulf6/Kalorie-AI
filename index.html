@@ -514,11 +514,11 @@ function getTypicalGrams(name){
 
 async function loadFoodDB(){
   const splashStatus = document.getElementById("splash-status");
-  const CACHE_KEY = "food_db_cache_v11";
-  const CACHE_TIME_KEY = "food_db_cache_time_v11";
+  const CACHE_KEY = "food_db_cache_v12";
+  const CACHE_TIME_KEY = "food_db_cache_time_v12";
   const GITHUB_RAW = "https://raw.githubusercontent.com/wulf6/Kalorie-AI/main/db.json";
 
-  ["food_db_cache_v8","food_db_cache_v9","food_db_cache_v10","food_db_cache_time_v8","food_db_cache_time_v9","food_db_cache_time_v10"]
+  ["food_db_cache_v8","food_db_cache_v9","food_db_cache_v10","food_db_cache_v11","food_db_cache_time_v8","food_db_cache_time_v9","food_db_cache_time_v10","food_db_cache_time_v11"]
     .forEach(k=>{ try{localStorage.removeItem(k);}catch(_){} });
 
   try {

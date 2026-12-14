@@ -64,7 +64,7 @@ FitProtein Gervais,144,7.5,2.5,11.5,
 chléb žitný,241,7.5,48.3,1,6
 Jihočeský cottage natur Madeta,119,11,3,7,
 bramborová kaše,115,2.7,19.5,2.8,1
-Ovesné vločky jemné s vlákninou Emco,353,14,55,5.1,16
+Ovesné vločky jemné s vlákninou Emco,346,15,52,5.1,16
 hroznové víno bílé bezsemenné,75.5,0.6,17,0.4,0.9
 káva turecká,1.3,0.1,0.13,0.04,
 kedlubna bílá,28.1,1.9,3.5,0.14,2.7
@@ -92,12 +92,12 @@ rajčata,25.3,0.96,4.1,0.23,1.6
 kuřecí stehno pečené,225,25,3.5,12.3,0.2
 brambory syrové,88.4,2,19,0.2,1.5
 "Tvaroh z Poděbrad polotučný 3,8% tuku Milko",90.5,10,4,3.8,
-Svěží Lučina,240,5.9,3.2,23,0
+Svěží Lučina,232,5.9,3.4,22,
 Žitný kváskový chléb Breadway,195,6.6,34,2.5,4.1
 voda s citrónem,1.8,0,0.4,0,0.1
 Zero Coca-Cola,0.21,0,0,0,
 černá káva,0,0,0,0,0
-Mozzarella light Pilos,165,19,2,9,
+Mozzarella light Pilos,165,19,2,9,0
 Tvaroh odtučněný Karlova Koruna,67.6,12,4,0.5,
 "zelenina čerstvá rajčata, okurka, ledový salát",21.1,0.8,3.2,0,2.7
 "Tvaroh z Poděbrad odtučněný 0,5% tuku Milko",67.6,12,4,0.5,
@@ -120,7 +120,7 @@ Linie o 30% méně tuku Lučina,187,7.3,4,16,
 borůvky,67.1,0.5,13.9,0.5,2.7
 "High protein milk 0,9% tuku Olma",53,6,5.1,0.9,
 Kečup jemný Hellmann's,109,1.2,24,0.5,
-Řecký jogurt čokoláda 0% tuku Milko,85.5,8.4,12,0.3,
+Řecký jogurt čokoláda 0% tuku Milko,89.1,8.4,12.9,0.3,
 Žervé klasik Pilos,204,10,5.5,16,
 cukr bílý,401,0,100,0,0
 kuřecí smažený řízek,314,21.9,15,18.3,1.2
@@ -139,7 +139,7 @@ cappuccino,33.4,2.1,3.4,1.3,
 Tvaroh odtučněný K-Classic,67.1,12,4.1,0.2,
 Dušená šunka 95% masa Pikok Pure,108,18.9,0.8,3.2,
 "Jihočeské trvanlivé mléko polotučné 1,5% Madeta",45.9,3.2,4.8,1.5,
-Tvaroh polotučný Karlova Koruna,85,9.8,3.5,3.5,
+Tvaroh polotučný Karlova Koruna,90.5,10,4,3.8,
 High protein natural yogurt Pilos,67.8,11,3.6,0.4,0
 jablko Golden Delicious,66.4,0.6,14,0.17,3.5
 okurka kyselá,30.3,0.4,6.5,0.1,1
@@ -158,14 +158,13 @@ Selský jogurt bílý Hollandia,67.3,3.7,4.6,3.8,
 rýže,346,8,78,0.3,1.2
 hranolky,275,3.9,35,12.5,3
 Řecký jogurt 1% tuku Karlova Koruna,63.8,10,3.5,1,
-Tvaroh polotučný Tatra,86.5,10,3.5,3.5,
+Tvaroh polotučný Tatra,85.7,10,3.5,3.5,
 skořice mletá,248,3.9,27.5,2.2,53.4
 High protein pudding vanilla flavour Milbona,80.2,10,6.5,1.5,0
 Kuřecí šunka nejvyšší jakosti 93% Česká chuť,94.1,16,1.4,2.5,
 Mozzarella light Galbani,165,19,2,9,
 Tortilla wraps wholemeal 25 cm Snack Day,311,10,53,7.6,6.6
 Amálka šunka nejvyšší jakosti 92% masa Krásno,105,20,0,2.3,
-Tvaroh odtučněný Pilos,64,11,3.4,0.5,0
 Vital&fit vícezrnný chléb s lněnými a slunečnicovými semínky Tastino,257,8.5,40,5.5,5.8
 High protein eidam pro Madeta,243,34,2,11,
 Výběrová šunka 85% masa Řezníkův talíř,97.2,15.6,1.2,3.2,
@@ -190,8 +189,8 @@ mandle neloupané,613,20.4,7,53.4,11.9
 káva rozpustná s cukrem a mlékem,41.8,1.1,6,1.5,
 Nutella Ferrero,538,6.3,57.5,30.9,
 Eidam plátky 30% K-Classic,263,27,0.4,17,
-Hermelín originál Král sýrů,322,18,0.5,28,
-Protein tvarohová tyčinka s příchutí skořice v kakaové polevě Pilos,340,19.2,26.3,17.8,1.1
+Hermelín originál Král Sýrů,323,18,0.5,28,
+Protein tvarohová tyčinka s příchutí skořice v kakaové polevě Pilos,344,19.2,26.3,17.8,1.1
 Handkäse classic 0.5% Harzbube,126,30,0.1,0.5,
 tvaroh polotučný Albert,86.5,10,3.5,3.5,0.1
 kváskový chléb,237,6.3,49.9,0.97,2
@@ -200,7 +199,7 @@ Whey! protein vanilla flavour Nutrend,394,74,8,5.5,6.5
 Jihočeský tvaroh odtučněný Madeta,63.5,11,4.2,0.2,
 Harzer cheese with caraway Milkeria,127,30,0.5,0.5,0
 Madeland fit 20% Madeta,225,31,0.5,11,
-Fit den večerní chlebík Penam,246,27,5.1,10,12
+Fit den večerní chlebík Penam,237,26,4,10,13
 toustový chléb světlý,264,9.7,50.9,2.1,1.7
 Kefírové mléko nízkotučné Z Valašska,39.4,3.2,4.1,1.1,
 Slovanské semínko Odkolek,264,10,42,5.1,3.4
@@ -220,7 +219,7 @@ brokolice vařená,44,3.3,5.7,0.2,3.3
 vepřová panenka restovaná,168,23.6,0,8.2,0
 Řeznická šunka nejvyšší jakosti 98% Pikok,108,20,1.2,2.5,
 Granko Orion,387,4.4,81,3.2,6.6
-Originál majonéza Hellmann's,659,0.5,2.9,73,
+Originál majonéza Hellmann's,671,0.6,2.9,73,
 zelenina,26.8,1,4,0.34,2
 "Pilsner Urquell Plzeňský Prazdroj, a. s.",42.5,0.5,5.1,0,
 "Trvanlivé mléko polotučné 1,5% bez laktózy Pragolaktos",47,3.4,4.9,1.5,
@@ -236,7 +235,7 @@ Ultra zero sugar Monster Energy,2.4,0,0.9,0,
 Sušenky & protein čokoláda Emco,457,18,46,21,4.9
 Mila Sedita,547,8,47,36,3
 Goldessa light Milbona,141,7.5,3.6,10.5,0.4
-Protein tvarohová tyčinka v kakaové polevě Pilos,309,22,16,19,
+Protein tvarohová tyčinka v kakaové polevě Pilos,323,22,16,19,
 olej řepkový,898,0.1,0.1,100,
 voda perlivá,0,0,0,0,
 Choceňské tradiční pomazánkové Choceňská mlékárna,310,3.3,5.5,31,
@@ -265,7 +264,7 @@ Bio řecký jogurt bílý 0% tuku Milko,57.6,10,3.5,0.3,
 Ovesné vločky jemné Crip Crop,375,13,68,6.9,7.2
 100% whey protein vanilla Vilgain,390,77,5.7,6.3,
 Tvaroh odtučněný Albert,67.6,12,4,0.5,
-Original omega 3&6 Flora,309,0.5,0.5,35,
+Original omega 3&6 Flora,336,0,0,38,
 Original taste Coca-Cola,45.4,0,11.2,0,
 Eidam 30% polotvrdý uzený plátkovaný sýr Lacrum,275,28,1,17,
 Můj skyr jahoda 0% tuku Milko,81.9,9.5,10,0.3,
@@ -286,7 +285,7 @@ Tvaroh odtučněný Srdce domova,63.5,11,4.2,0.5,1
 Kofola Original,32.5,0.5,8,0.5,
 Eidam 30% tuku plátky Agricol,263,27,0.5,17,0
 francouzská bageta,220,7.6,44,1.1,2
-Tvaroh polotučný Pilos,86.5,10,3.5,3.5,0
+Tvaroh polotučný Pilos,90.5,10,4,3.8,
 tuňák ve vlastní šťávě,101,23,0.1,1,
 Protein kousky tvarohu a smetana s příchutí belgické čokolády Pilos,143,13,11.2,5,0.5
 vejce (vajíčko) na měkko,148,12.5,1.2,10.4,
@@ -345,7 +344,7 @@ Extra virgin olive oil Kaiser Franz Josef,807,0,0,91.3,
 Celozrnný chléb toustový Albertovo pekařství,257,8.1,43,4.4,5.3
 High protein madeland Madeta,241,35,0.5,11,
 kuřecí maso dušené,169,27.3,0,6.7,
-Mozzarella Galbani,236,17,2,18,
+Mozzarella Galbani,219,17,2,16,
 sekaná domácí,266,17.5,6.2,19,0.25
 Máslová příchuť Perla,345,0,0,39,0
 Proteinové chlebíčky čočkovo-kukuřičné Tastino,374,21.8,65,1.3,5
@@ -356,9 +355,9 @@ Alpine milk Milka,529,6.3,59,29,1.8
 Mini tvarůžky s kmínem Lidl,123,29,0.1,0.5,
 Kuřecí prsní šunka nejvyšší jakosti 95% Albertovo uzenářství,94.1,16,1.4,2.5,
 kaiserka natural,255,9.6,50,1.5,2
-Balance sandwich American Style extra soft Tastino,293,8.5,41,9,6.5
+Balance sandwich american style extra soft Tastino,297,9.7,42.6,8.7,4.3
 Eidam plátkový sýr 30% Laktos,236,25,0.5,15,
-Řecký jogurt jahoda 0% tuku Milko,85.5,8.4,12,0.3,
+Řecký jogurt jahoda 0% tuku Milko,81.4,8.4,11,0.3,
 káva espresso macchiato (s mlékem),19.2,0.95,1.2,1.2,
 Herzhafter harzer käse K-Classic,122,29,0,0.5,
 Nealkoholické pivo světlý Birell,20.8,0.5,5,0,
@@ -379,7 +378,6 @@ Proteinový rohlík Lidl,332,13.7,41.2,11.1,5.9
 Rýžové chlebíčky Tastino,385,8,79.7,2.5,3.5
 červená řepa vařená,33.3,1.2,5.8,0.17,2
 salám Vysočina,440,19.1,2,39.5,
-Protein tvarohová tyčinka v kakaové polevě Pilos,323,22,16,19,
 Kefírové mléko Albert,39.4,3.2,4.1,1.1,
 bramborové hranolky pečené v troubě na sucho,128,2,21,4,
 Proteinový toust Penam,287,29,26,5.4,8.7
@@ -395,10 +393,10 @@ hovězí maso mleté,221,17,0,17,
 Tortilla whole wheat wraps Tortil love,293,9.4,52,4.4,
 Jogurt bílý Natur Albert,67.6,3.8,4.6,3.8,
 žampiony,27.9,2.8,3,0.24,1.4
-Tortilla wraps wholewheat Mexilla,293,4.9,52,4.4,
+Tortilla wraps wholewheat Mexilla,293,9.4,52,4.4,2.8
 Hranolky McDonald's,287,4,36,14,3.6
 Chocolate Kinder,564,8.7,53.5,35,
-Hermelín figura -30% tuku Sedlčanský,225,20,0.5,16,
+Hermelín figura -30% tuku Sedlčanský,238,21,0.5,17,
 Zapečený toust se šunkou a sýrem,253,14,23.9,11,1.5
 Světlý toust s pšeničným kvasem Penam,277,8.9,51,3.1,
 bramborový salát s majonézou,216,2,12,17.5,1.5
@@ -423,12 +421,12 @@ Cocoa Cream kukuřičné trubičky plněné kakaovým krémem Alaska,538,6.1,57.
 Horský chléb Lidl,260,11,49,1.4,
 batáty sladké brambory,82.8,2,17,0.14,3
 croissant máslový bez náplně,371,7,40,20,2
-Tvaroh odtučněný Tesco,64,11,3.4,0.5,
+Tvaroh odtučnený Tesco,71.2,13,4,0.5,
 Eidam 30% plátky Čerstvá porce,236,25,0.5,15,
 Gratin cheese mix grated Milbona,359,25.3,2.4,27.9,0.5
 Eidam 30% polotvrdý plátky Albert,290,30,0.5,19,
 Super mysli bez přidaného cukru křupavá čokoláda & kokos Emco,390,8.7,42,17,20
-Tvaroh polotučný K-Classic,92.7,11,3.4,4.1,
+Tvaroh polotučný K-Classic,93.9,11,3.4,4.1,
 Okurky 5-7 cm sterilované Znojmia,28.4,0.4,6.5,0.1,
 párek vídeňský (vepřový),277,11.9,1,25,0.3
 High protein pudding vanilla flavour Wellgood,74.8,10,5.1,1.5,0.5
@@ -440,12 +438,12 @@ boloňské špagety,157,8.1,20,5,
 Kváskový semínkový chléb Baker Street,258,9.1,43,4.5,3.1
 Kefírové mléko 1% tuku Karlova Koruna,36.5,3,3.8,1,
 Madeland light 30% plátky Madeta,283,30,0.5,18,0
-Ovesné vločky jemné celozrnné Emco,368,14,58,6.4,9.4
+Ovesné vločky jemné celozrnné Emco,354,12,61,4.6,9.4
 Pražská šunka nejvyšší jakosti 95% masa Řezníkův talíř,175,18.5,0.3,11.1,
 Toastový chléb celozrnný s pšeničným kváskem K-Classic,257,8.1,43,4.4,5.3
 Kladenská pečeně 90% masa Řezníkův talíř,128,19,0.5,5.5,
 rajská omáčka,72.3,1,10,3,0.75
-Piškoty tradiční Opavia,389,11.4,75.4,3.9,1.3
+Piškoty tradiční Opavia,394,12,74,5,1.6
 Křehké plátky kukuřičné s vlákninou Michelské pekárny,364,8.7,74,2.4,5
 špenát baby,19,2.9,0.8,0,2.2
 batáty pečené,88.4,1.8,18,0.2,4
@@ -505,7 +503,7 @@ Whey protein strawberry flavour Nutrend,396,74,9,5.5,5.5
 30% protein salted caramel flavour Corny,369,30,28,18,7.5
 Tatarská omáčka extra krémová Hellmann's,274,0.7,9,26,
 Polomáčené rýžové chlebíčky mléčnokakaová poleva Racio,473,4.8,66,20.3,2.7
-Můj skyr mango 0% tuku Milko,91.9,9.5,12,0.3,
+Můj skyr mango 0% tuku Milko,90,9.5,12,0.3,
 mandle loupané,633,21,10,54,12
 Whey protein cookies flavour Nutrend,394,74,8,5.5,6.5
 Chia semínka Albert,498,20,20,31,23
@@ -513,7 +511,6 @@ Pečená šunka Shaved 96% masa Řezníkův talíř,167,18.5,0.9,10,
 Ovofit tvarohový dezert ananas Milko,70.2,9,5,1.5,
 kuře na paprice,137,3.8,9.8,9.2,0.5
 losos bez kůže,158,22.1,0,7.8,
-Tvaroh polotučný K-Classic,93.9,11,3.4,4.1,
 Chicory syrup Vilgain,156,0,6,0,69
 Toustový chléb světlý Penny,254,9,51,2,
 Protein tvarohová svačinka pistácie Pilos,96.5,8,7.3,3.9,
@@ -526,9 +523,9 @@ Tortilla wraps voll-korn K-Classic,311,10,47,7.6,6.6
 High Protein Pudding Schokolade K-Classic,80.7,10,6.4,1.6,0
 kuskus vařený,120,4.5,22,0.9,3
 rýže Basmati,359,6.7,80.4,0.4,4.4
-Super soft sandwich wheat Ölz Der Meisterbäcker,269,7.8,46,3.8,2.6
+Super soft sandwich wheat Ölz Der Meisterbäcker,272,8.5,49,3.9,2
 Hořčice plnotučná Malva,100,5.6,7.3,5.3,
-Jogurt řeckého typu bílý 10% tuku Pilos,119,3.5,4.1,10,0
+Jogurt řeckého typu bílý 10% tuku Pilos,119,3.2,4.1,10.1,0
 kuřecí čína se zeleninou,80.8,9,7,1.5,1.8
 římský salát,14.9,1,1.7,0.2,1.2
 Toustový chléb tmavý vícezrnný K-Classic,280,9.5,49,3.9,4.3
@@ -553,14 +550,14 @@ pizza šunková,275,9,37.7,9.6,1.5
 bulgur vařený,83,3.1,18.6,0.24,4.5
 Mlynářský žitný chléb Albertovo pekařství,219,8.3,38.6,1.1,10
 Cottage cheese nature Pilos,92.4,12,1.6,4.2,0
-Řecký jogurt borůvka 0% tuku Milko,85.5,8.4,12,0.3,
+Řecký jogurt borůvka 0% tuku Milko,81.4,8.4,11,0.3,
 čočková polévka domácí,110,5,17,2,2
-Tvarohová svačinka z Poděbrad paprika Milko,91.5,8.5,7.5,3,
+Tvarohová svačinka z Poděbrad paprika Milko,93.9,9,6.5,3.5,
 houska celozrnná,246,7,50,1,5
 Ovofit tvarohový dezert jahody Milko,70.2,9,5,1.5,
 High protein coffee drink Pilos,49.7,7.7,4.2,0.1,0.2
 Termix s tvarohem a smetanou s příchutí kakao Kunín,126,6.7,19.9,2,
-Jihočeský syreček Madeta,140,32,1.3,0.5,0
+Jihočeský syreček Madeta,123,28,1.3,0.5,
 Šunka nejvyšší jakosti 92% Česká chuť,109,19,0.8,3.2,
 kuřecí vývar čistý (z masa a zeleniny),27.2,1.5,3.5,0.8,
 Jihočeský eidam 45% plátky Madeta,340,26,1.2,26,
@@ -568,12 +565,10 @@ kuřecí maso syrové,110,20,0.3,3,
 Smetanito tavený sýr smetanový Želetava,202,10,5,16,
 Mlynářský žitný toustový chléb Albertovo pekařství,277,8.7,44,5.4,8.8
 bagetka malá,236,8,47.7,1.1,2
-FitDen večerní chlebík Penam,258,25,5.9,12,14
 Rodinný praný salátový mix Chef Select,32.5,1.1,5.4,0.2,2.3
-Camembert natural Pilos,297,21,1.6,23,1.2
+Camembert natural Pilos,297,21,1.6,23,
 Energy drink Red Bull,46.6,0,11,0,
 Light cream cheese spread K-Classic,60.9,10,3.5,0.2,
-Gold zlatá kukuřice Bonduelle,73.8,2.7,11,1.4,3
 Ingredients buttery Rama 100% natural,521,0.5,0.5,59,
 Krůtí párky 93% Pure Pikok,188,15,0.9,14,0.2
 Tradiční pomazánkové neochucené Boni,314,3.1,6.7,31,
@@ -595,7 +590,7 @@ Protein 34% riegel mit peanut-caramel geschmack Sportness,371,34,26,17,10
 Peanut butter 100% peanuts smooth Go On,597,27,12,48,7.6
 Madeland originál 45% plátky Madeta,346,26,0.5,27,
 zelí bílé,31.4,1.5,4.5,0.26,2.7
-Mexico tuna salad Giana,120,7.6,9.5,5.8,
+Mexico tuna salad Giana,121,7.6,9.5,5.8,
 High protein drink vanilla flavour Milbona,66.6,10.5,5.5,0.2,
 Trvanlivé tyčinky originál se sýrem a solí Havlík,431,9.7,60.6,16.5,
 Chicken breast lightly salted & peppered Vilgain,101,20,0.5,2.2,
@@ -605,14 +600,13 @@ Forest fruits Lidl,54.5,1.2,6.6,0.4,5.3
 kobliha s marmeládou,361,6,50,15,1.5
 Mattoni jemně perlivá minerální voda,0,0,0,0,
 vajíčková pomazánka domácí,374,8.5,4,36,
-Fit den sporty chléb Penam,263,13,29,8.7,9.1
 Grattugiato fresco Gran Moravia,376,31,0.6,28,0
 High protein super jogurt borůvka Milko,91.9,10,12,0.3,
-Joghurt-erzeugnis nach griechischer art 2% K-Classic,61.4,5.3,4.7,2,0.5
+Joghurt-erzeugnis nach Griechischer art 2% K-Classic,53,5.3,3.4,2,0.5
 Tortilla wheat flour wraps Tortil love,298,7.9,51,5.9,0
 čaj mátový,2,0,0,0,
 Boloňská omáčka s mletým hovězím,100,9,4.3,5.2,0.15
-Minutové ovesné vločky Bonavita,367,12,62,5.7,8.5
+Minutové ovesné vločky Bonavita,375,14,62,5.7,8.5
 Super mysli bez přidaného cukru křupavé s jahodami Emco,374,8.6,46,13,19
 Kaše & protein s čokoládou Emco,371,18,56,6.1,8.6
 Mysli na zdraví jahody a mandle křupavé Emco,419,8.6,62,14,6.1
@@ -629,7 +623,7 @@ Protein 60% caramel-toffee-crisp Sportness,388,60,18,11,0.5
 Wheat flour tortillas Mexilla,298,7.9,51,5.9,
 Mixed nuts Alesto,638,20.4,6.4,58,8.5
 "Mléko čerstvé polotučné 1,5% Pilos",45.4,3.3,4.7,1.5,
-Peanut butter smooth GymBeam,590,27,14,46,9.1
+Peanut butter smooth GymBeam,597,27,12,48,7.6
 Bueno Kinder,569,8.6,49.5,37.3,
 Sweet chilli sauce Vitasia Thai Style,163,0.4,38.1,0.1,
 řapíkatý celer,21.2,0.7,3.4,0.2,1.6
@@ -640,7 +634,7 @@ Tolštejn protein polotvrdý sýr s oky Milko,254,29,1,15,
 rozinky sušené,326,3.1,75,0.5,5
 Jihočeské pomazánkové tradiční máslo bez příchuti Madeta,315,4,6.2,31,0
 Horácký sýr s oky 30% Bohemilk,254,28,2,15,
-Mysli na zdraví ovesné sušenky čokoládové Emco,468,9.5,61,19,5.9
+Mysli na zdraví ovesné sušenky čokoládové Emco,450,8.2,58,19,5.8
 perník domácí,349,6.8,35.3,19.8,1.7
 Smetana ke šlehání 31% Kunín,294,2.1,2.9,31,
 Café Latté,55.5,2.8,8.4,1.2,
@@ -655,7 +649,7 @@ paprika zelená,30.1,1.1,4.6,0.39,2
 Protein tvarohová svačinka lískový oříšek Pilos,101,8,8.4,3.9,
 Výběrová šunka 85% Čerstvá porce,136,19,2.6,5.4,
 Yoghurt plain Miil,66.4,3.9,4.4,3.7,
-Kečup jemný Kania,129,0.6,29.8,0,0
+Kečup jemný Kania,104,0.6,24,0,2.2
 Jihočeský eidam uzený plátky Madeta,344,27,1.2,26,
 víno červené suché,73.8,0.3,0.4,0,
 Jablko Evelina,45.8,0,11,0,1
@@ -670,12 +664,12 @@ Yofresh s jogurtem Hellmann's,285,1,12,26,
 Skyr vanilka -30% cukru Bohušovická mlékárna,75,9.6,8.7,0.1,
 Cheddar plátky Boni,393,25,0,33,
 Chlebíčky rýžové Racio,385,8,79.7,2.5,3.5
-Tuna steak in brine Kaiser Franz Josef,110,25,0,0.8,
+Tuna steak in brine Kaiser Franz Josef,120,26,0,1.6,
 Gouda Miil,353,26,0,28,
 Snickers,482,8.7,60,23,
 vepřový guláš segedínský,155,14,9.6,6.5,1
 stehno kuřecí bez kůže a kosti pečené bez tuku,157,28,0,5,0
-Pomelo & grep Birell,34.2,0,8,0,
+Pomelo & grep Birell,25.3,0.14,5.8,0,0
 "High protein přírodní zrající sýr 0,1% tuku Madeta",135,32,0.1,0.5,
 Tvarohový dezert s vanilkovou příchutí Pilos,151,9,14,6.5,
 Anglická slanina shaved 94% Řezníkův talíř,327,14.8,0.6,29.9,
@@ -700,7 +694,7 @@ Mysli na zdraví čokoláda a ořechy křupavé Emco,441,8.5,59,17.5,6.8
 chléb žitnopšeničný slunečnicový Lidl,260,7.9,39.2,6.6,6.4
 Protein lámankový chléb vícezrnný Albertovo pekařství,239,14,33,3.6,8.3
 Skyr broskev meruňka Bohušovická mlékárna,91,9.6,12.6,0.1,
-"Jogurt bílý nízkotučný 0,1% Boni",41.6,4.8,5.2,0.1,
+"Jogurt bílý nízkotučný 0,1% Boni",42.8,5,5.3,0.1,
 Lučina čistá chuť přírody 100% čistá,270,7.3,2.5,26,
 Cfm pure performance protein vanilla Prom-in,392,78.8,4.2,6.9,0
 vepřová panenka,130,20.5,0,5.4,
@@ -721,16 +715,16 @@ heřmánkový čaj,0,0,0,0,0
 30% Protein chocolate flavour Corny,366,30,27,18,7.4
 vepřové libové maso vařené,195,27.5,0,9.5,
 květák vařený,30.7,2,3.8,0.28,2.7
-Ovofit tvarohový dezert višně Milko,70.2,9,5,1.5,
+Ovofit tvarohový dezert višně Milko,68.1,8.5,5,1.5,
 Bebe dobré ráno originál kakaové Opavia,434,7.7,65,14,6.9
 Eidam plátky 30% Zlatý sýr,251,27,0.1,16,
 Cooking chocolate 52% cacao Fin Carré,544,4.8,48,35,
 hrozny růžové,74.7,1,17,0,1.5
 červená řepa ve sladkokyselém nálevu,31.3,1.3,5.7,0.08,1.4
-Palouček Pilos,288,5.2,2.6,29,0
+Palouček Pilos,275,6.8,2.5,26.5,0
 bageta celozrnná,257,10.6,42.3,4,5
 guláš vepřový,177,8.3,5.5,13.4,0.71
-Žervé s pažitkou Pilos,204,10,5.5,16,
+Žervé s pažitkou Pilos,211,5.5,5,19,
 rýže dušená,213,4.5,38.6,4.3,1.2
 Bio organic hovězí mleté maso 100% max. 10% tuku Maso uzeniny Polička,173,19,0.2,10,
 Palouček z čerstvého sýru nadýchaný Pilos,246,5.8,4.8,23,0
@@ -762,7 +756,7 @@ Excellence 90% cocoa dark Lindt,593,10,14,55,
 chléb toastový bílý,267,7.9,51.1,2.8,3.3
 Protein pudding chocolate Zott,80.2,10,5.8,1.5,
 Kofeinu cukru Coca-Cola zero,0.21,0,0,0,
-Tuňák kousky ve vlastní šťávě Giana,110,24,0,1.2,
+Tuňák kousky ve vlastní šťávě Giana,118,27,0,0.9,
 "Celozrnné vločky ovesné, žitné, pšeničné Crownfield",395,10.8,71.2,3.5,10.1
 Jemný kečup Kania,103,1.9,21.7,0.4,0
 Olomoucké tvarůžky velké A.W.,129,28,2.6,0.5,
@@ -774,7 +768,6 @@ Ovocná přesnídávka s jahodami Hello,76.9,0.1,18.6,0.1,
 brambory pečené ve slupce bez tuku,90.7,2.5,19,0.1,2.1
 tuňáková pomazánka,91.9,11,3,4,
 párek v rohlíku,265,12,20,15,1
-Tatarská omáčka extra krémová Hellmann's,276,0.7,8.9,26,
 loupák,353,10,55,10,2
 Žervé s pažitkou Karlova Koruna,217,6.5,3.5,20,
 "Mléko polotučné 1,5% Kunín",46.6,3.3,4.9,1.5,
@@ -846,9 +839,8 @@ pivo světlé 11°,41.8,0.32,4,0,
 Bio selský jogurt bílý Hollandia,63.3,3.5,3.8,3.8,
 Eidam 45% plátky Pilos,341,26,1.4,26,
 Sladká čili omáčka Exotic Food,230,0.5,55,0,
-Jihočeský tvaroh polotučný Madeta,94.1,10,3.6,4.4,
 Protein tvarohová svačinka kakao Pilos,96.5,8,7.3,3.9,
-Májka zlaté dědictví Hamé,296,9.6,1.7,28.3,
+Májka zlaté dědictví Hamé,228,10.1,1.3,20.6,
 Žervé K-Jarmark,204,10,5.5,16,
 Protein bread 29% protein Hradecká pekárna,300,29.4,9.5,14.1,9.2
 Eidam 30% plátky Fine Life,263,27,0.5,17,
@@ -870,7 +862,7 @@ brokolicová krémová polévka,40.8,2,3.2,2,1.1
 Costa coffee capuccino whole milk medium,53.3,2.6,4.2,3,
 Poctivá šunka od kosti 92% Kostelecké uzeniny,88.6,16,1.9,1.7,
 High protein crunchy müsli chocolate & pumpkin seeds Crownfield,445,29.1,47.8,14.1,4.5
-Kváskový tousťáček pětizrnný Breadway,245,8.5,39,5.9,3
+Kváskový tousťáček pětizrnný Breadway,291,11,44,6.9,3.3
 Miňonky se smetanovou příchutí Opavia,531,6.2,58,30,2
 čočka červená vařená,135,9,20.1,0.4,7.9
 Cereální kaše nomina rýžová Nominal,375,7,80,2,2.2
@@ -886,14 +878,13 @@ Tvarohová tyčinka v bílé tukové polevě s malinovou příchutí Pilos,386,1
 cukr moučka (moučkový),387,0,97,0,0
 Goldbären Haribo,348,6.9,77,0.5,
 Double trouble fudgy frosted brownie Vilgain,416,30,28,19,20
-Tvaroh tučný Pilos,130,9,3.5,9,
+Tvaroh tučný Pilos,127,9.4,3.5,8.4,0
 "chilli con carne (mleté maso, rajčata, fazole, paprika)",79.6,8,6.2,2.1,2
 Řecký jogurt jablko-hruškový Karlova Koruna,84.3,8,11,0.8,
 Lipánek MAXI vanilkový Madeta,184,7.4,14,11,
 Fibre biscuits sugar free Gullón,430,6.1,65,17,9.3
 "kuřecí polévka domácí (se zeleninou, masem a nudlemi)",109,3.8,15,3.8,
-Originál majonéza Hellmann's,671,0.6,2.9,73,
-3Bit Mondeléz,545,5.1,58,33,1.3
+3Bit Mondeléz,546,5.1,57,33,1.3
 Cola zero Freeway,0.48,0,0,0,0
 česneková polévka (česnečka),46.8,1.2,7.1,1.5,0.1
 žitný rohlík Lidl,258,12,44.4,2.3,5.4
@@ -904,13 +895,13 @@ Natural švýcarka s kváskem Breadway,253,8.2,48,2.4,2
 Gouda 48% plátky Zlatý sýr,345,24,0.1,28,
 Tvaroh polotučný Tesco,86.5,10,3.5,3.5,
 Bio kefír selský bílý 4% Olma,65,3.3,4,4,
-Jemný tavený sýr klasik Pilos,202,10,5,16,
+Jemný tavený sýr klasik Pilos,187,10.5,5,14,
 toasty se šunkou a sýrem,287,13.2,26.2,14.4,1.2
 High protein milk product blueberry Milbona,65.7,10,6,0.3,0
 No sugars roasted almond Alpro,12.7,0.4,0,1.1,0.3
 Super sušenky šťavnaté jablko Emco,433,8,51,20,10
 Nanuk tvarohový v kakaové polevě Míša,265,7.9,24,15,
-Smetanový Zorba,119,3.2,4.1,10.1,
+Smetanový Zorba,118,3.2,3.8,10.1,
 míchaná vejce (vajíčka) na cibulce,194,16,2.7,13,1.5
 ořechy lískové,668,14.6,7.8,62.4,8.7
 CFM Pure Performance Chocolate Prom-in,388,74.6,5.6,7.2,1.8
@@ -920,7 +911,6 @@ Skyr islandská tradice třešně-černý rybíz Bohušovická mlékárna,93.6,9
 Light omega 3&6 Flora,247,0.5,0.5,28,
 grep růžový,42.5,0.8,9,0.1,1.3
 Celozrnné plátky bruschetta Vitalco,360,12.3,68,2.6,8.8
-Čerstvý sýr Karlova Koruna,233,5.5,2.4,23,
 Whey protein vanilla flavour Vilgain,390,77,5.7,6.3,
 Cream spread classic Milbona,219,6.1,3,20.5,
 arašídy,630,25.8,18.2,48.9,7.5
@@ -994,7 +984,7 @@ semínka dýňová loupaná,581,36,2,45.8,9
 Kukuřičné plátky Vitalco,373,8.3,74.3,2.9,
 Filé Nowaco,84.1,14.7,0,2.8,0
 Oreo Original,473,5.6,67,19,2.9
-Tortilla original super soft wrap Santa Maria,305,8.3,55,4.9,2.5
+Tortilla original super soft wrap Santa Maria,299,7.6,54,5.2,2.4
 Cottage cheese nature light Pilos,67.3,11,1,2.1,0
 Řepa červená předvařená fauvette,53.7,1.8,9.8,0.1,
 Whole grain sandwich american style Tastino,257,8,41,5,7
@@ -1023,7 +1013,6 @@ Bageta fitness vícezrnná Kaufland,310,11.6,49.7,6.5,4
 Mini mozzarella Pilos,219,17,2,16,0
 hroznové víno modré,73.3,1,16.9,0,1
 Šunka od kosti 93% masa K-Jarmark,175,18.5,0.3,11.1,
-Řecký jogurt jahoda 0% tuku Milko,81.4,8.4,11,0.3,
 Pizza Base Vilgain,283,7.7,47,6.3,3
 Špaldové lupínky Bonavita,346,12,61,3,12
 Avocado oil spray Vilgain,809,0,0,92,
@@ -1064,7 +1053,6 @@ medový perník s náplní ovocnou a polevou čokoládovou Perníkář,385,6.3,6
 kuřecí maso na kari se smetanou,163,13,3.5,10.7,0.5
 Mlynářská brioška žitná s mandlemi a rozinkami Albertovo pekařství,296,10.9,46.5,5.6,6.5
 Mini s Milka choco,510,7.1,63,25,2
-Můj skyr mango 0% tuku Milko,90,9.5,12,0.3,
 Korbáčky neuzené Pilos,236,27,2.9,13,0
 Knäckebrot wholegrain rye classic Emma Grown For Good,350,12,64,1.6,15
 Super sušenky lískový oříšek Emco,394,10,46,16,11
@@ -1101,7 +1089,7 @@ bramborové noky,144,3.5,32,0.3,
 Corny big chocolate-banana,424,4.9,67.7,13.8,3.5
 Double trouble natural 29% protein bar with real hazelnut cream Vilgain,382,29,17,21,12
 High protein chocolate flavour&topping Ehrmann,82.2,10,5,2.4,
-Ovesné vločky jemné Bonavita,367,12,62,5.7,8.5
+Ovesné vločky jemné Bonavita,375,14,62,5.7,8.5
 Eiweiß 50% riegel crispy-white-chocolate Sportness,363,49.5,26.4,10.5,0.3
 Kofila Orion,493,3.6,59.2,25.5,2.6
 Palouček z čerstvého sýru s cibulí a pažitkou Pilos,248,5.8,4.9,23,0.7
@@ -1144,17 +1132,14 @@ Ketchup -50% sugar Hellmann's,54.7,1.4,11,0.5,
 Flora gold omega 3&6,530,0.5,0.5,60,
 zázvorový čaj,2.9,0.04,0.65,0.02,
 vepřové sádlo,896,0.17,0.01,99,
-Tuna steak in brine Kaiser Franz Josef,120,26,0,1.6,
 meloun vodní,29.4,0.65,6,0.17,0.69
-Mexico tuna salad Giana,121,7.6,9.5,5.8,
 přírodní vepřový plátek,159,27.1,0,5.7,
 suchá topinka,214,3.1,27.6,1,
 Šumavský eidam plátky 20% Lactalis CZ,236,32,0,12,
 Frankfurtská polévka s párkem,109,5,6.5,7,
 Original Light 17% plátky Krolewski,300,31,1.6,19,
-Ovesné vločky jemné s vlákninou Emco,346,15,52,5.1,16
 High protein crunchy müsli roasted peanuts Crownfield,455,25,50.6,15.8,4.7
-Dobrá vláknina cereální snídaně Bonavita,355,9.9,57,4,25
+Dobrá vláknina cereální snídaně Bonavita,322,9.8,48,4.1,27
 Jogurt bílý 3% Krajanka,63.5,4.4,4.5,3.1,
 Kladenská pečeně 90% Pikok,128,16.5,2.5,5.5,
 Šunka nejvyšší jakosti 93% Albertovo uzenářství,112,18,1.2,3.5,
@@ -1164,7 +1149,7 @@ Bar! banana flavour Nutrend Protein,428,22.7,44,17,
 Pomazánka pikantní sýrová s česnekem Chef Select,421,10.2,3.1,41.6,
 Florian smetanový jogurt choco balls Olma,145,2.7,12.5,9.4,
 Kefírové mléko natur Srdce domova,36.5,3,3.8,1,
-Džus 100% Pomeranč Relax,44.7,0.6,10,0,
+Džus 100% pomeranč Relax,44.2,0.6,10,0,
 pečená kořenová zelenina,43.6,0.95,7.6,0.35,3.4
 Žervé natur Srdce domova,204,10,5.5,16,
 Kung Pao kuřecí s rýží,124,6.2,20,1.9,1.2
@@ -1201,7 +1186,6 @@ Protein iced coffee Vilgain,79.1,10,4.8,1.8,
 bramborová polévka (bramboračka),59.8,1.1,6.3,3.2,0.5
 palačinka bez tuku (bez náplně),141,6.3,22.1,2.9,1
 voda se sirupem,17.6,0.01,4.4,0.01,
-Jihočeský syreček Madeta,128,29,1.3,0.5,
 Dušená šunka 70% Bivoj,69.3,15,1.7,3,
 Imuno s příchutí mango pomeranč Mattoni,16.5,0,3.8,0,
 12 Kváskový pšeničný chléb Baker Street,241,8,47,1.2,2.7
@@ -1227,7 +1211,6 @@ Vanilka Pribináček,238,7.1,17,16,
 celer bulvový,43.7,1.3,7.3,0.29,3.4
 Svěží žervé Lučina,233,5.7,3.8,22,
 Magnesia plus focus Mattoni,11.2,0,2.4,0,
-Tvaroh polotučný Karlova Koruna,90.5,10,4,3.8,
 Fit den ranní chlebík s vitamínem D Penam,318,15,42,8.3,6.6
 "káva černá mletá bez cukru, bez mléka illy",1.2,0,0.3,0,0
 Yammie Sau'Cee,465,1.7,23,42,0
@@ -1236,7 +1219,7 @@ olej olivový,896,0.03,0.15,99,
 Šunka mistrovská nejvyšší jakosti 94% Albertovo uzenářství,109,19,0.8,3.2,
 zeleninová polévka nezahuštěná,40.7,1.7,6.9,0.5,1
 Psyllium indická vláknina originální 100% Topnatur,183,4,1,0.5,85
-Hořčice plnotučná Kania,92.7,4.2,5.9,5,
+Hořčice plnotučná Kania,100,5.4,6.5,5.1,3.2
 Brumík čokoládová náplň Opavia,394,5,60,16,1.3
 řízek holandský smažený,380,18,7,31,0.5
 bramborová kaše s mlékem,84.6,1.9,17.5,0.57,1
@@ -1261,7 +1244,6 @@ Hovězí carpaccio Řezníkova čerstvá porce,107,22,1,2.2,
 Protein 50% riegel mit orange dark chocolate crisp Sportness,367,50,24,11,1.9
 Cottage sýr natural bez laktózy Nature´s Promise,119,11,3,7,
 Hazelnut cream Alaska,539,6.1,57.7,31.7,
-Palouček Pilos,275,6.8,2.5,26.5,0
 Protein bar vanilla flavour Lidl,410,24,38,20,8
 Whey protein vanilla Sportyfeel,381,79,4.5,4.4,1.6
 Majonéza Poličanka Agricol,629,0.5,0.9,71,
@@ -1299,10 +1281,10 @@ Knoppers milk Storck,548,8.8,52.4,33.2,
 Cottage cheese biely Rajo,92.4,12,1.6,4.2,
 Krůtí prsní filet 95% Albertovo uzenářství,89.8,20,0.6,0.9,
 Super kaše bez přidaného cukru 2 druhy čokolády Emco,340,12,51,7.4,11
-Flat white Nescafé Dolce Gusto,425,19.7,36.8,19.7,4.3
+Flat White Nescafé Dolce Gusto,28.7,1.3,2.5,1.4,0.4
 Protein 30% salty caramel Bombus,397,30,35,17,6.9
 True whey protein chocolate GymBeam,383,74,8.5,4.7,3.7
-Tvaroh polotučný bez laktozy Nature's Promise,94.8,10,3.6,4.4,
+Tvaroh polotučný bez laktózy Nature's Promise,94.8,10.2,3.6,4.4,
 Chléb,234,7.6,46.6,1.3,5
 pivo světlé 12°,47.3,0.48,4.2,0,
 rohlík grahamový,328,9.8,58.5,4.8,6.2
@@ -1312,16 +1294,15 @@ Kabanos classic Snack IT,511,24,5.2,44,
 Kuřecí šunka pro děti nejvyšší jakosti 92% masa LE & CO,86,19.3,0.5,0.6,
 Žitný celozrnný knäckebrot Tastino,357,8.7,72,0.9,11
 Whole grain rye crispbread with sesame Tastino,364,11,58,6,16
-Žitno-slunečnicový chléb celozrnný fit den Penam,220,6,34,5,7
+Žitno-slunečnicový chléb celozrnný fit den Penam,237,6.2,34,6.5,8.5
 Formula 1 vyvážené jídlo s vanilkovo-smetanovou příchutí Herbalife Nutrition,397,35,33,9.7,18
 Eidam 30% blok Pilos,263,27,0.5,17,
-Palouček Pilos,233,5.5,2.4,22.5,0
 psylium pravé indické,185,3.1,0.43,1.1,84.2
 Deli pistáciová Orion,437,2.9,75,13,1.6
 Rye bread Yutto,205,5.3,39,1.1,8.3
 Výběrová šunka 85% masa vepřová Pikok,95.3,15.6,1.2,3.2,0
 100% Whey protein professional chocolate flavor Scitec Nutrition,372,73,4.7,6.7,
-Toast wheat Ölz Der Meisterbäcker,281,7.9,52,3.7,2.7
+Toast wheat Ölz Der Meisterbäcker,261,8.3,47,3.6,2.7
 Excellence 70% cocoa intense dark Lindt,561,9.5,35,41,
 Cottage natur Billa,119,11,3,7,
 ovocný čaj s jedním cukrem,19.9,0,5,0,0
@@ -1345,7 +1326,7 @@ Sugar free Red Bull,3.1,0,0,0,
 High protein tuňákový salát s cizrnou Nixe,175,17.3,6.6,8.2,2.8
 "Celozrnný žitný chléb se slunečnicovými semeny, balený, krájený Mestemacher",199,5.4,30.5,3.5,12
 Ovoce s proteinem v hořké čokoládě TWIGGY,363,12,44,11,20
-Řecký jogurt citron & limeta 0% tuku Milko,81.9,8.5,11,0.3,
+Řecký jogurt citron & limeta 0% tuku Milko,81.4,8.4,11,0.3,
 tatarská omáčka Agricol,388,0.6,8,40,
 Jihočeský tvaroh & jogurt broskev Madeta,93.6,7.2,13,1.3,
 Latte macchiato,43.7,1.4,6.7,1.2,0.3
@@ -1366,11 +1347,9 @@ Podmáslový chléb Odkolek,248,7.8,49,1.3,3.7
 Jihočeský tvaroh tučný Madeta,127,8.5,3.2,9,
 Monte Zott,180,2.6,15.7,11.8,
 Red kidney beans Freshona,117,8.4,15,1,7
-Camembert natural Pilos,297,21,1.6,23,
 Hrášek v mírně slaném nálevu Bonduelle,73.6,5.5,7.4,0.7,7.8
 máslo 82% Boni,730,0.79,0.7,82,
 Knusprige reiswaffeln mit meersalz K-Classic,384,8,79.5,2.5,3.4
-Řecký jogurt borůvka 0% tuku Milko,81.4,8.4,11,0.3,
 chléb Šumava Lidl,196,6.1,38.8,0.9,5.1
 Ricotta Milbona,148,7,3,12,
 losos grilovaný bez kůže,127,20.8,0.51,4.7,
@@ -1390,7 +1369,7 @@ Hovězí mleté maso 100% Řezníkova čerstvá porce,200,20,0,15,
 Twix,493,4.4,65,24,
 Knäckebrot žitný Racio,336,9.9,61,1.5,18
 Lahodná Veselá kráva,220,10.5,4.5,18,
-"Tvaroh jemný hrudkovitý 1,7% tuku Pilos",97,16.2,4,1.7,0
+"Tvaroh jemný hrudkovitý 1,7% tuku Pilos",101,17,4.2,1.7,
 Coconut cream Alaska,546,6.9,55.3,33.2,
 chléb cibulový,237,6,48,2,1.8
 Protein wafer bites haselnuss-kakao-geschmack Sportness,338,12,41,19,22
@@ -1399,7 +1378,7 @@ pečené brambory bez tuku,88.6,2.6,17.9,0.1,3.1
 Müsli honey & nuts crunchy Bonavita,458,8.1,67,16,6.3
 Máslový chléb toustový Albertovo pekařství,288,11,51,3.8,
 listový špenát porcovaný Freshona,24.4,3.2,0.6,0.2,
-Tavený sýr klasik Boni,203,9.5,5.8,16,
+Tavený sýr klasik Boni,207,9,5,17,
 Minute creamy oats Mixit,370,14,56,7.2,10
 humus,234,11,14,15,6
 Edamame salát s fazolemi adzuki Chef Select,117,8.3,13.7,1.4,8
@@ -1419,7 +1398,7 @@ Zde žije jogurt z jižních Čech jahoda Agrola,95.5,5.5,12,2.8,
 Emmentál strouhaný 45% Boni,365,29,0,28,
 Kuřecí příchuť instantní nudlová polévka Yum Yum,79.3,1.2,8.6,4.4,
 High protein skyr natural 0% fat Ehrmann,53.3,9.3,3.6,0.1,
-Free style rajče a bazalka Racio,448,6.9,67.7,15.8,2.8
+Free style rajče a bazalka Racio,447,6.7,68.9,15.3,2.6
 Fit den chléb vital Penam,248,9.7,40,3.9,8
 Žitný rohlík s posypem Billa,285,13,46,4.2,
 Bio ginger turmeric shot Solevita,32.5,0.5,5.8,0.5,
@@ -1429,7 +1408,6 @@ Protein pudding caramel Zott,75.7,10,5,1.5,
 Rýžové chlebíčky s polevou mléčno kakaové Nový věk,466,5.2,67.3,18.8,2.7
 Bounty,486,3.8,60,26,1.6
 hovězí steak libový,125,20,0,5,
-Ovesné vločky jemné 100% celozrnné Crownfield,375,14,62,5.7,8.5
 Miňonky kakaové Opavia,521,5,58,29,4
 Lahodné smetanové Apetito,197,10,5.8,15,
 Medová hořčice jemná Avokádo,203,4.7,33,4.9,
@@ -1445,7 +1423,7 @@ Fidorka mléčná s kokosem Opavia,545,6.4,57,32,2.4
 Balkánský sýr Madeta,257,20,1.8,19,
 Original 45% sýr švýcarského typu s velkými oky Krolewski,349,26,1.2,27,
 Zakysaná smetana 12% Kunín,134,3.1,3.8,12,
-Tvarohová tyčinka s vanilkovou příchutí v kakaové polevě Pilos,384,13.7,28.6,23.8,
+Tvarohová tyčinka s vanilkovou příchutí v kakaové polevě Pilos,388,14,29,24,
 Oat drink Nature's Promise,51.3,1,9,1,
 vepřový karbanátek pečený v troubě,194,19.6,10.6,8,0.8
 Ovoce s proteinem zahradní ovoce v jogurtu TWIGGY,359,12,42,11,19
@@ -1458,7 +1436,7 @@ Toustový chléb máslový K-Classic,288,11,51,3.8,2.3
 The spring edition cherry sakura energy drink Red Bull,45.6,0,11,0,
 Rohlík vita selský Penam,329,10.2,51.8,9.2,2.9
 pizza šneky domácí,360,15,25,22,1.5
-Curd dessert cocoa high protein MIIL,100,8,8.1,3.9,
+Curd dessert cocoa high protein MIIL,110,11,12,2,
 Kefírové mléko jahodové Pilos,56.8,2.8,9,1,0
 domácí tiramisu,319,3,18,26,0.5
 Skyr vanilka Karlova Koruna,74.8,9.6,8.7,0.1,
@@ -1484,14 +1462,12 @@ krůtí maso restované,149,19,7.1,5,
 koprová omáčka,152,3.8,12.8,9.6,0.35
 Mozzarella Italia,213,17,0.5,16,
 Whey protein vanilla dream Protein & Co.,357,78.3,7,5,
-Bio datlový sirup Country Life,271,1.4,66,0.1,
+Bio datlový sirup Country Life,400,1.6,98,0.1,0
 Super ořechy čokoláda a mořská sůl Emco,498,13,23,34,24
 Classic barbecue smokey&rich Heinz,140,0.9,32,0,
 těstoviny semolinové penne vařené,143,4,30,0.6,1
 Krůtí šunka 96% masa Pikok,96.5,20,1.6,1,0
 rajčatová omáčka,100,2.2,7.9,6.5,0.82
-Šunka nejvyšší jakosti 95% masa Shaved LE & CO,109,18.9,0.1,3.2,
-Májka zlaté dědictví Hamé,228,10.1,1.3,20.6,
 Tradiční české máslo 82% Tatra,730,0.6,0.8,82,
 Matěj Hamé,212,5.4,5.5,18.8,
 "Trvanlivé polotučné mléko bez laktózy 1,5% Nature's Promise",47,3.4,4.9,1.5,
@@ -1512,7 +1488,7 @@ Mozzarella light mini Galbani,165,19,2,9,
 Philadelphia light,147,7.2,5.2,11,0.4
 Insalatissime tuna salad couscous Rio mare,243,9,15,16,
 vepřová kotleta grilovaná libová,184,31.6,0,6.4,
-Gourmet ketchup jemný Spak,106,1,23,0.1,
+Gourmet Ketchup jemný Spak,107,1.1,24,0.1,0
 Cini minis Nestlé,413,5.8,72.6,9.3,6.5
 Camembert K-Classic,290,18,1.1,24,
 Activia jogurtový nápoj lesní plody Danone,60.7,3,10,0.9,
@@ -1527,7 +1503,7 @@ omeleta ze tří vajec (základ),160,12,2.4,11.4,
 Křupavé müsli čokoláda&kokos bez přidaného cukru Crownfield,430,8.2,45,19,24
 Jahodový džem Maribel,227,0.4,54.2,0.1,
 snídaňová bagetka,248,9,50,1,2
-Buttered toast bread sliced Tastino,267,8.2,48,3.8,
+Buttered toast bread sliced Tastino,275,8.1,50,3.8,3
 Tuna chunks in sunflower oil Nixe,159,26,0,6,
 Jihočeský tvaroh polotučný bez laktózy Madeta,94.1,10,3.6,4.4,
 dort čokoládový,440,5.5,46,25.6,2
@@ -1543,7 +1519,6 @@ krevety vařené,111,24,0.41,1.1,0
 Mysli na zdraví ovesné sušenky kokosové Emco,475,9.5,56,22,8.3
 Brumík s mléčnou náplní Opavia,388,6.1,58,15,1.2
 Cottage cheese with chives Clever,76.2,11,3,2.2,
-Žervé klasik Pilos,223,6,3.2,21,
 100% whey protein grass-fed strawberry milkshake Vilgain,394,72,12.1,5.9,
 Raspberries Lidl,48.7,1.3,5.3,0.3,
 sýrová omáčka se smetanou,207,11,7,15,0
@@ -1561,7 +1536,7 @@ Kváskový chléb pšeničnožitný bw33 Breadway,217,7.3,43,1,3.3
 zelené olivy,164,1,3.8,15.3,3.3
 Cottage sýr 5% tuku Váš Výběr,101,11,3,5,
 Yopro chocolate hazelnut flavour pudding Danone,76.4,10.2,6.3,0.9,
-Gouda Światowid,341,24,1.5,26,0
+Gouda Światowid,332,23,0.1,27,
 Svijanský máz 11 Svijany,40.1,0,0,0,
 chléb ve vajíčku (ve vejci),284,8,17,19,7
 sýrovo česneková pomazánka,320,3,7.1,31,0.5
@@ -1573,7 +1548,6 @@ Vídeňské minipárečky se sýrem s goudou Ponnath,281,14.2,0.5,25,
 Emmental Milbona,385,30.5,0.1,29.5,
 lněná semínka,490,22,3,42.2,27
 špenát,28.9,2.5,3,0.36,1.8
-Original taste Coca-Cola,43,0,10.6,0,
 KitKat Nestlé,513,8.2,58.4,26.8,2.5
 bramboračka se zeleninou a houbami,35.6,0.8,5.5,1,0.75
 Toast bread sliced Tastino,283,8.3,51,4.2,2.7
@@ -1590,7 +1564,7 @@ Ricotta syrovátkový sýr Italat,124,9,3,8.5,
 Mysli na zdraví hořká čokoláda křupavé Emco,431,8.4,60,16,6.5
 větrník,358,5,40,20,0.5
 Hovězí burger premium 97% Grill & Fun,256,19,0.6,20,0
-Kokosová tyčinka Flint,461,3.1,75,16,
+Kokosová tyčinka Flint,471,4.2,70,19,
 Tvaroh delikátní s pažitkou Président,112,8.1,4,7,
 Linecké rohlíčky s ovocnou náplní Klasa,530,6.8,55,39,
 čočka vařená,110,7.8,17.2,0.4,3.7
@@ -1626,13 +1600,13 @@ růžičková kapusta vařená,45.1,2.9,3.5,1.3,4.1
 No sugar Royal Crown Cola,0.19,0,0,0,0
 Kidney beans & sweetcorn in tomato sauce Freshona,81.2,4.8,12,0.5,4.5
 High protein double choc flavour Ehrmann,81.2,10,5,2.3,
-Tuna in brine Sun & Sea,100,23,0,0.7,
+Tuna in brine Sun & Sea,119,26,0,1.5,
 Linecké cukroví,528,8.3,55.7,30,1.5
 High protein classic rice pudding Milbona,93.6,7.7,10.8,2.1,0
 Family salad Tesco,31.3,1.1,5,0.5,2.5
 těstovinový salát s kuřecím masem a zeleninou,136,4.4,14.7,6.4,0.9
 High protein rice pudding vanilla Milbona,92.2,7.7,10.2,2.2,0
-Sushi box toshi Select&Go,152,5,27,2.2,
+Sushi box toshi Select&GO,144,5,20.9,4.1,0
 Mléko čerstvé plnotučné 4% tuku bio organic Pilos,68.3,3.3,4.8,4,
 Malina red Magnesia,17.4,0,4,0,
 Šunka na rohlík kuřecí 92% masa Pikok,92.4,19,0.5,1.5,0
@@ -1640,14 +1614,12 @@ Malina red Magnesia,17.4,0,4,0,
 High protein mini salámky klasik Pikok,437,35,0.6,33,0.5
 Müsli šťavnatá Fit,368,4.4,67.7,7,7.2
 Mistrovský chléb Albert,254,9,38,6,5
-Pečená šunka shaved 96% masa Řezníkův talíř,167,19,0.9,10,
 vaječný žloutek,354,16.5,1.2,31.5,
 halušky s uzeným masem a kysaným zelím,171,4.2,22,7,1.4
 "Trvanlivé mléko plnotučné 3,5% bez laktózy Pragolaktos",63.5,3.3,4.7,3.5,
 "Tvaroh jemný tradiční 2,5% Pilos",102,15.5,4.1,2.5,
 Žervé Nature's Promise,233,5.5,2.4,22.6,
 žitný rohlík Globus,252,10.4,41.7,3.2,
-Balkánsky syr Pilos,250,15.5,3,20,
 Kimchi salát,40.1,2.4,6.1,0.3,1.8
 High protein mousse vanillegeschmack K-Classic,77.6,10,5.2,1.8,
 High protein pistachio style pudding Ehrmann,75.5,10,6,1.2,
@@ -1655,7 +1627,7 @@ hrachová kaše,140,6.8,12.8,6.1,3.6
 Protein 37% riegel mit cinnamon-crisp Sportness,353,37,27,13,9.9
 Mix rodinný směs krajené zeleniny Polabská zelenina,14.8,0.9,2.5,0,
 Svačinka ovocná s broskvemi Hello,76.9,0.2,18.5,0.1,
-Peanut Butter Smooth Vilgain,620,25.2,11.8,51.7,6.8
+Peanut butter smooth Vilgain,628,27,10,52,7.3
 Eidam 30% uzené plátky K-Classic,263,27,0.4,17,
 Salám herkules Řezníkův talíř,390,21,3.4,33,
 High protein malina v řeckém jogurtu Olma,84.3,8,11,0.8,
@@ -1678,7 +1650,7 @@ Veselá kráva Sýr a křup,280,10,24.5,15.5,
 Anglická slanina 97% masa Řezníkův talíř,327,14.8,0.6,29.9,
 "Vegetable with butter with carrots, peas, cauliflower and corn Freshona",97.2,2.7,7.8,5.3,4
 Herzhafter Handkäse mit Edelschimmel K-Classic,122,29,0,0.5,
-Bebe rodinné jemné s celozrnnými cereáliemi Opavia,455,8.3,74,13,3.3
+Bebe rodinné jemné s celozrnnými cereáliemi Opavia,457,8.3,75,13,3.3
 croissant with cocoa filling (s čokoládovou náplní) 7days,450,7,42,28,
 Vilma protein Tastino,552,26.6,29,36.3,2.9
 Tuna in brine Kaiser Franz Josef,95.5,21,1,0.7,
@@ -1754,7 +1726,6 @@ Chléb s kmínem šumava Odkolek,235,6.7,47,0.9,4.4
 Topping prebiotic strawberry Vilgain,209,0.5,30,0.2,44
 Proteinová kaše banánová Semix,392,26,53,6.6,3.5
 Original s jarní cibulkou Gervais,185,6,2.5,17,
-Jihočeský syreček Madeta,123,28,1.3,0.5,
 lasagne zapečené s mletým masem,163,6.3,15,8.6,0.5
 Camembert 45% Boni,297,21,1.6,23,
 Corn Flakes kukuřičné lupínky,371,7.2,83.6,0.6,2
@@ -1766,7 +1737,6 @@ Red kidney beans fazole červené Giana,110,6.4,16,0.7,6
 Rice cakes unsalted Nature's Promise,385,8,80,2.5,3.5
 Acidofilní mléko jahoda Kunín,69.5,3,11.3,1.3,
 Ghí čisté 100% máselný tuk bez laktózy Allnature,882,0.1,0.1,100,
-Čekankový topping čokoláda 4Slim,169,1.1,7.1,0.6,69
 "kuřecí vývar s masem, zeleninou a nudlemi",134,14,15,2,
 Originál selský meruňka Hollandia,93.4,3,13,3.1,
 pizza,214,8.9,25.7,8,2
@@ -1799,7 +1769,6 @@ Chocapic celozrnné cereálie Nestlé,390,8.6,73.7,4.7,7.5
 Hořčice plnotučná Pikant Ostrava,104,4.6,7.1,4.9,
 Párty mix salátová směs Polabská zelenina,14.6,1.1,2.1,0,
 Orange premium Solevita,44.4,0.7,9.1,0.2,0.3
-Jogurt řeckého typu bílý 10% tuku Pilos,119,3.2,4.1,10.1,0
 pletenec s pekanovými ořechy a javorovým sirupem,415,5.3,34.7,28.2,0.6
 Pâtifu prémiová tofu paštika delikates Veto,238,4.6,3.8,22.8,
 Knusprige reiswaffeln ohne salz K-Classic,385,8,79.7,2.5,3.5
@@ -1808,7 +1777,7 @@ Protein 33% riegel mit peanut-caramel white edition Sportness,377,33,27,17,8.8
 Proteline banana Fresh Box,480,28,51,18,
 Mini rolky čočka Racio,366,25,58.4,1.8,6
 Nadýchaná s bylinkami Lučina,227,5.8,4.5,21,
-Zero added sugar and salt Heinz,44.2,1.6,5.4,0.1,
+Zero added sugar and salt Heinz,40.8,1.6,5.9,0.1,
 žloutkový věneček s krémem,279,4,34,14,0.5
 Chléb šumava Tastino,234,6.7,47,0.9,4.4
 avokádová pomazánka,160,5.8,5.2,12.4,2.5
@@ -1846,7 +1815,7 @@ Bohemia křupky arašídové,519,13,45,31,0
 Mysli na zdraví čokoláda sypané Emco,392,14,57,9.8,9.6
 Hermelín protein Sedlčanský,238,21,0.5,17,
 vepřová plec libová pečená,213,21.4,0,14.2,
-"Mléko trvanlivé polotučné 1,5% Boni",45.4,3.2,4.7,1.5,
+"Mléko trvanlivé polotučné 1,5% Boni",46.6,3.3,4.9,1.5,
 pepř černý mletý,336,11.8,43.4,8.6,20.2
 Protein strawberry flavour MaxSport,424,25,37,18,6.8
 zelí červené,29.1,1.4,6.5,0.16,2.1
@@ -1858,7 +1827,7 @@ Chocolate chips dark chocolate 60% Vilgain,532,8.7,46,33,8.9
 Smetanito krémové Želetava,187,10.5,5,14,
 CFM whey protein chocolate brownie : Protein a Co,389,73.5,4.7,6.9,
 Smetana ke šlehání 33% tuku Pilos,311,2.1,2.7,33,
-Polomáčené rýžové chlebíčky tmavá kakaová poleva Racio,449,4.2,65.6,22.6,5.5
+Polomáčené rýžové chlebíčky tmavá kakaová poleva Racio,483,5.8,64.2,21.5,4.4
 "Cibule, med a hořčice Dupetky",431,9.9,67,12,
 Toustís tmavé Penam,262,10,43,4.4,4.3
 "Tvaroh polotučný 2,7% Ranko",85,12,3.5,2.7,
@@ -1873,7 +1842,7 @@ Gouda light plátky Albert,260,29,0.1,16,
 tarhoňa vařená ve vodě,116,4,25,0,
 houbová omáčka,94.9,3,7,6,0.5
 Spaghetti Panzani,366,12,72,2,3.6
-Tuňákový salát na mexický způsob Nixe,126,10.6,11.5,4.1,
+Tuňákový salát na mexický způsob Nixe,124,10.3,7.7,5.1,3.2
 vinná klobása upečená v troubě,304,19.5,1.4,24.5,
 Activia jahoda Danone,85.7,3.7,11.2,2.8,
 Protein 30% vanilla & crispies Bombus,388,30,27,18,9
@@ -1888,7 +1857,6 @@ Jahodový dortík medový perník Dubea,438,4.8,67.2,19.3,
 rizoto srbské,157,6.8,13.9,8.3,
 Allgauer Limburger 40% klasik sýr přírodní zrající měkký Alpenstern,263,23,0.5,19,
 Sójová tradiční omáčka Vitana,72.1,2.8,15,0.01,
-Toustový chléb celozrnný Tesco,254,9.5,45,2.1,6.9
 smažená slanina,516,38,1,40,0
 Jemný kečup extra Kania,140,0.9,29,0,10
 High protein semolina pudding cocoa Milbona,80,7.5,8.1,1.7,0.8
@@ -1941,7 +1909,7 @@ Bio žitný chléb plátkový Nature's Promise,186,4.2,34,1.2,9
 Whey 100% instant whey protein vanilla Extrifit,388,75,9,5.3,1.7
 High protein tvarohová svačinka slaný karamel Albert,103,8,8.9,3.9,
 Ořechy mix Naturalia,636,19,8.6,58,7.5
-Oat flakes fine wholegrain Tesco,367,12,62,5.7,8.5
+Oat flakes fine wholegrain Tesco,375,14,62,5.7,8.5
 Hazelnut cream Balila,519,5.6,59.9,28.3,1.8
 Extra virgin olive oil spray Vilgain,809,0,0,91.6,
 Olomoucké tvarůžky dukátky A.W.,129,28,2.6,0.5,
@@ -1956,7 +1924,7 @@ bageta česneková Lidl,311,7.5,42.1,11.8,2.9
 Wholegrain sesame crispbread Penny,380,13,58,7.5,15
 Milk snack Milbona,428,6.8,42.5,25.8,1.6
 Pro up 100% albume d'uovo Eurovo,49.9,10.2,1.2,0,0
-Pinguí Kinder,449,5,41,28.3,3
+Pinguí Kinder,447,7,37.8,29.7,
 Toustís světlé Penam,245,10,45,1.8,2.9
 Maple syrup grade a bio Nature's Promise,365,0,90,0,0
 Tuna steak in sunflower oil Kaiser Franz Josef,126,27,0,1.9,
@@ -1968,12 +1936,11 @@ Quinoa & bulgur Golden Sun,184,7.2,27,3.9,
 Bio organic lněná semínka drcená Crownfield,470,19,13,31,34.8
 "Fit mango-citron, zelený čaj DrWitt",0.72,0,0.5,0,
 Esence mango jemně perlivá Mattoni,0.72,0,0,0,
-Date syrup Nature's Promise Bio,436,1.6,103,0.5,
+Date syrup Nature's Promise Bio,436,1.6,100,0.5,
 Smetana zakysaná 12% tuku Karlova Koruna,134,2.8,4,12,
 Fidorka hořká s čokoládovou náplní Opavia,537,6.2,50,33,5.9
 Salát rodinný mix směs krájené zeleniny Od Farmářů,14.8,0.9,2.5,0,
 krutony,514,8.7,51,30,3.2
-Curd dessert cocoa high protein MIIL,110,11,12,2,
 Dried apple chips Alesto,362,1.7,77.9,0.7,16.8
 ovesné mléko,53.3,0.48,9.3,1.4,0.5
 Pasta funghetto Adriana,359,13,70,1.7,3.5
@@ -1998,7 +1965,7 @@ Natural yoghurt thick & smooth Tesco,67.6,3.8,4.6,3.8,0
 "chléb toustový světlý, pšeničný Billa",266,9,51,2,2.3
 Mazanec Dobrota,334,7.8,55,8.7,
 Multi jemně perlivá s příchutí tropického ovoce Mattoni,20.3,0,4.7,0,
-Kuřecí stripsy Crocodille,306,12,28,12.5,
+Kuřecí stripsy Crocodille,267,12,28,12.5,
 Fusilli 100% red lentils Combino,344,23.9,54.2,1.7,6.2
 Indické Butter Chicken máslové kuře,140,6,17.4,5.1,
 jablko Jonagold,55.7,0.3,13,0.1,2
@@ -2051,7 +2018,7 @@ Salted caramel big Corny,418,4.8,65.6,14.2,5.1
 Šlehané podmáslí kysané Moravia,40.8,3.3,4.6,1,
 Knäckebrot roggen-vollkorn Clever,340,9.6,63,1.7,16
 Koko Orion,482,3.8,62,24,3.8
-Protein vanilla flavour MaxSport,436,26,35,20,6.1
+Protein vanilla flavour MaxSport,440,25,39,19,6.5
 Prosciutto crudo Italiamo,235,27.1,0.3,14,0
 Závin tvarohový Karlova Koruna,256,11,45,3.6,
 Pomodori essiccati sun-dried tomatoes Italiamo,139,7,20,0.7,
@@ -2072,7 +2039,6 @@ Ghí přepuštěné máslo Allnature,882,0.1,0.1,100,
 Rice cakes unsalted Nature's Promise Bio,385,8,80,2.5,3.5
 čínské smažené nudle,187,5,26,7,
 Proteinová kaše čokoládová Semix,382,27,48,7.5,2.6
-Peanut butter smooth GymBeam,597,27,12,48,7.6
 Protein schokolade milchcreme-crisp-füllung Sportness,527,29,27,39,0.9
 vepřové maso dušené,298,25,0,22,
 Lněné semínko mleté s kešu oříšky a dýní omega3 Semix,499,18,9.2,38,27
@@ -2084,13 +2050,12 @@ Double trouble protein bar with real hazelnut cream Vilgain,390,28,23,21,17
 domácí granola s ořechy,546,14.1,54.3,28.5,8.5
 Čočka červená Lagris,301,26,34,0.8,25
 bábovka tvarohová,338,8,40,16,1.5
-Hermelín originál Král Sýrů,323,18,0.5,28,
 Baked beans in tomato sauce Penny,97.9,5.2,16,0.5,4.3
 "špekáček, špekáčky",314,10.7,1.9,29.3,
 Tortilla wraps protein K-Classic,320,18,39,8.7,6.1
 Strawberry jahodový džem Nature's Promise Bio,187,0.5,44,0.5,
 káva bez kofeinu,2,0.1,0.4,0,
-Tvarohová tyčinka v mléčné kakaové polevě se sekanými lískovými ořechy Pilos,381,15,27.7,24,
+Tvarohová tyčinka v mléčné kakaové polevě se sekanými lískovými ořechy Pilos,388,15,28,24,
 bramborové knedlíky plněné masem,181,7.2,25.8,4.9,2.5
 Babiččina sekaná,200,7.2,7.7,15.5,0.4
 High protein raspberry quark Milbona,70.5,12.5,3.6,0.5,
@@ -2101,9 +2066,7 @@ Active křehké rohlíčky s celozrnnou moukou Bonavita,353,10,64,4.6,6.1
 káva presso Euroshopper,1.2,0.2,0.1,1.3,
 Crema con aceto balsamico di modena i.g.p. classic Italiamo,232,0.6,54,0,
 Jacobs Velvet,0.6,0,0,0,
-"Tvaroh z Poděbrad odtučněný 0,5% tuku Milko",67.6,12,4,0.5,
 Green beans cut Freshona,30.8,2.2,3.3,0.5,
-Bílá Activia,38,3.4,4,0.9,
 Porridge oat raspberry Emma Grown For Good,391,11,64,8,8.1
 Bivojova šunka nejvyšší jakosti 95% Bivoj,101,18,1,3,
 Hummus batáty&dýně Billa ready,254,6.1,17,18,
@@ -2141,7 +2104,7 @@ Z tvarohu a smetany Kiri,301,8.5,2.5,29,
 Power-c pomeranč-pomelo DrWitt,0.96,0,0.5,0,0
 "Kefírové mléko jahoda 1,3% Kunín",69.3,3,11.1,1.3,
 High protein milchreis schoko-banane geschmack Milbona,93.4,7.7,10.2,2.3,0.2
-Hořčice plnotučná SENF,110,6.8,8.2,4.9,
+Hořčice plnotučná SENF,92.9,6.8,5.2,4.9,3
 Café au lait Nescafé Dolce Gusto,399,21.2,29.4,20,8.2
 Edam thin slices Pilos,331,25,0,26,
 Kolonáda tradiční oplatky s oříškočokoládovou náplní Opavia,542,7.4,53,33,4
@@ -2194,8 +2157,8 @@ kaše krupicová,149,4.6,19.3,5.9,0.25
 debrecínská pečeně vepřová,95.7,17,1.8,2.3,
 Sójové řezy Zora,420,13,48,17,4.5
 High protein white choc style pudding Ehrmann,81.4,10,5.5,2.1,
-Flakes oat whole grain Emma Grown For Good,367,12,62,5.7,8.5
-Gouda Pilos,341,26,1.4,26,
+Flakes oat whole grain Emma Grown For Good,375,14,62,5.7,8.5
+Gouda Pilos,336,25,1.1,26,
 Zlaté polomáčené mléčné Opavia,512,7.3,60,26,3.2
 kakao holandského typu Marila,311,22,12.5,11,
 salám lovecký,429,27.4,0.2,35.4,
@@ -2204,12 +2167,9 @@ Chlebíček šunkový s vejcem Libeřské lahůdky,152,6.6,16,6.8,
 Pasta 100% semolina torti Adriana,359,13,70,1.7,3.5
 Corn cakes sea salt bio Nature's Promise,379,6.5,84,0.5,3.2
 Šunka nejvyšší jakosti 95% Bivoj,101,18,1,3,
-"Mléko polotučné 1,5% Albert",45.9,3.3,4.7,1.5,
-Hořčice plnotučná Kania,100,5.4,6.5,5.1,3.2
 Tyčinky sýrové Pilos,255,26,2,16,
-Lentilky Orion,472,6.3,67.8,18.8,1.9
+Lentilky Orion,479,4.1,75,18,1.6
 Bio špaldová celozrnná hladká mouka Pernerka,354,11,68.5,2.2,
-Kečup jemný Kania,104,0.6,24,0,2.2
 Florian lahodný jogurt s plnou chutí jahoda Olma,84.3,4,12,2.2,
 Baked&marinated tofu Lunter,137,14,1.8,8,1
 Kávenky original Sedita,550,7,52,34,5
@@ -2217,7 +2177,6 @@ Créme boule dubai crunch Mixit,387,6.6,62,14,6.8
 Teekanne čaj Garden Selection,0.17,0.2,0.3,0.1,
 Bio agávový sirup Allnature,305,0.5,75,0.5,
 Pan rustico Schär,228,3.8,44,2.4,6.7
-Caro originál Nestlé,368,4.1,81.2,0.2,10.4
 Whey Protein CFM Salted Caramel Protein & Co.,357,78.3,7,5,
 Šunka nejvyšší jakosti 90% masa K-Jarmark,154,19.1,1.4,8,0.1
 mleté kuřecí maso DZ Klatovy,146,18,0.5,8,
@@ -2244,10 +2203,9 @@ Farmářský pršut Pikok Pure,291,20,0.8,23.4,0
 Fazole bílé v rajčatové omáčce Giana,84.3,3.8,14,0.6,
 Kabanos cheese Snack IT,523,25,2.7,46,
 Čedar,407,25.9,3,32.4,
-Big coconut Corny,474,4.6,59.2,23.3,5.2
+Big coconut Corny,464,5.2,60.3,21.4,5.2
 Protein syrovátkový Natural protein,392,78.7,7.6,5.1,0
 High protein quark vanilla Milbona,67.8,12.4,3.2,0.5,
-Mozzarella light Pilos,165,19,2,9,0
 Ovesné vločky jemné Clever,405,13,68,6.9,7.2
 "Čerstvé mléko plnotučné 3,5% Pilos",62.6,3.2,4.6,3.5,0
 Mléčná krupice Kunín,145,3.4,16,7.5,
@@ -2255,7 +2213,6 @@ Fuet extra Dulano Selection,393,25,2.1,32,
 Gouda dlouhá doba zrání Président,353,26,0,28,
 "zapečené brambory se sýrem, uzeninou, vejcem, cibulí a česnekem",89.1,3.8,14.6,1.2,2.5
 Whey protein chocobanana symphony Protein & Co.,355,74,8.4,5.6,
-Hořčice plnotučná SENF,92.9,6.8,5.2,4.9,3
 1 minute protein oatmeal chocolate&hazelnut Vilgain,420,32,39,13,6.8
 Křupavé müsli jahoda Crownfield,428,8.5,48,17,25
 Jahoda extra speciální džem Karlova Koruna,222,0.5,53,0.5,
@@ -2267,14 +2224,14 @@ Toast slices Milbona,233,14.6,7.6,15.9,
 Kozí sýr french style Milbona,240,16,1.8,19,
 Parenica neuzená Albert,287,24.2,1.6,19.9,
 High protein vanilla mousse Ehrmann,76.9,10,5,1.8,
-Kváskový tousťáček slunečnicový Breadway,271,9.2,37,9.5,2.8
+Kváskový tousťáček slunečnicový Breadway,303,10,42,9.5,2.9
 Šunkový salám premium Řezníkův talíř,134,15,1.2,7.7,
 chléb pšeničný bílý,253,11,48,4,4
 jablečný koláč domácí,227,4.4,17,15,3.5
 Formaggio per pasta Zanetti,503,45,0.5,36,
 Traditional prague ham 95% meat Dacello,155,19.1,1.4,8,
 Blaťácké zlato 48% tuku Madeta,328,21,1.1,27,
-Salmon smoked Albert Excellent,176,21,0,11,
+Salmon smoked Albert Excellent,229,21,0,16,
 Tortilla wraps weizen-mais K-Classic,310,10,51,6.7,1.7
 Proteinella white chocolate flavoured spread HealthyCo,502,17.1,43.6,35.9,0
 Müllermilch protein banana taste Müller,59.9,6.5,5,1.5,
@@ -2292,7 +2249,6 @@ Sugar classic Tiger zero,1.2,0,0,0,
 Hummus s arašídovým máslem Chef Select,308,10.2,11.3,23.8,5.2
 Bohemia šunka výběrová 84% Chodura,91,16,0.5,3,
 Fit 20% multicereal rings with cocoa coating Bonavita Protein,375,23,61,2.8,4.3
-Super soft sandwich wheat Ölz Der Meisterbäcker,272,8.5,49,3.9,2
 Rooibos (červený čaj),0.4,0.1,0,0,0
 hovězí vývar s játrovými knedlíčky,30.4,1.1,5.4,0.5,
 Guacamole,124,1.4,4.9,11,3
@@ -2319,7 +2275,7 @@ High protein quark chocolate flavour Milbona,97.4,8,7.3,3.9,0.5
 Chow mein noodles Vitasia,369,11.8,75.6,1,2.9
 Šunka na rohlík Pikok,97.2,16,1.4,3,0
 Omáčka česneková Grill & Fun,337,0.9,9,33,
-30% Protein mango flavour Corny,384,30,30,19,6.7
+30% Protein mango flavour Corny,373,30,29,18,6.8
 Florián lahodný jogurt s plnou chutí vanilky Olma,84.3,4,12,2.2,
 Austria mozart kugeln Manner,509,5.8,60,27,
 Serek wiejski lekki Delikate,85,11,2.4,3,0
@@ -2327,18 +2283,16 @@ fazolová polévka domácí,94,4,6,5.5,2.4
 Extra tvrdý přírodní dlouhozrající sýr Gran Moravia,376,31,0.6,28,
 Slovanský brambůrek Odkolek,265,11,46,3.2,2.7
 Secco bianco frizzante Allini,65,0,0,0,
-Tvaroh odtučněný Pilos,68.8,11.8,4,0.3,0
 "koňaková špička (špička s likérovou náplní, bombička)",397,4,42.5,23.5,
 Toffee whole nuts mmmax Milka,550,5.9,52,35,1.8
 Coleslaw Mix Eisberg,43.5,1.3,7.5,0.5,
 Cheddar MIIL,411,25,0,35,
-Tvaroh tučný Pilos,127,9.4,3.5,8.4,0
 Olešnický tvaroh jemný Bohemilk Opočno,104,17,4,2.1,
 Eidam sýr 30% Bohemilk Opočno,254,28,2,15,
 Zrající sýr s kmínem Boni,127,30,0.1,0.5,
 Schwarzwälder schinken Dacello,242,26,1,15,
 Liquid egg whites GymBeam,50,10.2,1.1,0.5,
-Svačinka Hamé,251,8.3,3,23.1,
+Svačinka Hamé,165,8.1,1.3,14.3,
 Pomazánka tuňáková Chef Select,326,12.4,5.3,28.8,
 High protein caramel pudding Ehrmann,76.2,10,5.5,1.5,
 Řecký jogurt 2% tuku,65.9,8.5,3.5,2,
@@ -2346,7 +2300,7 @@ Zero Red Bull,2.4,0,2,0,
 Vánoční mix Mixit,431,10,57,18,9.6
 Vícezrnný diamant Lidl,336,14,37,13.6,4.5
 Smetana ke šlehání 33% tuku Olma,312,2.2,2.8,33,
-Čerstvý sýr Česká chuť,288,5.2,2.6,29,
+Čerstvý sýr Česká chuť,275,6.8,2.5,26.5,
 Rajčata loupaná krájená Giana,19.6,1.1,3.2,0,
 Super ovoce bez přidaného cukru jahoda Emco,319,2,73,0.3,7
 Monte snack Zott,481,5.1,39.7,33.6,
@@ -2356,7 +2310,6 @@ Hummus s avokádem Chef Select,206,4.9,7.1,15.9,8.9
 Ovocný jogurt z valašska meruňka Mlékárna Valašské Meziříčí,94.8,4.2,13.5,2.6,
 KitKat chunky Nestlé,515,7.8,58.8,27,2.4
 Piškoty klasické Albert,388,11,73,4.9,
-High protein pudding chocolate flavour Milbona,76.7,10,5.2,1.5,
 Naan (indický chléb),252,11,37,6.8,
 pečené kuřecí stehno s kostí,226,21,4,13.4,0.2
 Mixitka brownie & protein Mixit,327,28,35,14,26
@@ -2406,7 +2359,6 @@ Jahody sušené mrazem Farmland,341,6.4,81.5,2,15.3
 Super mysli bez přidaného cukru křupavé ovoce & ořechy Emco,369,8.4,48,12,19
 Arašídové máslo jemné Bonjam,597,24.4,21.3,49.7,
 Hummus natur Chef Select,257,7.1,7.6,20.3,9.5
-Buttered toast bread sliced Tastino,275,8.1,50,3.8,3
 Impact whey protein natural vanilla MyProtein,397,75,7,7.1,1.8
 Cereální raženka Albert,275,10.3,44.4,6,
 kuskus se zeleninou,159,2,25,5,3.5
@@ -2421,7 +2373,6 @@ Cottage cheese nature extra hustý Pilos,92.4,12,1.6,4.2,0
 Jahoda&cereálie s vlákninou Activia,63.8,2.8,9.8,1.2,1
 100% Whey protein premium čokoládový šejk Lionlab,386,77,6.2,5.5,
 Mars,447,3.8,72,16,
-Mozzarella Galbani,219,17,2,16,
 Biscoff spread Lotus,582,2.9,57,38.1,0.8
 High protein creatine white choc flavour pudding Ehrmann,76.2,8.7,5.5,2.1,
 Rýžové chlebíčky Srdce domova,385,8,80,2.5,
@@ -2444,7 +2395,7 @@ Jemné párky 90% masa Řezníkův talíř,242,14,4.3,19,
 Lasagne bolognese z mięsem wieprzowym Chef Select,148,6.6,12.1,7.8,1.4
 zapečené brambory s kuřecím masem a smetanou,162,12,16.8,4.8,1.9
 Krůtí prsní šunka shaved 85% masa Řezníkův talíř,89.8,19.5,0.6,0.9,
-Ovesná kaše vanilka Dr.Oetker,104,3.8,18,1.5,2.1
+Ovesná kaše vanilka Dr.Oetker,374,14,63,5.4,7.5
 Cold smoked salmon Harbour Salmon Co.,170,21,0,9.6,
 Smetanový jogurt florian lískový oříšek Olma,133,2.9,11.5,8.4,
 Čekankový super sirup Emco,163,0,9,0,66
@@ -2489,7 +2440,7 @@ Kuřecí nudličky,158,25.5,0.9,5.8,
 Tilapie filet,128,26,0,2.7,0
 Eidam 30% bloček Agricol,263,27,0.5,17,0
 Orange zero sugar Fanta,2.6,0,0.4,0,
-Tuna fillets in brine Nixe,112,26,0,0.7,0
+Tuna fillets in brine Nixe,111,26,0,0.7,0
 Tvaroh měkký Albert,88.1,16.9,3.7,0.5,
 Green ice tea Lipton,10,0.5,2.3,0.5,
 Double Cheeseburger McDonald's,255,15,17,13,1.4
@@ -2498,7 +2449,6 @@ Jihočeský tvaroh & jogurt kokos Madeta,94.6,7,13,1.5,
 "Tvaroh měkký 0,3% tuku Olma",86.7,17,3.7,0.3,
 Fabiol olej ve spreji slunečnicový a řepkový Fabio,813,0,0,92,
 35% Protein meruňka v jogurtu Crip Crop,396,35,32,12.6,6.5
-30% Protein mango flavour Corny,373,30,29,18,6.8
 Bánovecké syrové nite údené Milsy,288,24.2,1.9,20.6,
 Smetanové Apetito,211,9.5,5.5,17,
 High protein mousse vanilla flavor Billa,81.9,10,6.2,1.8,
@@ -2523,7 +2473,6 @@ Peanut butter powder Vilgain,387,48,17,14,14
 Cottage s tuňákem Chef Select,287,11,2.1,26,2
 Veganský protein drink mix vanilková příchuť Herbalife Nutrition,389,54,20,9.3,3.2
 High protein chocolate flavour drink Ehrmann,57.1,8,5.4,0.3,
-Balance sandwich american style extra soft Tastino,297,9.7,42.6,8.7,4.3
 Protein breakfast raspberry flavour Nutrend,364,30,45.4,4.4,10.2
 mandle loupané plátky,615,24,5.7,53,10
 Šunka standard 65% Albertovo uzenářství,89.3,13,3.2,2.7,
@@ -2561,7 +2510,6 @@ Jemný hrášek Freshona,86.7,6.2,11.7,0.6,4.6
 "Trvanlivé mléko polotučné 1,5% tuku K-Classic",47,3.4,4.9,1.5,0
 strouhanka,360,9.7,76.8,1,3.2
 Originální hradecké tyčinky sůl a kmín Bohemia,418,12,70,8.6,3.7
-No sugars roasted almond Alpro,13.9,0.5,0,1.1,0.3
 Sriracha mayoo sauce Flying Goose Brand,279,0.9,26,19,
 Big Mac McDonald's,232,12,18,12,1.7
 Chocolat edel-bitter 85% kakao K-Favourites,561,10,21,46,15
@@ -2586,7 +2534,6 @@ Houska očeská Tesco,256,7,47.7,3.3,2.2
 MPS-5 pro muscle protein synthesis vanilla ice cream Czech Virus,374,73,7,5.7,
 švestky,49.6,0.5,10.5,0.3,1.6
 High protein mini salámky se sýrem Pikok,487,36,1,38,0.5
-Výběrová šunka 85% masa vepřová Pikok,108,18,0.7,3.5,
 Gambrinus originál 10 pasterizováno,36.8,0.5,3.1,0,
 gnocchi vařené,147,3.6,32.5,0.3,0.4
 zelná polévka s uzeninou,61.2,2.1,5,3.5,0.7
@@ -2687,7 +2634,6 @@ Rote kidney bohnen K-Classic,98.9,8,12,0.7,6
 Pivní salám Beskydské uzeniny Chodura,406,17,2.9,37,
 džus jablečný,45.6,1.1,10,0.1,0.2
 Bolognese s masem Kaiser Franz Josef,98.4,4.3,6.6,5.9,
-100% Whey protein grass-fed vanilla Vilgain,393,76,7.3,6.1,
 Bio datlový sirup Allnature,291,1.4,69.2,0.3,2.4
 100% whey protein lactose free vanilla cream Vilgain,387,77,4.9,6.2,
 Čekankové slazení klasik 4Slim,168,0,12,0,64
@@ -2720,10 +2666,8 @@ Mix Eisberg Farmer,37.3,1.2,6.5,0.2,
 Dušená šunka standard 75% masa Řezníkův talíř,94.6,14.3,0.3,4,
 Baked beans in tomato sauce Tesco,87.2,4.3,14.1,0.5,4.1
 Double trouble protein bar crispy choconut cream Vilgain,432,29,20,22,16
-Protein bar! chocolate flavour Nutrend,420,23,45.1,16,3.5
 Zipser šunka originál Tauris,92.7,18.6,0.1,1.9,
 Proteinový koktejl KetoMix,370,47,22,9,12
-Tuna steak in sunflower oil Kaiser Franz Josef,368,20,1,32,
 100% Slatinský chlieb celozrnný Slatinská Pekáreň,195,11,33,0.5,9.2
 Kefirové mléko natur Krajanka,36.5,3,3.8,1,
 Protein snack kakao Tami,78.8,11,7,0.5,1.2
@@ -2764,7 +2708,7 @@ Kukuřice cukrová Freshona,73.1,2.9,10.1,1.7,2.7
 Falafel Vemondo,192,6.8,22.6,7,5.7
 Toustový chléb pšeničný světlý Klasik,254,9,51,2,
 kokosový olej,889,0.23,0.03,98.6,
-Xylitol,247,0,30,0,0
+Xylitol,240,0,100,0,0
 Toustový chléb máslový Tesco,268,8.6,50,3,2.1
 Mango sušené mrazem lyofilizované Crip Crop,215,8.1,30.1,1.9,9
 Slim&crispy rye crispbread with tomatoes&basil Brick,433,12,45,20,13
@@ -2816,7 +2760,7 @@ Samahan 100% natural herbal drink Link Natural,406,0.3,99,0.31,
 Norwegian smoked salmon Nautica,174,20.2,0,10.4,
 Protein polotvrdý sýr plátky 30% proteinu Président,236,32,0,12,
 rizoto,201,7,23,9,
-Agave syrup Nature's Promise Bio,430,0,106,0,
+Agave syrup Nature's Promise Bio,430,0,100,0,
 Skořicový šnek Kaufland,396,4.2,37,26,
 žitná kostka s vysokým obsahem vlákniny,265,12,36,6,10
 Fusilli n.98 Barilla,363,14,69.7,2,3
@@ -2828,7 +2772,6 @@ Mléko plnotučné 3.5% Tatra,64.5,3.3,4.7,3.5,
 Young gouda Milbona,347,24.1,0.5,27.8,
 Kakao Pribináček,234,7,16,16,
 restovaná zelenina čerstvá,46,2.4,6.8,0.5,2.5
-Svěží Lučina,232,5.9,3.4,22,
 Hrášková s houstičkami do hrnečku Vitana,50.6,1.9,7.7,1.1,
 hemenex,182,9,5,14,
 Beanz in a rich tomato sauce no added sugar Heinz,66.2,4.6,9.5,0.2,3.6
@@ -2852,16 +2795,14 @@ Chia semínka Menu Gold,405,18,1.4,27,43
 Bagetka fitness Lidl,286,10,49,3.9,4.6
 Gouda lahodná chuť plátky Pilos,341,26,1.4,26,0
 Virgin protein Protein & Co.,347,77,4.7,7,
-Tvarohová svačinka z Poděbrad zahradní směs Milko,91.5,8.5,7.5,3,
 Almonds roasted & salted Alesto,636,24,6,56.3,8.5
 čaj zázvorový s citrónem a medem,19.8,0.13,4.6,0.1,
 rajčatový protlak,114,2.5,23.7,0.5,2.6
-Tvaroh polotučný Pilos,90.5,10,4,3.8,
 Klassische schupf-nudeln Chef Select,172,3.2,35.3,1.1,3.2
 muffin čokoládový domácí,404,5,50,20,2.5
 Kultur heidelbeeren K-Classic,58.5,0.6,12,0.5,1.5
 Vital recover růžový grapefruit DrWitt,1.7,0,0.5,0,
-High protein pudding vanilla Milbona,75.5,10,5.2,1.5,
+High protein pudding vanilla Milbona,75.5,10,5.2,1.5,0.2
 Ovesná kaše malinová Crownfield,391,11,64,8,8.4
 Máslo tradice z vysočiny 82% tuku Bohemilk Opočno,730,0.6,0.8,82,
 Celozrnný žitný chléb tmavý K-Classic,201,4.8,37,1.2,9.7
@@ -2897,15 +2838,12 @@ kapusta růžičková,54.4,4.4,6.3,0.4,4.3
 Döner Kebab včetně všech příloh,227,13,23.9,8.6,1.2
 High protein drink choco flavour Milbona,68.1,10.6,5.3,0.3,
 Sedlácká šunka kořeněná Dulano,233,26,0.6,14,
-Žitno-slunečnicový chléb celozrnný fit den Penam,237,6.2,34,6.5,8.5
 Čerstvé krůtí mleté maso z prsou max. 2% tuku Lidl,108,22,0,1.9,0
 kuřecí párky striptýzky Vodňanské kuře,184,13,4,13,
 Proteinová tyčinka s malinovou příchutí v mléčné kakaové polevě Billa,409,25,40,18,
 Tavený sýr se šunkou 32% Boni,168,11,6.4,11,
 Ultra peachy keen zero sugar Monster Energy,2.6,0,0.7,0,
-Protein 33% riegel mit peanut-caramel white edition Sportness,371,33,27,17,8.2
 Cream yoghurt plain MIIL,114,3,3.3,10,0
-Zero added sugar and salt Heinz,40.8,1.6,5.9,0.1,
 Potato wedges lightly spiced Harvest Basket,128,2.6,20.2,3.5,
 Raffaello bonboniera Ferrero,622,7.2,38.3,48.6,
 High protein bar cocoa Monsters,325,35.8,26.1,8.3,0
@@ -2941,9 +2879,7 @@ Lovecký salám Řezníkův talíř,453,25,0.9,39,
 Prémiové sušené maso krůtí Jim Jerky,278,49,10,4.6,
 Eidam 45% strouhaný sýr Billa,322,25,0,25,
 Soft protein bar salted peanut caramel Barebells,392,29,29,20,11
-Tuna fillets in brine Nixe,111,26,0,0.7,0
-"Corn waffles with millet, pepper and sea salt Tastino",377,9.7,73,3.1,7.3
-Tortilla wraps wholegrain Snack Day,311,10,53,7.6,6.6
+"Corn waffles with millet, pepper and sea salt Tastino",386,10.1,76,2.7,6.8
 hamburgerová bulka,130,3.5,20.6,3.3,2
 Lněné semínko mleté natural omega 3 Semix,506,19,3.9,41,28
 Iso whey zero chocolate flavoured BioTechUSA,377,84,5.2,1.6,
@@ -2954,14 +2890,11 @@ Camembert Président,353,17,0.2,32,
 kukuřice,132,3.7,23.7,1.9,2.8
 Super ořechy pekanový ořech Emco,512,15,22,36,21
 Peanut extasy peanut butter Celita,494,21,35,29,4.7
-Protein 30% vanilla&crispies Bombus,403,31,34,18,6.9
 Mrož jahodový s tvarohem v bílé polevě Prima,244,2.4,25.9,14.2,
-Tvaroh odtučnený Tesco,71.2,13,4,0.5,
 zeleninový salát s balkánským sýrem,76.4,3,5.2,4,4
 Whey protein white chocolate flavour Vilgain,392,76,7.5,6.2,
 Toust žitno pšeničný s kvasem Penam,266,11,40,5.3,5.3
 Rodinný mix zeleninová směs Polabská zelenina,14.8,0.9,2.5,0,
-Minutové ovesné vločky Bonavita,375,14,62,5.7,8.5
 Plant based organic almond drink Food for Future,15.3,0.5,0.5,1.3,0.3
 Cottage Fine Life,119,11,3,7,
 "Bezlaktózové mlieko polotučné 1,5% Rajo",47.8,3.4,4.9,1.5,
@@ -3002,7 +2935,6 @@ zakysaná smetana 12% Albert,134,3.1,3.8,12,
 ořechová bábovka domácí,288,6.8,25.7,17.4,1
 Penne rigate Combino,354,12.5,70.5,1.2,3.5
 batáty vařené bez slupky,83.1,1.4,17.7,0.14,3
-Tvarohová tyčinka s vanilkovou příchutí v kakaové polevě Pilos,388,14,29,24,
 Šunka od kosti nejvyšší jakosti 94% Česká chuť,126,16,1.9,6,
 Caesar salát s kuřecími kousky a dresinkem Tesco,155,7.3,5.1,11.7,1.1
 Happy hippo biscuit hazelnut Kinder,585,8.5,50.3,38.9,
@@ -3022,7 +2954,6 @@ Delikomat Café+Co Coffee To Go,43,0.8,7,1,
 Kolínka malá vaječné Zátkovy,369,12,72,2.3,
 "Krůtí šunka 93% masa, o 30% méně soli Tesco",86,19.3,0.5,0.6,
 Dried plums pitted Alesto,247,2.3,53.7,0.5,8.2
-Mysli na zdraví čokoládové trio křupavé Emco,461,9,65,17,4.9
 "Bílý jogurt se sníženým obsahem tuku 1,5% Dr.Halíř",55.2,4.8,5.5,1.5,
 Farmářská šunka nejvyšší jakosti 95% Pikok,147,18.5,0.5,7.9,0
 Zakysaná smetana z Poděbrad 15% tuku Milko,158,2.8,3.5,15,
@@ -3035,12 +2966,11 @@ Harzer minis aromatický K-Classic,122,29,0,0.5,
 Bon menu mexicana Bonduelle,81.2,4.8,12,0.5,4.5
 Camembert Miil,297,21,1.6,23,
 Ladovy perníčky Silisan,337,4,77.8,1.1,1.1
-Camembert linea President,196,22,0.2,12,
 Chipsy čočkové mořská sůl Bohemia,469,15,55,19,7.6
 Cookies & cream Nestlé Fitness,397,6.9,61.6,10.9,5.9
 Protein granola salted caramel white chocolate Vilgain,489,21,38,27,7
 Skandinávský sleďový salát s jogurtem Nautica,272,8,5.8,24.4,
-Latte Macchiato Nescafé Dolce Gusto,420,19.3,28.3,22.1,11.3
+Latte macchiato Nescafé Dolce Gusto,33,1.6,3,1.5,0.4
 Mrazem sušené mango lyofilizované Allnature,368,1.8,82.9,0.8,
 rajská omáčka s hovězím masem,185,7,16.8,10,
 "Chocolate, biscuit&marshmallow flavour Big Corny",417,5.5,67.4,12.7,3.8
@@ -3068,7 +2998,6 @@ hovězí svíčková steak,112,20.1,0,3.5,0
 Ultra rosá zero sugar Monster Energy,2.9,0,1.4,0,
 lečo zeleninové,32.4,0.8,5.7,0.3,2
 Kysané podmáslí Karlova Koruna,40.8,3.3,4.6,1,
-Cini minis Nestlé,394,8,65.9,10.7,5
 Rýžové chlebíčky s polevou mléčno-kakaovou Albert,449,5.8,70,16,2.8
 Protein bar 50% coconut Nutrend,380,50,22,13.5,
 "Insalatissime tuna salad corn with peas, carrots and olives Rio mare",182,9,6.5,13,
@@ -3135,7 +3064,7 @@ Butter MIIL,729,0.7,0.5,82,
 Mango sušené exclusive Grizly,273,1.1,79.2,0.11,4.3
 Protein pancake waffle mix natural Vilgain,417,34,37,15,2.5
 Mango & lime Qapka,3.6,0,0.7,0,
-Ořechy & protein pistácie Emco,459,25,16,27.3,21.9
+Ořechy & protein pistácie Emco,463,26,18,27,21
 Mateřídouška Rajec,16.5,0.5,3.9,0.5,
 Jahoda 3% tuku Bohemilk Opočenský,84.8,3.4,11,3,
 Secco rosato frizzante Allini,69,,,,
@@ -3155,7 +3084,6 @@ Florian smetanový jogurt vaječný likér Olma,134,2.7,12,8.4,
 BeBe dobré ráno s mlékem Originál,437,7.8,66,14,6.8
 Raciolky sýrové Racio,423,9.3,67,11.8,4.6
 Bebe dobré ráno originál müsli s ovocem Opavia,443,7.4,67,15,4.9
-Mysli na zdraví ovesné sušenky oříškové Emco,475,8.2,64,20,5.1
 obložená houska se šunkou,230,6.2,21,13.5,0
 Florian jogurtový nápoj jahoda Olma,63.1,2.8,11,0.8,
 Bruselská bageta Bageterie Boulevard,249,14.7,26.8,8.6,
@@ -3167,7 +3095,7 @@ Bílý jogurt řeckého typu Bohemilk,88.4,5.6,3.1,6,
 Tylžský sýr plátky 45% Boni,341,25,0.1,27,
 Kuřecí prsní šunka nejvyšší jakosti 92% EveryDay,96.2,20,0,1.7,
 Steakhouse frites extra crispy Harvest Basket,122,2.6,21,2.5,
-Topping prebiotic raspberry Vilgain,190,0.5,20,0.3,54
+Topping prebiotic raspberry Vilgain,219,0.5,33,0.3,42
 Farmer's&sunny granola crunchy muesli super choco Bonavita,460,6.6,64,18,7.4
 Excellence 78% cocoa smooth dark Lindt,569,10,24,46,
 Grana padano dop grated K-Favourites,395,33,0,29,
@@ -3189,8 +3117,6 @@ Speisequark-zubereitung laktosefrei K-free,63.5,11,4,0.3,
 Gyoza with vegetable&chicken filling Vitasia Japanese style,149,5.7,25,2.3,2
 knäckerbrot celozrnný žitný Wasa Sport,329,9,59.3,1.5,20
 dušená vepřová játra,143,26,0,4.4,
-Džus 100% pomeranč Relax,44.2,0.6,10,0,
-Protein 30% cocoa&coconut Bombus,400,30,35,18,7.7
 Jaroměřické žervé Jaroměřická mlékárna,288,5.2,2.6,29,
 Creatine unflavored GymBeam,0,0,0,0,
 špenátová polévka,22.1,1.9,2.3,0.4,0.9
@@ -3225,8 +3151,7 @@ chléb Šumavský krajíc krájený LaCestera,232,7.3,44.8,1.3,4.5
 Kuřecí prsní šunka nejvyšší jakosti jemně zauzená DZ Klatovy,94.1,16,1.4,2.5,
 Drůbeží tlačenka Řezníkův talíř,128,16,0.2,7,
 Basmati rýže Golden Sun,355,8.9,74.9,1.1,
-Joghurt-erzeugnis nach Griechischer art 2% K-Classic,53,5.3,3.4,2,0.5
-Plnotučná horčice Alba,113,4.5,8.9,6,
+Plnotučná hořčice Alba,102,4.6,10,4.5,
 rajčata mini Roma,22.4,1,3.6,0.2,1.2
 High protein caramel flavour plant-based VEMONDO,73.8,10,3.2,2.1,0.8
 Couscous Campo Largo,360,14,68.2,2,4.3
@@ -3256,7 +3181,6 @@ Snack minis milch-haselnuss schnitte Manner,524,8.1,52,31,
 SKYR nach Isländischer Art Bourbon Vanille,78.1,9.2,9.2,0.2,
 Černé olivy bez pecky Kaiser Franz Josef Exclusive,123,0.5,0,13,
 Smetanová Lučina,271,6.3,3.8,26,
-Proteinella Smooth Hazelnut & Cocoa Spread HealthyCo,495,12.6,43.9,36.1,2.7
 Selský jogurt bílý s bifido kulturou Srdce domova,64.2,3.8,4.2,3.6,
 čokoládové brownies,520,4,45,35,5
 Mozzarella třešinky Albert,213,17,0.5,16,0
@@ -3264,7 +3188,6 @@ Dark chocolate 60% cocoa J.D.Gross,574,5.9,42.6,41,
 Walnuss-kerne naturbelassen K-Classic,702,15.5,3.7,69.1,6.8
 zmrzlina vanilková,132,3,12,8,
 Colorado chléb s psylliem a žitným kváskem Dr.Popov,353,11,59,6.3,7.7
-Jacobs Velvet,8,0,0,0,
 dukátové buchtičky s vanilkovým krémem,354,7.2,49.7,14.1,1.5
 Sladkokyselá omáčka McDonald's,142,0.3,33,0.9,0
 tortilla se zeleninovou směsí a kuřecím masem,119,11.5,11,3.3,
@@ -3278,7 +3201,6 @@ Pesto Rosso Italiamo,301,5,5.7,28.5,
 Královsky hořké nealko Krušovice,18.9,0.5,4.7,0,
 Anglický rohlík Albert,313,15.7,36.4,11.3,
 4 protein tortilla Fit,289,15,40,6,5.4
-Bebe dobré ráno originál oříškové s medem Opavia,449,7.7,65,15,7.6
 Super protein food chocolate Bombus,381,28,49,6.7,5.5
 Camembert Bylinky K-Classic,299,21,2.1,23,1.3
 Calorie Controlled Chicken breast with potato-carrot puree Tesco,75.5,8.2,4.4,2.3,2.1
@@ -3340,11 +3262,10 @@ Máslo z čerstvé smetany Milko,730,0.6,0.7,82,
 Original with probiotics Prager's Kombucha,21.3,0.5,5.3,0.5,
 Master ketchup kečup jemný Spak,117,2.3,24,0.2,
 Low carb 25% protein dream caramel Topnatur,369,26,14,19,27
-"Relax příchuť černý rybíz, brusinka, ibišek DrWitt",0.72,0,0,0,
+"Relax příchuť černý rybíz, brusinka, ibišek DrWitt",0.72,0,0.5,0,
 Premium müsli früchte&nüsse K-Favourites,424,9.2,65,11.5,11
 Olivový olej ve spreji Fabio,809,0,0,92,
 Popchips s příchutí barbecue Bohemia,443,5.4,72,13,5.4
-Balkánský sýr Pilos,252,15.5,3,20,0
 zavináč,106,11.6,5.7,4.2,
 Augurken cornichons Freshona,33.4,1,5.6,0.1,1.5
 Kukuřice cukrová předvařená HuerCasa,98.2,3.2,13,3,
@@ -3359,11 +3280,10 @@ Večerní pečivo proteinové Billa,257,22.1,13.8,12.6,
 Ovesná kaše višně Dr.Oetker,373,13,64,5,8.8
 Cream spread red pepper&chilli Milbona,210,5.6,4,19,
 Whey protein dubai chocolate flavoured Accelerate,385,68,12,7.1,1.5
-Salát z červené řepy Chef Select,85.7,1.5,18.5,0.5,1.3
+Salát z červené řepy Chef Select,86.2,1.6,18,0.5,1.2
 Podmáslový chléb K-Jarmark,203,6.4,39,1.8,
 Džus 100% jablko zdroj vitamínu c Relax,41.8,0,10,0,
-Tatranky čokoládové Opavia,535,6.3,57,30,4.8
-Tuna steak in sunflower oil Kaiser Franz Josef,138,25,0,4.1,
+Tatranky čokoládové Opavia,525,6.1,57,29,4.8
 Kuhflecken cow spots Milka,536,6.1,58,31,1.9
 Tortilla wraps whole grain Tastino,294,9.4,52,4.4,2.8
 losos,196,22,0,12,
@@ -3383,7 +3303,7 @@ Kečup sladký bez chemických konzervantů Hamé,113,0.8,25.5,0.4,
 "grilovaná zelenina (cuketa, červená paprika, cibule)",27.9,1.4,4.2,0.3,1.5
 Mix Vivace salát Albertova Tržnice,28.9,1.3,4.5,0.5,
 domácí tzatziky,44,2.4,3.9,2.1,0.08
-Tuna big flakes in oil chilli Kaiser Franz Josef,180,27,1,7,
+Tuna big flakes in oil chilli Kaiser Franz Josef,202,24,0.7,12,
 Gouda 48% plátky Agricol,361,25,0.5,29,
 Majonéza Albert,676,1.5,4.8,74,
 Bryndza z horského mlieka Liptov,277,16,2.2,23,
@@ -3467,7 +3387,6 @@ pivo Velkopopovický Kozel 10° světlý,36.3,0.4,2.8,0,0
 True whey protein chocolate hazelnut GymBeam,370,74,6,5.6,
 Sugarfree energy drink Kong Strong,3.6,0.4,0.1,0,
 Křehké plátky tmavé Michelské pekárny,354,12.4,65,2.1,10.9
-Ovesné vločky jemné Bonavita,375,14,62,5.7,8.5
 Ham sausage 96% meat Dacello,234,18,0.6,18,
 Eidam plátky 30% Váš Výběr,263,27,0.5,17,
 Chia seeds Natural Happiness,456,18.4,6.3,32.1,
@@ -3506,7 +3425,6 @@ Kokosové mléko Freshona,179,2.1,1.7,18.4,0.4
 Mozzarella geraspte kaas Albert Heijn,305,25,2,22,
 Preclík Lidl,289,9.4,50.2,4.4,3.9
 Whey protein salted caramel Kulturistika.com,384,76,5,6.7,0.7
-Svěží s pažitkou Lučina,220,5.3,3.3,21,
 rybí filé,69.5,16.2,0.1,0.5,
 High protein pure semolina puding Milbona,82.4,8,8.9,1.5,
 Květáková polévka krémová,64,2.2,4.8,3.8,1
@@ -3522,7 +3440,6 @@ Popcorn ham&cheese Chio,465,9.3,52,22,11
 "Mlieko trvanlivé plnotučné 3,5% Pilos",64.7,3.3,5,3.5,
 Protein drink powder with creatine chocolate flavoured BioTechUSA,387,81,6.8,2.9,0
 "Protein apple, banana, coconut, cocoa power DayUp",89.6,5,12,2.4,
-Schwarzwälder schinken Dulano Selection,233,26,1,14,
 Porridge oat apple&cinnamon Emma Grown For Good,374,9.8,63,7.1,8.4
 chléb slunečnicový,260,10,39.9,5.2,7.3
 Řecký jogurt bílý Váš Výběr,88.4,5.6,3.1,6,
@@ -3568,14 +3485,12 @@ Protein rice dessert Zott,103,9.3,9.5,2.9,
 Šunkový salám Čerstvá porce,137,13,3.9,7.7,
 Bio Mandel Drink ungesüsst K-take it veggie,13.4,0.5,0.5,1.2,0.5
 Granola Ultimate Chocolate Vilgain,511,11,45,31,7.1
-"Relax příchuť černý rybíz, brusinka, ibišek DrWitt",0.72,0,0.5,0,
 Peanuts roasted without salt Alesto,619,24.7,11.1,51.8,
 Whey protein vanilla flavour Accelerate,370,74,7.1,5.4,0.9
-Ovesné vločky velké celozrnné Bonavita,367,12,62,5.7,8.5
+Ovesné vločky velké celozrnné Bonavita,375,14,62,5.7,8.5
 Špaldové a kukuřičné lupínky mléčná čokoláda a jahoda Crip Crop,369,11,62,6.1,10
 Pan di casa 5 cereálií Colussi,273,8.3,46,5.1,3.7
 Jemné klíčené ovesné vločky sušené bez lepku Semix,391,16,63,6.3,7.2
-Super sušenky kakao a kokos Emco,445,9.8,42,23,14
 "Uht mléko 1,5% Clever",45.9,3.2,4.8,1.5,
 Sushi set Mowi,140,4.6,21.9,3.7,
 Batátové hranolky z trouby domácí,171,2,24,6,7
@@ -3594,11 +3509,10 @@ Salmon trout Nautica,127,20.5,0,4.9,
 Tuňák ve vlastní šťávě Nixe,98.2,21,1,1,
 Pistazien creme dmBio,604,4,48,44,2.2
 Sour cream 12% fat MIIL,131,2.9,3.3,12,
-Máslo 82% Pilos,733,0.5,0.6,82.5,
+Máslo 82% Pilos,732,0.7,1,82,0
 Kostelecký uherák Kostelecké uzeniny,434,25,2,37,
 Císařský rohlík,276,8,57,3.8,
 Protein 90 shake neutraler geschmack Sportness,380,87,4,0.9,0.2
-Cornies kukuřičné s mořskou solí Racio,382,9.1,75.4,3.2,5.7
 Passata di pomodoro rustica Italiamo,43,2.1,6.6,0.2,0
 Sardinky ve vlastní šťávě a vodě Jadran Nekton,110,21.7,0.7,2.2,
 ciabatta,256,8.3,50,2.2,2
@@ -3658,7 +3572,6 @@ Skyr Nach Isländischer Art Erdbeere K-Classic,76.4,9.3,8.6,0.2,0.5
 Lungo extra crema Nescafé Dolce Gusto,2.3,0.08,0.5,0,
 Madeland uzený 44% plátky Madeta,337,26,0.5,26,
 Blueberries frozen Tesco,51.3,0.8,9,0.6,3.2
-Ovesné vločky jemné celozrnné Emco,354,12,61,4.6,9.4
 Svačinka ovocná s jahodami Hello,76.9,0.1,18.6,0.1,
 jidáš,338,7.7,56.2,8.8,2
 Protein bar stracciatella 50% protein IronMaxx,369,50,24.1,11.3,
@@ -3690,7 +3603,7 @@ Milk chocolate Nestlé Fitness,382,6.8,70,7.3,5.8
 Nougat bits Crownfield,444,6.1,65.6,16.3,4.9
 Wholegrain rye bread Billa,180,4.6,32,1.2,9.4
 Šunkový salám 90% masa K-Jarmark,137,13,3.9,7.7,
-Crinkle Cut Beetroot Freshona,55.9,0.9,11.4,0.1,
+Crinkle cut beetroot Freshona,49.4,0.9,9.8,0.1,1.2
 Tuňákový salát na středomořský způsob Nixe,103,9.8,9.4,2.5,
 Jahodový džem 4Slim,114,0.7,27,0,
 Pikantní čalamáda Ady,35.8,0.7,6.9,0.1,1.3
@@ -3716,7 +3629,6 @@ kuřecí stripsy obalované v cornflakes,184,16,16,6.3,
 Tvaroh odtučněný hrudkovitý Pilos,97,18.8,4.4,0.3,
 vejce čokoládové Kinder Joy,548,8.2,56.5,32,
 kuřecí paličky s kůží,155,18.7,0,8.9,
-Flakes oat whole grain Emma Grown For Good,375,14,62,5.7,8.5
 Cookie sensations Milka,513,4.5,62,27,
 Choco Jaffa raspberry jelly Milka,361,3.6,70,6.8,1.1
 Křehké plátky kukuřičné se sýrem Michelské pekárny,368,9.7,74,3.1,3.1
@@ -3745,9 +3657,9 @@ Aloha banana zero sugar added Tiger,12.7,0,2.6,0,
 Musli with fruits nuts seeds Premium,374,7.1,62.7,5,8
 Brownie big Corny,426,6.2,65.4,14.3,3.9
 Kuřecí kebab Chef Select,192,18,0.5,13,1.3
-Ovesné vločky s vlákninou celozrnné Bonavita,365,13,61,4.7,12
+Ovesné vločky s vlákninou celozrnné Bonavita,363,14,58,5.4,12
 česnečka intstantní polévka do hrnečku s houstičkami Vitana,30.1,0.6,5.4,0.6,
-Original czech lager Budweiser Budvar,42,0.4,3.2,0,0
+Original czech lager Budweiser Budvar,42,0.4,3.2,0,0.02
 Baking protein 87% Vilgain,371,87,0.3,1.6,
 mazanec s mandlemi a rozinkami,306,8.6,54.8,5.9,2
 Porridge oat apricot Emma Grown For Good,386,10,64,8.1,7.4
@@ -3784,7 +3696,6 @@ Guacamole with red paprika and jalapeňos spicy Chef Select,171,1.7,6.3,14.7,4.8
 Jamón serrano cured ham Albert Excellent,225,32,1.1,10,
 sodovka,0,0,0,0,
 Arizona 35% celozrnná pšeničná mouka Dr. Popova Psyllium Hradecká pekárna,264,7.8,48,3,7.1
-Tvarohová tyčinka v mléčné kakaové polevě se sekanými lískovými ořechy Pilos,388,15,28,24,
 Ondrášovka lesní plody,19.6,0,4.6,0,
 Cool Snack Milbona,459,6,45,27.9,
 Fusilli 100% chickpeas Combino,350,21.2,48.1,5.1,12.1
@@ -3793,7 +3704,6 @@ marmeláda z červeného rybízu,261,0.4,63.5,0.18,
 Whey protein caramel biscuit Veiny galaxy,399,73,12.7,5.8,
 High protein polévka hrachová Albert,401,49,24,11,1.3
 Penthapro balance vanilla Prom-in,377,77.9,5.3,4.4,0
-Tortilla wraps wholewheat Mexilla,293,9.4,52,4.4,2.8
 Hovězí výrobek z mletého masa do 10% tuku Albertovo Kvalitní,169,21,0,9.5,
 kobliha nugátová,410,8,48,20.3,2
 Pan multigrano gluten-free Schär,236,3.6,40,4.9,8
@@ -3812,7 +3722,6 @@ Magnesia Red jahoda,20.8,0,4.8,0,0
 Excelent 25% protein bar chocolate flavour with nuts and real milk chocolate Nutrend,442,24.8,41.5,19,2.3
 Choco snack with cocoa Milkeria,482,5.4,47,31,
 Premium Granola neo Crownfield,456,9.5,65,16,6.6
-Peanut butter smooth Vilgain,628,27,10,52,7.3
 Gouda young in slices Milbona,347,24.1,0.5,27.8,0.5
 Active knäckebrot 'do batohu' kváskový proteinový s třemi druhy semínek Bonavita,443,32,35,17,11
 Bílé hrozny perlivá Mattoni,17,0,4,0,
@@ -3861,7 +3770,6 @@ Tuna in brine Billa,104,24,0,0.7,
 Florian smetanový jogurt lesní směs Olma,134,2.7,12,8.4,
 Kuřecí stripsy obalované zizu Nowaco,193,18,11,8.2,1.5
 Free From Mozzarella bez laktózy Nature's Promise,219,19,1.3,15,
-Řecký jogurt citron & limeta 0% tuku Milko,81.4,8.4,11,0.3,
 Černá zabijačková polévka (prdelačka),73.4,4.5,7,3,0.3
 Protein choco banana Corny,381,30,29,19,7
 Ice tea Bageterie Boulevard,17,0,4.2,0,
@@ -3882,7 +3790,6 @@ Florian smetanový jogurt višeň Olma,134,2.7,12,8.4,
 100% Pure whey milk rice flavoured BiotechUSA,386,76,5,6.4,
 Chalupářský bochník pšenično žitný chléb Penam,252,4,48,0.8,2.8
 Mix vanilla taste jogurt choco balls Müller,132,3.9,17.3,4.8,
-Řecký jogurt bílý 5% tuku Milko,100,8.4,4.6,5.3,
 Jogobella mascarpone art mango Zott,115,3.2,11.9,5.7,
 Choco croissant Milka,473,6.3,48,28,1.5
 Patifu prémiová tofu paštika s hlívou Veto,236,3.8,4.7,22.3,
@@ -3894,8 +3801,7 @@ Müllermilch s čokoládovou příchutí zero no added sugar Müller,50.4,3.5,5.
 "Pea, carrot and sweet corn mix quick-frozen K-Classic",48.7,2.7,8.6,0.4,3.6
 Active müsli bez přidaného cukru čokoláda&kokos Bonavita,434,8.2,44,20,24
 Fruit Mentos,394,0,92,1.9,
-Jaroměřické žervé čerstvý sýr Jaroměřická mlékárna,248,4.9,2.3,24.5,
-Just whey salted caramel GymBeam,382,74.8,6.6,5.6,
+Jaroměřické žervé čerstvý sýr Jaroměřická mlékárna,233,5.5,2.4,22.5,
 Lactose free yoghurt Miil,66.6,3.9,4.4,3.7,0
 Rýžové chlebíčky s mléčnokakaovou polevou Crip Crop,472,4.8,66,20.3,2.7
 Vepřové&hovězí výrobek z mletého masa mix do 20% tuku Albert,246,18,0,20,
@@ -3923,7 +3829,7 @@ nashi asijská hruška,53.3,0.5,10.7,0.2,3.6
 Psyllium probio kapsle Dr.Popov,46.6,2.8,7.8,0.8,84.1
 Zlaté věnečky kakaové Opavia,497,6.6,59,25,4
 Choceňský tvaroh jemný Choceňská mlékárna,101,16,4.3,2,
-Mixed Vegetables Italian Style Freshona,49.2,1.9,3.9,2.5,1.9
+Mixed vegetables italian style Freshona,52.5,1.9,4,3,1.1
 Eidam blok Pilos,341,26,1.4,26,0
 Protein granola pistachio & white chocolate Vilgain,469,21,38,25,7.6
 Mleté krůtí maso 100% Tesco,143,20,0,6.8,0
@@ -3955,7 +3861,6 @@ Kuře pikant&uzený sýr Albert Fresh Bistro,235,11,23,11,
 Sójová omáčka Kucharek,61.4,6.3,6.6,0.5,
 Ovesná svačinka s brusnicemi Fammilky,501,5.2,60.5,26.1,2.9
 Vídeňské párky 90% Řezníkův talíř,315,15,1.2,28,
-Lentilky Orion,479,4.1,75,18,1.6
 Hermelín lahůdková paprika Král Sýrů,325,18,1.1,28,
 Kimchi klasik nepálivé Beavia,26.7,1.6,4.9,0,1.8
 Emmentaler mild-nussig K-Classic,367,27.7,1.8,28,0
@@ -3972,16 +3877,15 @@ Fusilli di semola di grano duro Combino,363,12,72,1.9,3
 Oat flakes fine Yutto,368,14,62,4.8,9
 Peach Alpro,69.7,3.6,8.3,2.1,0.9
 Anglická slanina Albertovo uzenářství,384,13,3.3,36,
-Tuna salad couscous Kaiser Franz Josef,208,11,13,12,
+Tuna salad couscous Kaiser Franz Josef,258,10,11,19,
 Višeň Activia,86.5,3.7,11.5,2.8,
 Olivová tyčinka Lidl,259,7.2,38.3,8.1,1.6
 "Mléko uht polotučné 1,5% bez laktózy TESCO freeFROM",47,3.4,4.9,1.5,
 Snack-knäcke käse kürbiskern dmBio,439,18,52,16,7.2
 Nimm2 Smile Gummi Softies RedFruits Storck,335,4.2,76.4,0.1,
-Grass-fed whey protein unflavoured Vilgain,411,78,7.5,6.2,
 "Tvaroh jemný 2,7% tuku Karlova Koruna",101,15,4,2.7,
 Extra ostrý kečup Hellmann's,111,1.3,25,0.5,
-Burgundská šunka nejvyšší jakosti 96% masa Chodura,157,16.8,2.8,5.5,
+Burgundská šunka nejvyšší jakosti 96% masa Chodura,123,19,0.6,5.5,
 Rehydratovaná sušená rajčata na slunci s mořskou solí San Fabio,110,6.2,14,0.8,
 Jogurt bez laktózy jahoda Hollandia,85,3.3,11,3.2,
 Naše Brambůrky solené Solty,549,6,49,36,
@@ -4036,7 +3940,6 @@ podmáslí kysané 1% tuku Albert,40.8,3.3,4.6,1,
 "Collagen apple, guava, banana, peach&more Solevita",43.7,0.8,9.4,0,0.8
 High protein pudding vanille Layenberger,82.6,11,6.3,1.4,
 Vepřová šunka 85% masa Clever,96.7,16,1.2,3.2,
-Original omega 3&6 Flora,336,0,0,38,
 Toast processed cheese Clever,231,15,5.9,16,
 Mysli na zdraví exotické ovoce sypané Emco,346,10.7,65.6,2.7,6.8
 Kebab box s hranolkami,195,5,10,15,
@@ -4052,13 +3955,12 @@ Crispy fried onions Kania,584,6,40,44,
 Chléb žitný 100% Pekařství a cukrářství Sázava,222,5.7,45,0.8,
 Dop italian hard cheese 16 mesi Grana Padano,395,33,1,29,
 "Acidofilní mléko 3,6% Pilos",60.2,3.1,3.9,3.6,
-Smetanový Zorba,118,3.2,3.8,10.1,
 Burrata double cream Billa Premium,252,10,2,23,
 Smetana na vaření 12% tuku Olma,134,2.8,4.2,12,
 Müllermilch protein raspberry taste Müller,62.3,6.5,5.5,1.5,
 Protein soft chocolate caramel flavour Corny,361,30,36,16,1.1
 Qurrito KFC,246,13,23,11,
-Tuna in brine Kitchin,118,28,0,0.8,
+Tuna in brine Kitchin,98.9,23,0,0.7,0
 Jemně perlivá limeta a máta Korunní,18.2,0,4.4,0,
 Elements collagen jahoda DrWitt,2.4,0.4,0.5,0,
 česnekový dip odlehčený,160,3,8.5,12.7,
@@ -4078,7 +3980,6 @@ Pico-balla Haribo,385,1.7,82,4.9,
 1 minute protein rice porridge milky Vilgain,356,20,65,1.2,
 Grand Dessert Double Choc Ehrmann,119,2.8,17,4.4,
 Lemon-lime zero sugar Sprite,1.2,0,0,0,
-Řecký jogurt čokoláda 0% tuku Milko,89.1,8.4,12.9,0.3,
 Protein tyčinka s arašídy a náplní s vanilkovou příchutí Albert,388,30,27,18,9
 Spaghetti Italiamo,354,12.5,70.5,1.2,3.5
 Kukuřičné placky bez lepku Vepy,389,8.7,76.5,3.9,4.3
@@ -4129,7 +4030,6 @@ Choco cow Milka,495,7.6,67,21,2.1
 Müsli tyčinka banán hořká čokoláda Crownfield,426,5,62,16.6,4
 Cheddar sauce Hellmann's,411,0.9,7.7,43,
 kachní stehno pečené,287,20,0,23,
-Super sušenky šťavnaté jablko Emco,425,9,51,19,10
 Margot bílá Orion,463,8.8,58.8,20.1,2.4
 Plant protein chocolate flavour Alpro,74.8,6.1,5.2,3,1.3
 Vannamei krevety vařené vyloupané bez ocásku AG Seafood,87.4,19,1.2,0.6,
@@ -4159,7 +4059,6 @@ Protein bar 50% cookies & cream Nutrend,380,50,22,13.5,
 Łosoś sałatkowy wędzony Sláma,174,22,0,11,0
 Salko tradiční Tatra,324,7.5,55,8,
 Collagen peptides Vital Proteins,359,90,0,0,
-Polomáčené rýžové chlebíčky tmavá kakaová poleva Racio,483,5.8,64.2,21.5,4.4
 Cheese threads Miil,288,24.2,1.9,21,
 La gnoccheria Ciemme,158,5.2,32.6,0.41,
 Tuna steak in olive oil Kaiser Franz Josef,203,26,0,11,
@@ -4170,7 +4069,7 @@ Kvasko dýňový chléb Minit,297,9.7,47,7,
 čokoládová rolka (čokorolka) Lidl,436,7,45,25,2
 Combino tagliatelle široké nudle,354,12.5,70.5,1.2,3.5
 Sardinky v rajčatové omáčce Giana,193,16,2.7,13,0.5
-Buchtičky tvarohové Karlova Koruna,277,9.6,45,6.1,
+Buchtičky tvarohové Karlova Koruna,276,9.6,45,6.1,
 Whole Nuts Dark Chocolate 57% cocoa Fin Carré,581,8.6,34.4,44.3,
 Hořčice plnotučná Fruta Bohemia,126,4.7,11,6.1,
 Hummus s olivami kalamata Chef Select,274,5.1,11.2,22.4,1.8
@@ -4186,11 +4085,9 @@ Rýže jasmínová Giana,356,6.7,80,0,
 Tvaroh polotučný Bohušovická mlékárna,85,11.7,3.5,2.7,
 Fit & style spelt flakes yoghurt & sour cherry Emma Grown For Good,377,11,62,7,10
 Tronky Kinder,515,10.8,56.6,27,
-Kokosová tyčinka Flint,471,4.2,70,19,
 Arašídový jemný krém Big Boy,612,24,13,50,7.1
 Z pece bramborové tyčinky Bohemia,479,5.3,63,22,4
 Krůtí prsní šunka 92% masa Tesco,89.8,20,0.6,0.9,
-Čekankový topping slaný karamel 4Slim,154,0,5.9,0,68.2
 Vanilla GOATED,86.2,9.9,6.2,1.9,2.1
 Probio kaše dračí ovoce Topnatur,401,3.8,60,16,6.3
 "Klasik bílý jogurt 3,7% tuku lahodný Hollandia",66.4,3.9,4.4,3.7,
@@ -4325,8 +4222,6 @@ hovězí maso svíčková vařené,127,8.6,9.3,6.2,
 Mleté maso mix vepřové & hovězí Maso uzeniny Polička,143,20,0,7,0.5
 Kešu pražené Alesto,604,21,18,49,5.9
 vepřová kotleta pečeně,174,21,0,10,
-Kváskový tousťáček slunečnicový Breadway,303,10,42,9.5,2.9
-Dried plums pitted Alesto,248,2.3,53.4,0.5,8.9
 Strong chilli&lime Lay's,515,6.8,52,30,4.6
 Cranberries getrocknet & gezuckert K-Classic,331,0.5,76.2,0.9,6.4
 Vitalita s příchutí mango marakuja Gemerka,12.2,0,2.6,0,0.2
@@ -4344,7 +4239,7 @@ CFM pure performance pistachio flavor Prom-in,387,74.4,6.3,6.7,0.2
 Active borůvka s bifido kulturou Pilos,84.3,3.6,12,2.4,
 řepkový olej VitaD`or,813,0,0,92,
 Eidam plátky 45% SÝÝÝR!,325,23,0.5,26,
-Tuňák a vejce sendvič s tuňákem a vejci Simply Fresh,267,12,32.3,9.9,
+Tuňák a vejce sendvič s tuňákem a vejci Simply Fresh,243,12,27,9.6,
 Mražený hrášek jemný sladký Albert,82.4,6,14,0.4,
 kuřecí prsa s kůží pečená,189,29.8,0,7.8,
 míchaná vajíčka s rajčaty a okurkou,270,13,27,11,5
@@ -4362,7 +4257,7 @@ Le crémeux classic emily in paris Duc De Coeur,339,16,0.1,31,0
 Kaše rýžová instantní Dafit,370,7.5,82,0.6,1.1
 Paštika francouzská Řezníkův talíř,300,7.5,5.5,28,
 zeleninová směs s kukuřicí Albert Quality,71.6,3.3,12,0.5,4.3
-Proteinové müsli Adama Ondry s čokoládou Mixit,447,29,33,23,6.7
+Proteinové müsli Adama Ondry s čokoládou Mixit,455,29,30,25,5.7
 Oveska jablko a skořice Kunín,112,3,16.4,3.1,3.1
 Premium Zámecká zelenina Nowaco,37.7,2.1,7.5,0.5,0
 Energy drink dragon fruit zero sugar Tiger,1.4,0,0,0,
@@ -4390,10 +4285,9 @@ Raženka Albert,283,9.1,52.1,3.4,
 fazole vařené,125,7.7,20.8,0.54,3.1
 Párečky mini kuřecí Česká chuť,155,13,2.8,10,
 Ovesná svačinka fitneska s belgickou čokoládou Fammilky,455,7.7,66,17,2.6
-Jahody plátky sušené mrazem Emco,343,3.4,81,0,14
+Jahody plátky sušené mrazem Emco,366,3.4,81,0,14
 Wheat flour tortillas wraps mexican style Metro Chef,334,9.3,54.2,8,
 YoPro 15g Protein Shake Vanilla flavour Danone,44.4,6,4.9,0.1,
-Just whey grass fed whey protein white chocolate coconut GymBeam,382,74.9,6.6,5.6,
 Pšeničná krupička jemná dehydrovaná Mlyn Pohronský Ruskov,347,10.3,74.8,1.1,2.4
 High protein pudding vanilla flavor Billa,80,10,6.4,1.5,
 Protein caffe latte Extrifit,383,64.5,19.4,5.5,0
@@ -4402,7 +4296,6 @@ Florian jogurtový nápoj broskev Olma,63.1,2.8,11,0.8,
 Kuřecí stripsy pikantní Deli,275,8.5,37.1,10.2,
 šunka nejvyšší jakosti Viktorie 92% Krásno,105,20,0,2.3,
 High protein mléko Pilos,54.9,8,5.3,0.1,0
-Salmon smoked Albert Excellent,229,21,0,16,
 Pierot prémiový smetanový jogurt jahoda Olma,134,2.5,13,8,
 1 minute protein oatmeal dark chocolate brownie Vilgain,397,32,40,10.4,7.8
 Biscoff crunchy Lotus,569,3.2,58.8,35.7,0.9
@@ -4459,7 +4352,6 @@ Dark chocolate Millano,506,6,51.4,28.9,9.1
 Strawberry&aloe vera green Fuzetea,19.8,0,4.5,0,
 Brown rice bar banana & dark chocolate zero sugar Rice up!,452,6.1,50,24,2.9
 Ředkvička klíčky,59.4,3.8,3.6,2.5,3.7
-Eidam plátky 30% Zlatý sýr,290,30,0.5,19,
 Darbo Naturrein Džem zahradní jahody,227,0.5,55,0,0.01
 granola,547,15,42,34,7
 Celozrnný chléb Tesco,236,6.9,40,5.2,
@@ -4498,7 +4390,6 @@ Tatarský biftek Dobré maso,117,21,0,4.8,
 Beetroot slices řepa červená Penny,59,0.9,13,0.5,
 ananas kousky ve sladkém nálevu Gustona,66.9,0,16,0,
 Jablko Red Prince,77.7,0.53,17.6,0.05,2.7
-Salát z červené řepy Chef Select,86.2,1.6,18,0.5,1.2
 banánové lívance,139,6.8,16.2,5.3,1.5
 Aloe Vera zero sugar Solevita,1.9,0.1,0.3,0.5,0.5
 Šproty v rajčatové omáčce Nixe,128,11,4.5,7.2,
@@ -4509,7 +4400,6 @@ Keiserka cereální Lidl,288,11,48,4,6
 Alaska pollock fillet in crispy batter frozen Ocean Sea,189,11.5,14.2,9.4,
 Pinto chili bohnen K-Classic,87.2,4.9,12,1,5.5
 Zlaté mini s čokoládovými kousky Opavia,499,5.6,63,24,2.8
-Dobrá vláknina cereální snídaně Bonavita,322,9.8,48,4.1,27
 bramborové placky,171,2.8,25.1,6.1,2.5
 Bio salvia hispanica chia semínka Allnature,390,20,36,34,
 Rohlík žitný Tesco,313,14.1,43.5,7.5,6.8
@@ -4542,14 +4432,13 @@ Ledové kaštany bíle Orion,560,6.2,55.3,34.8,1.4
 High protein koktejl jahoda Albert,374,55,24,5,6.7
 Whey protein coconut flavour Kulturistika.com,408,69,6.8,10.1,0.6
 hovězí maso pečené,261,23.9,0,18.3,
-Insalatissime tuna salad messicana Rio mare,196,10,8.3,13,
 vepřová plec,234,17.3,0.2,18.2,
 Nacho Cheese Chio Tortillas,497,5.7,67,22,3.9
 Hummus s kari Alimpex,348,6.5,16,29,
 Sugar Free Dark Choc Digestive Biscuits Gullón,448,7,63,21,6
 Dezert se šlehačkou čokoládový Karlova Koruna,94.1,2.8,16,2,
 Javořické párky Kostelecké uzeniny,236,13,6.8,18,
-"Tvaroh měkký 0,5% tuku K-Jarmark",95.5,17,3.7,0.5,
+"Tvaroh měkký 0,5% tuku K-Jarmark",88.1,16.9,3.7,0.5,
 High protein caffé latte Ehrmann,50.9,8,4.2,0.1,
 Chlorella tablety Bio Green Way,385,58,6.4,12,12
 Zlatá Haná k namazání Olma,660,0.6,0.8,74,
@@ -4597,15 +4486,11 @@ High protein koktejl banán Albert,374,55,25,4.9,5.9
 Hovězí s příchutí 3 druhy pepře Jim Jerky,236,46,0.8,5.1,
 bageta cereální,282,8,50,5,3
 Treska cottage exklusiv Preto,177,10,8.8,13,
-Toast wheat Ölz Der Meisterbäcker,261,8.3,47,3.6,2.7
 Smetana čerstvá 30% Pilos,288,2.4,3.2,30,
 Belgická omáčka Stop Cafe,441,1.1,13,43,
-Bebe rodinné jemné s celozrnnými cereáliemi Opavia,457,8.3,75,13,3.3
 Kváskový toustový chléb máslový Baker Street,318,9.4,51,7.2,4.1
 Snack mix with cranberries roasted&unroasted Alesto,567,15.8,27.2,42.6,8.3
 Tyčinka s Tvarrrohem Pribináček,347,10,21,25,
-Ovesné vločky s vlákninou celozrnné Bonavita,363,14,58,5.4,12
-Kuřecí stripsy Crocodille,267,12,28,12.5,
 špenát listový Nowaco,14.8,1.9,0.7,0.5,0
 "Čerstvé mléko polotučné 1,5% Kunín",46.6,3.3,4.9,1.5,
 Sušenky se sušenými jablky a meruňkovou příchutí protein 16% Albert,422,16,55,16,6.2
@@ -4614,7 +4499,6 @@ Fat Burner L-Carnitin Limetka Bercoff,0,0,0,0,
 Perla plus vitamíny,346,0.5,0.5,39,
 jablko Braeburn,62.2,0.26,13.8,0.17,2.4
 čočková polévka nezahuštěná,73,3.5,10,1.7,2
-Topping prebiotic raspberry Vilgain,219,0.5,33,0.3,42
 Pierot prémiový smetanový jogurt černá třešeň Olma,134,2.5,13,8,
 Hafer flocken glutenfrei feinblatt dmBio,373,14,59,7,10
 Kräuter Philadelphia,213,5.3,4,20,0.5
@@ -4683,7 +4567,6 @@ CFM Whey protein čokoláda Espyre,352,73,8.5,6.4,
 Deli čokoládová Orion,435,3.1,73,14,2.3
 párek debrecínský,200,15.1,2.2,14.5,
 Whey protein milk rice with cinnamon Kulturistika.com,393,74.9,6.7,6.8,0.8
-Hermelín zelený pepř Král Sýrů,325,18,1.1,28,
 Thai Jasmin Rice Golden Sun,359,6.7,80.4,0.4,0
 meruňky sušené,291,4.6,67.2,0.53,8
 salám turistický,317,17.2,0.1,27.6,
@@ -4711,7 +4594,6 @@ Café Latte McCafé,24.8,1.7,2.3,1,0
 Tatranky obvodově máčené oplatky s kakaovou náplní Pečivárne Sereď,526,5,59,29,13
 Coconut cream Balila,532,5.6,57.7,30.8,1.5
 Fit&style buckwheat flakes crispy Emma Grown For Good,355,11,67,2.3,9.6
-Řecký jogurt borůvka 0% tuku Milko,79.1,8.2,10.6,0.3,
 Rosso praný salátový mix k přímé konzumaci Chef Select,35.8,1.3,5.8,0.3,2.3
 Tvaroh měkký Ekomilk,88.4,17,3.6,0.5,
 Nátierka Lososová Chef Select,341,7.5,5.7,32.4,
@@ -4742,12 +4624,11 @@ Secco bianco frizzante semy-dry Allini,63.3,0,3.2,0,
 Original bbq sauce sos Hellmann's,134,0.7,30,0.7,
 Caesar salát s krutony a sýrem gran castelli (salát s dresinkem) Albert Fresh Bistro,162,7.2,6.5,12,
 Müsli ovesná hořká čokoláda a ořechy Crip Crop,448,6.3,59.5,19.6,4
-multivitamín šumivé tablety Maxi Vita,468,0,0,0,0
 Lehké ráno bez laktózy Kunín,46.6,3.3,4.9,1.5,
 "maliny, hluboce zmrazené Nowaco",31.8,1.2,4.7,0.1,
 Origin Mana,465,25,38.6,22,6.7
 Mandarin Orangen K-Classic,69,0.5,14,0.5,0.5
-Smetanový jogurt bílý 10% K-Jarmark,116,3,3.9,10,
+Smetanový jogurt bílý 10% K-Jarmark,119,3.2,4.1,10.1,
 Hovězí sušené maso Natur Jihočeské Jerky,305,53,0,9.1,
 Ledové kaštany pistácie v hořké čokoládě Orion,561,5,51.3,36.5,3.4
 Barista oat drink VEMONDO,52.5,1,6.7,2.3,0.5
@@ -4775,7 +4656,6 @@ Honzova buchta povidlová Merhautovo pekařství,345,6.1,58,9.3,
 Vysočina Pikok Pure,434,20,2,39,
 Zen chai green tea speciality Teekanne,0,0,0,0,0
 Crème boule mix mini Mixit,368,4.5,65,12,7
-"Tvaroh jemný hrudkovitý 1,7% tuku Pilos",101,17,4.2,1.7,
 okurka nakládačka,15.7,1,2,0.1,1.5
 Kuskus celozrnný bio Nature's Promise,355,12,66,2.4,8.8
 jáhly vařené,123,4,24,1,1.3
@@ -4847,7 +4727,6 @@ High Protein Pistacia Drink Ehrmann,52.8,8,4.8,0.1,
 Dates pitted datle bez pecky Emma Grown For Good,293,1.9,65,0.5,8.7
 2in1 unsweetened taste Nescafé,24.4,0.2,2.6,1.4,0.3
 Tvarohový závin 50% náplně Albertovo Pekařství,223,9.3,38,3.3,
-Burrata Milbona,251,10,1.8,23,0
 Cream cheese classic creamy Milbona,228,5.5,3.3,21.5,
 Cheddar 50% bloček Zlatý Sýr,389,26,0.5,32,
 žemlovka s jablky,117,2.6,18.5,3.4,1
@@ -4858,7 +4737,7 @@ Cottage cheese light Blaník,80.5,11,2.3,3,
 Pomazánka Cottage se zeleninou Krajánek,197,7.2,4.3,17,
 Cake & choc Milka,430,5.4,56.5,21,1.5
 Bebe dobré ráno NaMěkko plněné jahoda,365,4.8,62,10,9.2
-Bio agave syrup BOL,438,0,107,0,0.1
+Bio agave syrup BOL,438,0,100,0,0.1
 pizza Margherita,288,10.3,37.3,10.6,1.6
 Poledwica drobiowa Kraina Wędlin,101,18,2.5,2,
 Schoko milch riegel dmBio,591,8.6,47,41,0.6
@@ -4879,7 +4758,7 @@ Beetroot salad Tesco,12.2,1.3,0.62,0.1,2.4
 Fermentovaná rajčatová omáčka Citron Fermato,54,0.9,11.6,0.7,
 ManaDrink MK8 Choco,82.4,4.2,7,4,1.1
 Feine bitter schokolade 70% kakao dmBio,577,8.1,32,45,9.6
-Kidney beans in chilisauce Sancho,86,5,11,0.8,
+Kidney beans in chilisauce Sancho,86.5,5.3,13,0.5,4.1
 "Donut s polevou, jahodová příchuť Albert",436,5.8,46,25,
 zelené fazolky lusky,39.4,2,6,0.2,3
 Tonno all’ olio extra vergine di oliva Rio mare,316,19,0,27,
@@ -4895,7 +4774,6 @@ Good lunch mexican style Bonduelle,122,3.5,19,2.8,2.9
 Bio Rýžové chlebíčky s hořkou čokoládou Nature's Promise,481,6.9,59,23,6.1
 Rohlík cereální Globus,332,10,57,6,2
 tatarák se žloutkem cibulí hořčicí kečupem,137,19,4,5,
-Protein pudding vanilla Zott,76.2,10,5.1,1.5,
 Bohemia s příchutí slanina,527,6.6,50,32,5.2
 Kuřecí pecen shaved LE & CO,70.5,15.5,0.3,0.6,
 roláda šlehačková,250,3.7,27.5,13.9,
@@ -4917,15 +4795,13 @@ parmigiano reggiano 24m Italiamo,399,32.4,0,29.7,
 Premium granola brownie Crownfield,462,9.4,64,17,7.1
 Combino kolínka vařená,138,4,27,0,1
 "Čerstvé mléko selské plnotučné 3,8% Kunín",66.4,3.3,4.8,3.8,
-Čerstvý sýr Česká chuť,275,6.8,2.5,26.5,
 Houskový knedlík Chef Select,214,6.4,43.4,0.8,2.3
-Červená řepa kostky Freshona,56.1,1,11.2,0.1,1.7
 Grécky TYP biely jogurt Zvolenský,136,4,5.8,10.9,
 Plátkový sýr z vysočiny K-Jarmark,254,28,2,15,
 Sandwich biscuits cocoa filling Sondey,477,6.3,68,19,3.9
 Poctivá šunka pomalu dušená Kostelecké uzeniny,108,18.4,0.7,3.5,0
 Klíčená pohanková kaše s pekanovými ořechy Semix,406,12,69,7.9,5
-Korbáčik Karlova Koruna,228,27.4,1.7,11.5,
+Korbáčik Karlova Koruna,220,27,1.7,12,
 Srdíčka s čokoládou a kokosem Crip Crop,461,8.2,53,22,11
 Chleb tostowy Dan Cake,297,8.6,53,4.6,
 Rýžové nudle Combino,363,7.5,78,1.3,
@@ -4936,7 +4812,6 @@ Máslo 82% Laktopol,730,0.7,0.7,82,
 Parenica neuzená BILLA,281,24,1.6,20,
 Cheat spread almonds white chocolate coconut Vilgain,595,20,24,46,7.8
 Margot mini Orion,458,7.6,59.7,19.2,3.6
-Mysli na zdraví ořechy křupavé Emco,466,10,57,21,6.7
 Whey protein příchuť banán v čokoládě Kulturistika.com,389,71.5,6.3,7.4,3.1
 Kiri křup tavený sýr z tvarohu a smetany,286,8,22,18,
 Smetana 12% Boni,134,2.8,4.2,12,
@@ -4954,7 +4829,6 @@ Gnocchi di Patate La Bontà Italiana,156,4,33.3,0.3,1.3
 restovaná cibulka,598,6,42,44,5.4
 Hazelnut creme Milka,550,3.8,57,34,2.1
 Chia seeds Tesco,440,17,8,31,34
-Máslo 82% Pilos,730,0.7,0.7,82,
 Cold smoked salmon salted & sliced Nautica,174,20.2,0,10.4,
 Vollkornbrot K-Classic,180,4.6,32,1.2,9.4
 Choceňské tradiční pomazánkové jalapeňo,310,3.3,5.5,31,
@@ -4988,10 +4862,8 @@ Proteinella salted caramel flavoured spread HealthyCo,483,16,43.2,33.9,1
 Cheddar plátkový sýr Laktos,361,23,0.5,30,
 Whole strawberries Tesco,34.9,0.6,6.2,0.4,2
 High protein krekry klasik Tastino,500,26,21,32,15
-Hydrolysed marine collagen + hyaluronic acid Verdon Capite,0,0,0,0,
 Tyčinka Oreo Original Milka,546,5.6,56,33,1.6
 High protein pudding caramel flavor Billa,80.5,10,6.5,1.5,
-"Jogurt bílý nízkotučný 0,1% Boni",42.8,5,5.3,0.1,
 Granola coconut chocolate Vilgain,517,10,35,36,9.1
 Roasted Nut mix Alesto,640,19,15,56,
 Rohlík sedmizrnný Albert,311,12.5,44.4,8.4,
@@ -5018,7 +4890,6 @@ Pečená šunka nejvyšší jakosti 96% Chodura,123,19,0.5,5.1,
 marmeláda višňová,264,0.56,63.9,0.22,
 Tilsiter 30% Pilos,277,31,0.1,17,
 vepřové maso mleté restované,297,25.7,0,20.8,0
-High protein krekry klasik Tastino,530,29,32,32,14
 Protein jogurt bílý Mlékárna Stříbro,72.1,6.9,4.1,3.1,
 Křupavé stripsy do trouby Nowaco,193,18,11,8.2,1.5
 Arašídový krém arašídy 100% jemné Šufan,626,29,19,49,0
@@ -5030,7 +4901,7 @@ Protein nut flavour MaxSport,429,25,34,20,6.7
 Red kidney beans in brine Giana,102,8,13,0.5,
 chlebíčky rýžové s tmavou kakaovou polevou Nový den Coop,433,5.8,66.9,20.8,4.2
 Delicate crisp rosemary & sea salt Wasa,395,11,64,8,10
-Super sandwich vícezrnný american style K-Classic,262,8.1,45,4.2,4.5
+Super sandwich vícezrnný american style K-Classic,273,9.5,47,3.8,5.8
 Kakaové rezy original Sedita,537,8,51,33,3
 Müsli srdíčka křupavá s čokoládou Crownfield,478,8.7,59,22,6.3
 Toastový chlieb celozrnný Tesco,257,8.1,43,4.4,5.3
@@ -5101,7 +4972,6 @@ Zelný salát s křenem Jihočeská zelenina,46.3,1,10,0.2,
 Porridge oat strawberry Emma Grown For Good,390,10,65,8,7.8
 Kysané zelí,14.3,0.7,2.2,0.5,
 Pomazánka z kešu ořechů s červenou paprikou Chef Select,216,7.6,10.5,15.6,2.3
-1 Minute oats Vilgain,382,14,60,7,10
 Frischkäse Classic Jeden Tag,237,5.4,3,23,
 Riso rice&milk cinnamon Müller,108,3.2,18,2.4,
 Feliciana classica salame e chorizo Dr.Oetker pizza,266,9.6,34,9.7,2
@@ -5114,7 +4984,7 @@ Berries želé s ovocnou příchutí Haribo,355,1.1,86,0.5,
 BeBe rodinné kakaové s celozrnnými cereáliemi Opavia,450,8.3,72,13,4.2
 Tip Perla,177,0,0,20,
 McChicken McDonald's,232,11,24,9.1,1.4
-Asia Time Sweet chilli sauce Kaiser Franz Josef,182,0.3,36,0.5,
+Asia Time Sweet chilli sauce Kaiser Franz Josef,187,0.4,45,0.5,
 Kikkoman Poke omáčka,186,2,35,2,
 mrkvová polévka,119,1,13,7,
 Rosické těstoviny vřetena malá Torti syrové,362,11,74,1.2,3.4
@@ -5133,7 +5003,6 @@ Balkánský sýr Srdce domova,254,16,3,20,
 Tuna&egg Tesco,275,10,19,17,2.9
 bavorská hořčice Boneco,198,4.4,32,5.4,
 Minutová špaldová kaše Bonavita,353,12,68,1.6,7.5
-Protein vanilla flavour MaxSport,440,25,39,19,6.5
 Ovesná kaše s jahodami Emco,377,11,66,6.2,7.2
 Rohlík s anglickou slaninou Billa,301,14.8,30.3,13,1.5
 Strawberry Fruit Spread St. Dalfour,205,0,50,0,1.1
@@ -5173,7 +5042,7 @@ Pikantní kuřecí salát s omáčkou 1000 ostrovů Tesco,104,4.7,4.5,7.1,1.5
 Gold Jacobs,0,0,0,0,0
 banán sušený Albert,516,1.9,58,30,5.1
 Smíšek duo Pilos,159,9.2,12.3,8,
-Majonéza light s řepkovým olejem 50% K-Classic,286,0.7,5.3,51,0.5
+Majonéza light s řepkovým olejem 50% K-Classic,451,0.7,6,48,
 Active müsli bez přidaného cukru ořechy křupavé Bonavita,442,9,45,20,24
 Rajčatový protlak 30% Kania,99,5.2,17,0.5,
 křehké plátky kukuřičné se sýrem Tesco,368,9.7,74,3.1,3.1
@@ -5185,12 +5054,11 @@ Zavináče Gran Mare,185,10,5.1,14,0
 38% protein white strawberry flavour WellMix,361,38,33,12,4.4
 Žitný chléb KAUFLAND,230,6,45,1.1,
 Nut spread topping pistachios Vilgain,606,17,25,49,3.5
-Flat White Nescafé Dolce Gusto,28.7,1.3,2.5,1.4,0.4
 Vánočka máslová,358,8,55,10,2
 Skyr natur Milbona,62.6,11,4,0.2,0
 vanilínový cukr Dr.Oetker,403,0,98,0,
 Dolce Gusto Café Au Lait Nescafé,22,1.2,1.6,1.1,0.4
-French fries Penny,138,2.4,22,4.5,1.5
+French fries Penny,120,1.9,20,3.5,1.6
 Tvaroh tvrdý Albert,114,23,4,0.7,
 přírodní káva bez cukru,1.9,0.12,0,0.2,
 super sandwich světlý American style K classic,266,8.9,50,2.8,2.6
@@ -5198,16 +5066,15 @@ Tortila se šunkou a sýrem,284,15.8,35.2,8.8,
 Sugar free choc chip cookies Gullón,451,5.9,63,24,4
 Peanut smooth LifeLike,587,24.4,21.3,49.7,8.4
 Lipánek MAXI smetanový bez laktózy Madeta,184,7.4,14,11,
-Ořechy & protein kokos a mandle Emco,475,25,15.5,29,22
+Ořechy & protein kokos a mandle Emco,470,26,17,28,22
 Nut butter cups coffee Vilgain,603,8.5,37,47,
-Tavený sýr klasik Boni,207,9,5,17,
 Hovězí ořech v pepři z Pršutérie Chovaneček,95.3,20,0.1,1.6,
 Ovesná kaše jahody Crip Crop,385,11,65,7,7.1
 Míša tvarohový mls vanilkový Olma,151,7.2,15,6.9,
 Curd cheese full fat MIIL,139,9.3,3.5,9.8,
 Toustový chléb špaldový Český Toust,262,8.1,45,4.2,4.5
 Protein riegel schoko-geschmack Kaufland,405,30,39,15,0.9
-Gouda plátky 48% Boni,359,25,0.4,29,
+Gouda plátky 48% Boni,345,24,0.1,28,
 Vroubkované chipsy příchuť zakysaná smetana a cibulka Snack Day,549,7.5,55,32,6.3
 Serek wiejski cottage cheese Piątnica,97,11,2,5,
 Speisequark Magerstufe K-Classic,66.4,12.2,4.1,0.2,
@@ -5236,8 +5103,7 @@ WholeWheat Fusilli Tesco,348,11.3,68.6,1.6,4.8
 Carte d'Or Les Desserts salted caramel chilled cream dessert Olma,172,2.3,14,12,0
 GHEE Kitchin,882,0,0,99,
 Grilovací koření Vitana,120,4.1,13.8,3.4,
-Tuna steak in water Calvo,98.4,22,0,0.9,
-Gouda Pilos,336,25,1.1,26,
+Tuna steak in water Calvo,77.1,18,0.7,0.2,
 "Pumpkin seeds hulled, roasted & salted Alesto",609,38.5,1.4,48.5,9.7
 Wholegrain wheat penne bio Nature's Promise,349,6.7,73,1.2,8.5
 Vitamin c citron Optisana,0,0,0,0,
@@ -5256,7 +5122,6 @@ Gouda Old Holland Milbona,407,27.8,0,33.3,
 Cappuccino s příchutí irish cream Café+Co,78.1,2.3,13.4,1,
 Müsli srdcem paleo & kokos Topnatur,583,13,31,46,8.6
 Turkey jerky Indiana Jerky,246,54,0.5,2.9,
-High protein malina v řeckém jogurtu Olma,91.2,8.7,12,0.8,
 Čínská na pánev Nowaco,30.6,1.5,6.9,0.3,
 Bio organic extra panenský olivový olej ze španělska Primadonna,813,0,0,92,0
 Šumavský eidam plátky 30% Lactalis CZ,237,28,0,14,
@@ -5330,7 +5195,6 @@ Cream yoghurt stracciatella Miil,143,2.6,11.8,9.6,
 smažené žampiony obalované,167,4,17,9,1
 Gyoza bowl Mr.Grico,149,4.7,29.6,1.5,
 75% fruity & bitter with notes of roasted cocoa Delicata,538,9.5,26,42,15
-Lipánek DUO MAXI kakaovo-vanilkový Madeta,183,7.2,14,11,
 100% Whey Protein pistácie Extrifit,388,75,9,5.3,1.7
 "mléko plnotučné 3,5% tuku Bohemilk",63.5,3.3,4.7,3.5,
 Crème Boule Love Berry Mixit,390,5.4,59,16,7.2
@@ -5342,7 +5206,6 @@ Linecké rohlíčky s meruňkovou náplní Klasa,556,6.3,57,39,
 Tatarský biftek Albert od řezníka,117,21,0,3.5,
 Chickpeas in brine Gustona,63.8,4.5,8.5,0.2,
 Cranberries Naturalia,339,0.5,78.3,1.6,4.5
-Prémiová směs Freshona,34.4,2.2,3.9,0.5,2.7
 Eidam uzený 30% Clever,262,27,0.5,17,
 Čaj Teekanne Love,1.9,0.2,0.3,0.1,0.1
 Acidofilní mléko Karlova Koruna,60.7,3.2,3.9,3.6,
@@ -5353,7 +5216,6 @@ Mí Kim Chi Kuřecí příchuť Acecook,439,9.7,60,17,3.2
 Cornichons mit feiner Honignote Freshona,59.2,1.4,11.2,0.2,
 Anglická slanina 98% vepřový bok Pikok,294,14.9,0.6,26.2,
 Alpine Milk Chocolate Ritter Sport,545,8.2,54,32,
-Můj skyr kokos 0% tuku Milko,90,9.5,11.5,0.3,
 Sweetcorn in brine Tesco,71.4,2.5,11,1.2,3.1
 Croissant s pistáciovým krémem Paul,442,6.9,46,25.6,
 Greek style yogurt 2% fett Milbona,58.5,6,4,2,
@@ -5446,7 +5308,6 @@ masové koule v rajčatové omáčce,155,7.2,12.3,8.5,0.43
 Pfannengemüse asiatische art K-Classic,74.8,2.6,6.9,3.4,3
 Ristorante Pizza Salame Dr.Oetker,261,10,25,13,2.3
 Eidamská cihla 30% sýr K-Classic,254,27,0.5,17,
-Gourmet Ketchup jemný Spak,107,1.1,24,0.1,0
 Buchty tvarohové 45% náplně Albertovo pekařství,254,12,40,4.8,
 Ovesná kaše s jablky a skořicí Relax,81.2,1.6,16,0.9,1.1
 Kuřecí párky v jedlém střívku 80% masa K-Classic,125,15,0.5,7,
@@ -5456,9 +5317,7 @@ Fuet extra Sancho,420,24,3.2,35,
 šunka nejvyšší jakosti Globus řeznictví,109,25.5,0.1,2.2,
 Müsli crunchy Strawberry Emma Grown For Good,470,9.4,68,16,7.4
 Papita Solen,486,5.5,59.4,29.7,1.7
-Žervé s pažitkou Pilos,211,5.5,5,19,
-Skořice mletá Vitana,0,0,0,0,
-Hummus s mrkví a koriandrem Chef Select,232,5.5,15,16.8,1.1
+Skořice mletá Vitana,247,4,27.5,1.2,53.1
 Tomato paste rajčatový protlak Giana,95.1,4.5,17,0.5,
 mandle v hořké čokoládě,555,9.5,35,40,9
 Šunka nejvyšší jakosti vepřová kýta 95% Váš Výběr,148,20,6.5,4.8,
@@ -5511,7 +5370,6 @@ Rice cakes with soya Racio,387,10.6,74,4.1,4
 Parenica uzená pařený sýr Karlova Koruna,291,24,1.9,21,
 HIT chocolate flavored Bahlsen,496,6.9,64,23,
 100% Whey Protein Professional čokoláda oříšek Scitec Nutrition,372,73,4.7,6.7,
-Tuna chunks in brine Giana,70.9,16,0,0.6,
 Tuna with extra virgin olive oil Kaiser Franz Josef,357,17,0,33,
 olivy,163,0.8,3.8,15.3,3.3
 Špaldové a kukuřičné lupínky jogurt a višně Crip Crop,374,11,61,7.1,10
@@ -5561,7 +5419,6 @@ Nacho Cheese Flavoured Doritos,480,6.8,61,22,5.5
 Banana bread,267,6,34,11,2
 Hovězí mleté maso max 15% tuku K-Mistři od fochu,181,19,1.5,11,
 Bobík z Bohušovic čokoláda,194,7.9,16.8,10.6,
-Tortilla wraps classic Snack Day,313,9.9,52,6.5,2.3
 Werther's original cream candies Storck,428,0.3,86.9,8.4,
 Tuna with extra virgin olive oil less fat Kaiser Franz Josef,197,21,0.5,13,
 Activia jogurt vlašský ořech a oves,103,3.9,14.1,3.3,0.2
@@ -5609,7 +5466,6 @@ Protein Power Drink Powder Strawbery Banana flavoured BioTechUSA,367,86,3.7,1.6,
 Jasmínová rýže Mei Tai Asia,340,6.5,76,0.5,
 Blue cheese with roquefort mould Miil,304,19,1.5,25,
 Hello džus pomeranč 100%,45.4,0.5,10.5,0.1,0.2
-Máslo 82% Pilos,732,0.7,1,82,0
 Sýrařův výběr tylžský sýr uzený plátky 45% Madeta,340,26,1.2,26,
 Linie šunka nejvyšší jakosti 94% Krásno,105,20,0,2.3,
 Matylda bio tvaroh a smetanový jogurt vanilková Milko,107,7,14,2.5,
@@ -5635,7 +5491,6 @@ Oat flakes whole Yutto,368,14,62,4.8,9
 Fit müsli meruňková v jogurtu Fit,420,4.4,63.1,15.5,4.8
 McRoyal McDonald's,252,15.6,16,13.7,1.3
 35% protein bar crunchy peanut butter (arašídové máslo) Nutrend Qwizz,369,35,30.5,14,9
-Ovofit tvarohový dezert višně Milko,68.1,8.5,5,1.5,
 Coffee whitener Casa Blanca,551,1.8,62,33,
 Camembert Tesco,297,21,1.6,23,1.2
 Proteinové müsli Adama Ondry s ovocem Mixit,434,28,28,23,12
@@ -5657,11 +5512,9 @@ Karamelový větrník,385,4.9,40.6,22,0.6
 Protein mysli křupavé s čokoládou Emco,443,18,48,19,6.9
 "Odtučněný jogurt bílý 0,1% tuku K-Jarmark",41.6,4.8,5.2,0.1,
 Schoko crunchy dmBio,416,9.3,58,15,7.6
-Ovesná kaše vanilka Dr.Oetker,374,14,63,5.4,7.5
 Fine Dark Chocolate cocoa 74% Billa Premium,535,9.4,30,40,
 Čerstvé pekařské droždí,114,14,5,2,10
 Pane bauletto 8 cereali e soia Pantastico!,289,10,47,5.6,4.2
-Piškoty tradiční Opavia,394,12,74,5,1.6
 "smažený sýr, hranolky, tatarská omáčka",319,12,32.8,15.6,
 Rýžové chlebíčky s kakaovou polevou Srdce domova,488,5.8,67,21,
 okurky nakládané,13.8,0.64,2.6,0.1,
@@ -5724,7 +5577,6 @@ Chléb žitný 100% Bartoňova pekárna,215,10.1,37.7,0.6,
 Brusinky Penny,238,0.6,59,0.3,
 Hranolky Crunchy Oven fries pre-baked and frozen K-Classic,131,2.2,20,4.1,2.3
 Zeleninová směs na polévku Mrazivá čerstvost,29.4,2,5,0.1,
-Tuna big flakes in oil chilli Kaiser Franz Josef,202,24,0.7,12,
 Rodinné venčeky jemné kakaové Sedita,508,10,54,27,5
 Curd dessert Vanilla Miil,159,9.3,12,8,
 minestrone polévka,54.9,2.1,8.6,1.2,4
@@ -5747,7 +5599,7 @@ Jablko mango Kubík,53.5,0.5,11,0.5,1.9
 Magnesia Red granátové jablko Mattoni,19.3,0,4.5,0,
 Sushi wraps salmon and mango cream cheese Select&Go,140,5.2,18.7,4.6,1.2
 Milk chocolate with honey and almond nougat Toblerone Swiss,528,5.6,61,28,
-Impact whey protein unflavoured Myprotein,385,75,5.9,6.3,
+Impact whey protein unflavoured Myprotein,416,82,4,7.5,
 zastřené vejce,80,5,0.8,6,0
 Polický uherák Pejskar,476,20,1.3,44,
 Mozzarella grattugiata strouhaná San Fabio,304,26,2.8,21,
@@ -5764,7 +5616,6 @@ paprika sladká mletá,394,14,54,13,20
 Inulin rozpustná vláknina z čekanky Fan,199,0,0,0,99
 chléb tmavý,201,6.6,41,1.1,6.4
 Špaldová mouka hladká Belbake,358,11.9,71.1,1.4,4.2
-Burgundská šunka nejvyšší jakosti 96% masa Chodura,123,19,0.6,5.5,
 Herkules Pikok,417,22,2.4,36,
 Zero syrup salted caramel GymBeam,4.8,0.1,0.8,0,
 Protein vanillllllla Nomm,361,78,9.2,3.9,4
@@ -5785,7 +5636,6 @@ zelný salát Coleslaw Nowaco,137,0.7,9.8,10.6,
 borůvky lesní mražené,53.9,0.4,10.7,0.6,2.2
 Jemné klíčené Čočka červená lupínky Semix,362,25,53,1.6,16
 Večerní chlebík Fit den Penam,263,28,1.5,14,11
-Kečup sladký Hamé,88.1,1.1,19,0.5,
 Vegan Spread Onion Vemondo,283,8.1,5.8,25,
 Active s kofeinem zelený čaj&broskev Birell,22,0,5.3,0,
 Geteilte heringsfilets in tomaten sauce K-Classic,157,13,4.1,10,
@@ -5823,7 +5673,7 @@ Extra džem meruňka Schwartau,233,0.5,55.5,0.1,1.1
 Skořicový šnek Albert,376,7.5,57,12,
 Krém Big Rafael Big Boy,572,13,40,39,6.5
 Jogobella 0% broskev-maracuja Zott,46.6,4.3,5,0.1,
-Ganze haselnüsse Milka,553,8.1,49,36,3.3
+Ganze haselnüsse Milka,560,8.2,47,37,3.7
 CFM whey protein 80 instant 4fitness,409,80,6,6,0
 Wok Classic hluboce zmrazená zeleninová směs Vinica,36.8,1.4,7.1,0.3,
 Agaven dicksaft dmBio,305,0.5,75,0.5,
@@ -5861,7 +5711,7 @@ Mix mexický Polabská zelenina,30.1,1.5,5,0.3,
 Bruschette Chips Mushrooms & Cream Maretti,430,8.8,70,14,3
 Whey protein 100% isolate grass-fed chocolate Vilgain,378,83,6.7,1.2,
 jasmínová rýže Golden Sun,353,6.8,78,0.8,
-Hovězí tatarák Gurmet,119,19.5,0,4.2,
+Hovězí tatarák Gurmet,119,19.5,0,4.2,0
 Jogurt Selský čokoláda Albert,107,3.6,16.4,3.1,0.5
 Cappuccino McCafé,17.9,1.3,1.7,0.7,0
 Mrkvový salát s ananasem Billa ready,63.1,0.5,15,0.5,
@@ -5881,12 +5731,11 @@ Kimchi ostre Freshona,46.8,1.8,8,0.4,1.8
 Greens Mix Lemonade Vilgain,372,54.5,27.5,12.8,24
 Rigatoni with plant-based ragu Bontà di Stagione,152,6.9,20,4.7,1
 guláš z kančí kýty,84.5,10.4,3.1,3.4,
-Kostíci barvíci vanilka Danone,120,4.2,16.1,4.2,
+Kostíci barvíci vanilka Danone,96,4.9,10.8,3.2,2
 5 minutes instantní nudle kuřecí příchuť Maggi,449,10.4,57.7,18.7,3.7
 High protein creatine pistacia flavour drink Ehrmann,48.5,6.1,5.6,0.1,
 Green tea opuncia Teekanne,0,0,0,0,
 Grana Padano Reserva,398,33,0,29,
-Free style rajče a bazalka Racio,447,6.7,68.9,15.3,2.6
 Animal Kingdom Kraš,548,7.4,54,33,
 Excellence Dark Chocolate Caramel à la Pointe de Sel Lindt,518,5.4,56,29,
 Dýňový chléb Kaufland,278,10,44,6.1,5
@@ -5900,7 +5749,7 @@ francouzské brambory pečené,131,5,11,8,1.8
 Tuna Chunks in brine Tesco,95.5,21.3,0,1,
 "Baked Muesli Blueberry, Raspberry & Cinnamon Vilgain",364,13,47,12,12
 Kanadský Javorový Sirup my BIO,361,0,89,0,
-Jogurt jahoda Pilos,89.6,3.3,12.9,2.7,
+Jogurt jahoda Pilos,93.6,3.3,13.8,2.7,0.2
 Olešnický tvrdý tvaroh,109,22.5,3.4,0.7,
 Kinder Choco fresh,573,7.3,40.2,42.7,
 Diet shake jahoda Zdravý protein,398,59.2,28.2,4.2,0.5
@@ -5920,7 +5769,6 @@ zapečená brokolice se sýrem,153,6.7,9.5,9.3,2.3
 Šunka vepřová dušená 92% masa nejvyšší jakost LE & CO,109,18.9,0.8,3.2,
 Psyllium Vilgain,176,1.6,0.1,0.6,86
 Riso zero no sugar added s čokoládovou příchutí Müller,70.9,2.8,10.1,2.1,
-Super sušenky šťavnaté jablko Emco,426,9,51,19,9.8
 Snack minis milch-schoko schnitte Manner,520,7.5,56,29,
 Korbáčiky uzené K-Classic,220,27.4,1.7,11.5,
 Mentos Rainbow,394,0,92,1.9,
@@ -5982,7 +5830,6 @@ Fermentovaná rajčatová omáčka Chilli Fermato,54,0.9,11.6,0.2,
 TWISTKY mořská sůl a med,431,9.1,74.6,9.8,2.4
 Protein fit müsli pumpkin seeds&nuts crunchy Bonavita,481,20,52,20,6.4
 "Křehké pšeničné plátky se sýrem, ochucené rajčaty a bazalkou Danvita",424,17,62,12,7.8
-Natural tofu Lunter,145,15,1.8,8.5,1
 Protein crispbread Vilgain,365,24,59,1.8,6.6
 Carte d'Or Les Desserts chocolate stracciatella chilled cream dessert Olma,181,2.3,14,13,
 Bučková pomazánka Hamé,314,6.4,1.6,31.7,
@@ -6091,7 +5938,6 @@ Sok pomidorowy Dawtona,18.9,1,3.1,0,1.2
 Bio tofu natural Nature's Promise Veggie,137,14,2.8,7.8,
 Energy drink zero sugar Crazy Wolf,3.1,0.5,0.5,0.5,0.5
 Cheddar plátky 50% SÝÝÝR!,406,25,0.5,35,
-Korbáčik neuzený Albert,265,22,1.9,19,0
 Beeren crunchy dmBio,412,9.4,58,14,7.1
 Pistaziencreme Deluxe,596,8.7,46,42,1.3
 chlebíčky ryžové rajče & bazalka Coop,446,6.9,67.3,15.8,2.8
@@ -6116,7 +5962,6 @@ Choco Pause Milka,507,5.7,65,24,2.7
 Pomazánka losos s uzenou příchutí Hamé,322,5.2,2.4,32.8,
 Pipeline Punch Monster,36.5,0.1,9.4,0,
 Jogurt Borůvka bezlaktózový s bifido kulturou Boni,91.5,3.3,12,3.2,
-Just whey grass fed whey protein chocolate milkshake GymBeam,382,74.9,6.6,5.6,
 Natural protein 30% vegan Sportness,469,30,35,23,3.3
 kukuřičné plátky se sýrem Vitalco,382,9,75.1,3.6,
 Kráľovská horčica kremžská Snico,146,5.6,17,5.3,
@@ -6155,7 +6000,6 @@ Instantní bylinný nápoj s výtažky z čaje Herbalife,365,13,77,0,0
 Chléb lněný kváskový oskar Minit,244,7.6,46,2.3,3.6
 Velké křupavé ovoce Mixit,273,7,48,2.8,19
 Raspberry and mango in fine pieces Freshona,44.4,0.8,7.2,0.4,2.5
-Bon menu mexicana Bonduelle,81.2,4.8,12,0.5,4.5
 Řecký jogurt jahoda 5% tuku Milko,120,7.1,13,4.3,
 Ovsánek high protein krémový Semix,65.9,7.4,5.1,0.7,4.5
 Exotica Mango Jablko Pomeranč Citron Relax,53,0,13,0,
@@ -6176,9 +6020,7 @@ Thunfischfilets im eigenen saft K-Classic,102,23,0.7,0.6,
 Big rafael zero krém Big Boy,581,11,35,47,6.5
 Nimm2 smile gummi milk ghosts Storck,327,6.6,74,0.2,
 Rooibos caramel Teekanne,0,0,0,0,0
-Protein 30% peanut&chocolate Bombus,402,30,35,18,7.6
 Kuřecí klatovské párky DZ Klatovy,224,12,0.5,19,
-Rýžové extra tenké Bonavita,365,8.3,80,0.5,1
 Čerstvý syr klasik Pilos,240,6,3,23,
 chléb pšeničný bramborový,211,7,42.7,1.1,
 Rice cakes Sea salt Nature's promise healthy life,384,8,80,2.5,3.4
@@ -6188,7 +6030,6 @@ Višeň&ostružina Birell,20.8,0.1,5.3,0,
 ražničí vepřové,110,18,4,2.5,
 uzená vepřová kotleta,167,16.7,0,10.7,
 Nesquik Milk cream oplatka 2x Nestlé,531,4.8,63.1,28.5,1
-Svačinka ovocná s jahodami Hello,76.9,0.1,18.6,0.1,
 Mix milk cream jogurt milk cream balls Müller,136,4.1,16.2,5.7,
 S ořechy nadýchaná Lučina,233,5.9,3.7,22,
 Lacrum roztíratelné máslo,740,0.6,0.7,83,
@@ -6226,7 +6067,6 @@ dort Pavlova,525,4,60,31,2
 Sýr ementálského typu plátky 45% SÝÝÝR!,344,26,0.5,27,
 Lipánek MINI vanilkový Madeta,184,7.4,14,11,
 Gemüsesalat K-Classic,33.2,0.8,6.7,0,1.4
-Oat drink barista edition Oatly!,61.4,1.1,7.1,3,0.8
 Roasted cashews & peanuts Honey & Salt Alesto,534,14.6,43.9,32.7,
 Ovesná kaše kokos Dr.Oetker,398,13,59,10,8.1
 Sa parowki sa berlinki classic 6 Berlinki,223,13,2.8,18,
@@ -6250,7 +6090,6 @@ Makový závin 50% náplně Confiserie Firenze,297,8,42,9.6,4.9
 Trhané vepřové&fusilli Albert Fresh Bistro,123,4.5,16,4,
 Pečená kuřecí palička,191,27,0,12,
 Cukr krupice Korunní,406,0,100,0,
-"Mléko čerstvé polotučné 1,5% Pilos",45.4,3.2,4.6,1.5,
 těsto listové,422,5.7,36.1,28.7,2
 Milch snack kakao-milch genuss K-Classic,465,6.9,45,29,0.8
 Sport šunka Váhala,109,19.7,0.6,3.1,
@@ -6278,9 +6117,8 @@ mandle plátky IBK trade,631,18.3,19.2,52,10
 Bio sluníčko Kaufland,312,12,54,4.1,4.2
 Ovesný flapjack hořká čokoláda Emco,433,7.9,57,18,5.6
 Pommes frites sauce Heinz,240,0.5,13,21,
-Cornies kukuřičné s medvědím česnekem Racio,383,9.5,73.8,3.7,6.3
 Sametový mixovaný čokoládový Kunín,104,4.6,15.1,2.7,
-žervé natur Krajanka,204,10,5.5,16,
+Žervé natur Krajanka,196,9,5.5,15.5,
 Vídeňské párky 85% masa K-Jarmark,258,13.2,0.5,23,
 Scitec Nutrition 100% Whey Protein Professional Banán,372,73,4.7,6.7,0
 sýr Krolewski 45% Albert,349,26,1.2,27,
@@ -6294,7 +6132,6 @@ Pierot prémiový smetanový jogurt čokoláda oříšek Olma,134,2.5,13,8,
 100% Clear whey isolate strawberry lemonade Vilgain,356,84.5,2.5,0.2,
 Protein cookie káva a kakao Retujem,423,23,13,25,17
 pyré jablko mrkev broskev banán maracuja 100% Relax,50.9,0.8,10.3,0.3,1.8
-Pomelo & grep Birell,25.3,0.14,5.8,0,0
 Jablko 100% ovoce Kubík,49.7,0.5,10,0.5,2
 Aceto Balsamico di Modena Kaiser Franz Josef,83.6,1,15,0,
 vepřové rizoto se zeleninou a sýrem,175,5,23,7,0.3
@@ -6406,13 +6243,11 @@ zeleninový vývar s těstovinami,42,1.3,6.7,0.84,1.3
 Trhané vepřové Sous Vide Albert Excellent,161,19,2.3,8.6,
 Sójová tyčinka K-Jarmark,422,11,58,15,4
 Bio BiFi drink espresso Hollandia,86.2,3.3,11,3.2,0
-Tuňák kousky ve vlastní šťávě Giana,118,27,0,0.9,
 Oveska čokoláda Kunín,116,3.2,17,3.2,3.2
 Moritz Eiskonfekt ledová čokoláda,597,2.6,50,43,
 Limonata maracuja e mandarino Targa Florio,33.4,0.5,8.1,0.5,
 Chia semínko Dr.Ensa,428,20,3.8,30,35
 Kuřecí jemné párky DZ Klatovy,167,14,2.7,20,
-Tuna salad couscous Kaiser Franz Josef,258,10,11,19,
 Lasagne bolognese with beef Chef Select,142,6.5,11.8,7.4,1.4
 The green edition curuba-elderflower Red Bull,45.9,0,11,0,
 Student mix Naturalia,530,15.6,29.1,38,6.9
@@ -6420,7 +6255,6 @@ cizrna Tesco Chickpeas in water,128,7.2,16.1,2.9,4.1
 Hlbokomrazené čučoriedky Rena,35.6,0.6,6.9,0.2,1.8
 Pesto alla genovese San Fabio,399,4.5,4.1,41,0.8
 Creatine Creapure Unflavoured Vilgain,0,0,0,0,0
-Super mysli bez přidaného cukru křupavé s jahodami Emco,360,8.7,45,11,21
 Cereal bar Joya raspberry & yogurt Fit,423,7.5,66,13,4.2
 bramboráčky,246,6.4,36.8,7.9,
 Veganer Hafer Drink K-take it veggie,39.4,0.4,6.2,1.3,
@@ -6502,7 +6336,7 @@ Raw kokos+maracuja Alesto,395,3.9,46.7,18.6,13.2
 Fruit Rolls Raspberry Bear,279,1.9,63,0,10
 Koliba uzený pařený sýr Albert,309,23,3,23,
 Řecký jogurt borůvka 5% tuku Milko,120,7.1,13,4.3,
-Protein crunchy caramel bar Accelerate,370,28,41,16,
+Protein crunchy caramel bar Accelerate,374,28,41,16,
 máslový croissant Lidl,394,6.7,40,23.3,1.5
 Crunchy Chocolate & Hazelnuts Müsli Crownfield,465,8.5,64,18,6
 pražská šunka Hamé,92.4,16.8,0.4,2.6,
@@ -6534,14 +6368,12 @@ Butter Chicken s basmati rýží Albert,168,6.3,17,8.2,0
 Ricotta molkeneiweisskäse Sterilgarda,133,10,3.2,9,
 Celozrnné brusienky Nature Line,405,5.6,61,14,5.2
 Štýrské párečky Steinex,349,12,0.4,30,
-French fries Penny,120,1.9,20,3.5,1.6
 Camembert Clever,353,17,0.5,32,
 "Grapefruit & rozmarýn 0,0% -30% cukru Zlatopramen",34.4,0.5,6.1,0,
 Multigrain cakes crunchy Tesco,370,12,70,2.2,8.3
 Salted cashew milk chocolate with roasted and salted cashew nuts Fin Carré,551,9.2,50.9,34.2,2.4
 100% pure whey natural protein drink powder unflavoured BioTechUSA,410,80,8,6,0
 Fusilli Kaiser Franz Josef,358,12,73,1.5,
-Tuna steak in water Calvo,77.1,18,0.7,0.2,
 Jihočeské pomazánkové tradiční budapešť Madeta,319,3.5,7.6,31,
 kaiserka cereální Albert,263,8,48,3.5,4.5
 Monster Energy ultra paradise,2.9,0,0.9,0,
@@ -6571,13 +6403,11 @@ Bramborový chléb Tastino,253,9.5,43,3.9,2.8
 Francouzská rostlinná pomazánka Lunter,144,8,8,9,
 Noodle Soup Shin Ramyum Spicy Nongshim,424,8.2,68,13,
 "Smažené rýžové nudle s kuřecím masem a zeleninou cibulka, hrášek, kukuřice, vejce",154,5,20,6,
-KitKat Nestlé,504,7.5,61.6,24.7,2.3
 100% Plant based butter alternative salted Rama,700,0.5,0.5,79,
 Kuřecí kebab salát Albert Fresh Bistro,89.6,3.7,2.7,6.8,
 Kukuřice supersladká Mrazivá čerstvost,135,3.6,28,0.8,
 "Mlieko polotučné 1,5% Rajo",47.8,3.4,4.9,1.5,
 High protein linsen-waffeln mit reismehl Sondey,373,21.8,66.6,0.7,4.1
-Mixed vegetables italian style Freshona,52.5,1.9,4,3,1.1
 Tofu natural Well Well,120,13.6,0.4,6.9,2.2
 Svatební koláček s tvarohem a povidlovým očkem,348,5.8,41,17,
 Carnitine magnesium activity drink sparkling elderflower + mint (bezinka + máta) Nutrend,2.9,0.1,0.1,0,0.3
@@ -6652,14 +6482,12 @@ semolinové fusilli Rummo,356,14.5,69.5,1.8,2.9
 100% Whey Protein banán Extrifit,388,75,9,5.3,1.7
 Emmentaler 45% Billa,365,29,0,28,
 Müsli tyčinka jahoda Crownfield,377,5.3,71.4,6.8,3.1
-Ražný kváskový chlieb Tastino,195,6.6,34,2.5,4.1
+Ražný kváskový chlieb Tastino,236,7.9,42,2.9,4.2
 Serek wiejski klasyczny Delikate,101,11,3,5,0
-Asia Time Sweet chilli sauce Kaiser Franz Josef,187,0.4,45,0.5,
 BeBe Dobré ráno s jogurtem a jahodami Opavia,446,6.9,70,14,4.3
 Borůvky hluboce zmrazené Freshona,56.1,0.4,10.4,0.3,
 Miami Fizz Tropical flavor Haribo,348,0.9,82,1.3,
 Fusilli San Fabio,352,13.1,67.9,1.6,
-Májka zlaté dědictví Hamé,302,9.1,1.5,29.3,
 Český med květový pastovaný,333,0.3,81.7,0,
 Complex whey protein caramel biscuit Protein a Co,379,80.6,5.1,4.2,
 Ristorante pizza hawai Dr.Oetker,208,8.7,25,7.6,2.2
@@ -6674,7 +6502,6 @@ uzená krkovice vařená,268,13.1,0,24.3,
 meruňky,54.9,0.7,12,0.13,1.6
 100% Pure Whey banana flavoured BioTechUSA,384,76,5.2,6.4,
 Oreo Double creme,497,4.2,68,23,2.1
-Ořechy & protein čokoláda a mandle Emco,497,28,32,28,4.8
 Chicken sweet sour with basmati rice Chef Select,106,5.8,17.7,1,0.8
 Energy drink zero sugar peach Tiger,1.7,0,0,0,
 Protein crunchy vanilla & coconut flavour MaxSport,378,24,34,20,5.8
@@ -6718,7 +6545,6 @@ Sweet Chilli sauce Thai Dancer,222,0,56,0,
 Chick'n style filet pieces Garden Gourmet,123,19.6,2.3,2.7,5.2
 Bohemia Chips s příchutí Špíz,522,5.8,51,32,4.4
 Jogurtový nápoj bílý s bifi kulturou Krajanka,49,4,4.8,1.5,
-Gurmán Extra kečup jemný Otma,135,1.5,29.1,0.6,
 Galacic brownies Mr. Brownie,444,6.5,48,25,1.2
 Aljašká treska filé Prague Fish,69.8,16.5,0,0.3,
 Calorie controlled Pork Loin with Potato-Tomato Puree Tesco,88.1,6.4,7.2,3.4,1.5
@@ -6732,11 +6558,9 @@ Mandarinky v mírně sladkém nálevu Penny,56.6,0.5,12.6,0.1,
 Soft Flour Tortillas Antica Cantina,303,8.8,53,5.4,
 Protein loops Sportness,352,36,31,9,11
 Cornichons pickled Freshona,35.3,1.2,5.5,0.3,
-Protein crunchy caramel bar Accelerate,374,28,41,16,
 Makovka Tesco,301,8,52,7.3,2.4
 Sójový kmen Mister Choc,398,14.4,47.2,15.8,4.6
 Arašidový krém s kousky arašídů Peanut Crunchy LifeLike,587,24.4,21.3,49.7,8.4
-Hermelín figura -30% tuku Sedlčanský,238,21,0.5,17,
 Sekaná pečeně Globus řeznictví,297,12.1,0.4,27.9,
 Pikantní vepřové nudličky se zeleninou,121,6,4,9,
 Sladký krém z arašídů a lískových ořechů se skořicí vánoční lázeňská promenáda Big boy,555,19,33,38,5.6
@@ -6754,14 +6578,12 @@ Peanut butter creamy Maribel,655,29.2,14.9,53,3.9
 Müllermilch protein cookies&cream Müller,63.3,6.6,5.5,1.5,
 Sushi wraps salmon cream cheese and wakame salad Select&Go,153,4.7,19.8,5.7,1.4
 Chlebíčky rýžové s jogurtovou polevou Nový den,478,6.3,67.7,19.8,1.6
-No sugars roasted almond Alpro,14.6,0.5,0,1.1,0.3
 Jogurtové smoothie mango a jablko Pilos Pure,78.6,1.4,14.7,1.5,
 Zakysaná smetana 15% Nature's Promise Bio,158,2.8,3.5,15,
 Sýrové nitě neuzené K-Classic,220,27.4,1.7,11.5,
 Tortilla wraps H-Tortilla,326,9.4,54,7.3,2.3
 Müsli Srdíčka křupavá kokosová Semix,487,8.7,52,25,10
 Bánovecká parenica uzená,288,24.2,1.9,20.6,
-Tuna in brine Sun & Sea,119,26,0,1.5,
 Probio kaše vanilka Topnatur,426,3.7,59,18,6.2
 Krémova tomatová polévka s italským sýrem Fresh Bistro Albert,67.1,1.2,4.8,4.6,1.4
 guláš fazolový,71.6,6,9,2,9
@@ -6781,15 +6603,12 @@ Sweet Corn Clever,69.3,2.5,11,1.2,0.2
 Heineken,42,0,3.2,0,
 bageta Debrecínka Simply fresh Hamé,276,9,34.4,11,0
 šťáva z čerstvě vymačkaného pomeranče,43.3,0.4,10.4,0,0.1
-Hovězí výrobek z mletého masa do 10% tuku Albertovo Kvalitní,164,18.5,1,10,
 Glaze balsamico Franz Josef,236,1,55,0,
 Mozzarella Aro,219,17,2,16,
 Tortilla wraps plain wheat Tastino,313,9.9,52,6.5,2.3
-Ořechy s medem Crip Crop,543,18,35,38.2,0
 Krůtí mletý polotovar ze stehen Dobré maso,175,19,0,11,
 Gurmánská šunka 95% masa Chodura,112,16,0.5,5.1,
 Bulgur Campo Largo,352,10.8,69.8,1.5,6.2
-Tortilla original super soft wrap Santa Maria,299,7.6,54,5.2,2.4
 Gnocchi Pappudia,154,4.2,32,0.5,1.1
 Zlaté oplatky oříškové Opavia,531,7.9,57,30,2.4
 Home Office Mix Natural Nice Bites,641,18,18,56,
@@ -6816,7 +6635,6 @@ Collagen drink Dr.Max,376,81,10.6,1.4,
 Protein bar 50% chocolate Nutrend,372,50,22,12.5,
 Bretaňská Nowaco,27.2,1,2,0.3,
 Dobrá kaše ovesná černý rybíz borůvka Bonavita,385,10,64,8.2,6.5
-Tuňákový salát na mexický způsob Nixe,124,10.3,7.7,5.1,3.2
 olej lněný,900,0,0,100,
 Protein no added sugar s čokoládovou příchutí Müller Riso,95.3,7.5,9.5,2.9,
 Gran Regale Grattugiato sýr Valio,364,33,0,26,0
@@ -6833,7 +6651,7 @@ Bílý jogurt z Valašska bifido,68.8,4.2,4.7,3.7,
 Čínská zeleninová směs hluboce zmrazená Vinica,28.2,1.3,5.2,0.2,
 Fantasia čokokuličky Danone,146,3.3,15.7,7.8,0
 White chocolate crispies Vilgain,480,36,35,22,0
-Mysli na zdraví med a oříšky křupavé Emco,451,9.4,59,18,7.2
+Mysli na zdraví med a oříšky křupavé Emco,432,10,61,15,6.4
 Kávenky Arabica Sedita,553,8,48,36,4
 Sardines in brine GymBeam,109,21.7,0.7,2.2,
 Polníček Albert,29.1,2,3.6,0.5,
@@ -6851,9 +6669,7 @@ Likér 35% Jagermeister,246,0,13.2,0,
 křen strouhaný ostrý Avokádo,126,2.2,14,5.5,
 Bio Proteinový chléb s kysaným zelím Nature's Promise,208,17,16,6.1,8.3
 Norský salát s krabí příchutí Nautica,315,2,8.5,30.7,0.5
-Ořechy & protein kokos a mandle Emco,470,26,17,28,22
 Protein mug carrot cake Vilgain,430,28,40,16,6.7
-Protein tvarohová tyčinka v kakaové polevě Pilos,322,22,16,19,
 Yerba maté čaj bylinný,0,0,0,0,0
 Tuna in spicy oil Kaiser Franz Josef Exclusive,367,18,0.5,33,
 Rýžová kaše Vanilka Dr.Oetker,100,2.3,19,1.6,
@@ -6874,7 +6690,6 @@ Wholegrain wheat spaghetti Nature's Promise,350,12,66,2,
 celozrnný žitný chléb Brick,180,4.6,32,1.2,9.4
 Pečené kuřecí filety,165,30,0,3.5,0
 Vejce v aspiku Albert,77.4,4.6,5,4.2,0
-Kváskový tousťáček pětizrnný Breadway,291,11,44,6.9,3.3
 Brown Rice Crisps with paprika flavour Snack Day,442,7.7,65,16,2.6
 Sushi box easter surprise Chef Select,130,5,21.7,2.2,0.9
 Nut butter cups peanut butter Vilgain,609,12,35,47,10
@@ -6887,7 +6702,6 @@ Whey protein příchuť créme brulée Kulturistika.com,394,76.7,4.9,6.9,0
 Kaše z klíčeného ovsa a quinoy s jablkem a skořicí Semix,368,15,59,5.4,11
 Müsli tyčinka meruňka Crip Crop,359,4.4,70,5.5,3.4
 olivový olej z pokrutin Ondoliva,824,0,0,91.6,
-Z pece sýrové tyčinky Bohemia,477,11,63,19,4.4
 pistáciový krém deluxe,608,6.3,46.8,43.5,0
 Kuřecí šunka z prsních řízků 90% Vodňanské kuře,93.9,19,1,2,0
 Flapjack lemon & cashew bio Cerea,445,8.3,52,22,4.7
@@ -6937,7 +6751,6 @@ Pita bread Vilgain,290,9,55,3,2
 kyselo Krkonošské,63.8,1.8,2.2,5.2,
 Šqvarková rostlinná pomazánka Lunter,283,8.1,5.8,25,3
 Protein StartBar Cookies & Cream Vix,422,22.8,45.6,16,3.5
-Impact whey protein unflavoured Myprotein,416,82,4,7.5,
 Originál Melta,357,4,77,0.5,13
 Selský rohlík se šunkou a sýrem,251,4,29.6,11,1
 Farmer's & Sunny Granola crunchy muesli Super Nuts Bonavita,455,7.2,62,18,8
@@ -6949,7 +6762,7 @@ kuřecí játra na pánvi podušená,172,25.8,1.1,6.4,
 Protein shake vegan lemon-cheesecake-geschmack Sportness,360,77,4.3,2.3,3.8
 Shin kimchi Nongshim,430,9.6,68,13,
 Tuna in Tomato Sauce Sun & Sea,175,19,4.4,8.7,
-"Sunflower seeds hulled, roasted, salted Alesto",640,24,7.5,56,
+Sunflower seeds hulled & roasted salted Alesto,638,20,4,59,10
 Šunková klobása extra libová Pikok,261,18.6,1.1,20.4,
 Jemně sycená Kláštorná Kalcia,0,0,0,0,
 Ryžová kaša kokos & čokoláda Fit,411,8,66,11,6.7
@@ -6964,7 +6777,7 @@ Valašský Frgál s náplní tvarohovou,240,9,26,10.9,0.6
 Minutová kaše ovesno rýžová s kakaem Bonavita,382,11,72,3.6,6.7
 Quesadilla s kuřecím masem a sýrem,336,17,22,20,
 Ginger candied Alesto,338,0.1,82,0.1,2
-Chléb šumava krájený Tesco,236,7.5,46,1.1,4.4
+Chléb Šumava krájený Tesco,239,7.7,47,1.2,3.8
 Vitamín C červený pomeranč Mivolis,220,0.6,17,0.5,
 "Zahuštěné mléko 7,5% tuku neslazené Pilos",132,6,10.2,7.5,
 chleba kyjevský krájený,211,6,43,0.9,
@@ -6977,7 +6790,6 @@ Lízátko Apple Chupa Chups,388,0,96,0,0
 Gnochi San Fabio,152,2.2,33.4,0.4,
 Slunečnicová semínka v těstíčku s příchutí cibule a zakysané smetany Alesto,534,14.2,44.9,31.9,6.1
 Rozlítaný španělský ptáček Office food,172,7.8,20,6.7,
-Tuňák filety v přírodním nálevu tuňák pruhovaný Nixe,115,26.3,0,0.9,0
 Šlehačka smetanová ve spreji 91% Albert,301,2.2,11,28,
 Potato wedges Penny,136,2.3,23,3.4,1.8
 Oven baked salted Lay's,445,5.5,71,14,4.8
@@ -6990,13 +6802,10 @@ Křehké Plátky Sýrové Tesco,353,13,66,2.1,9.4
 Green Tea Citrus Nestea,18.9,0.5,4.5,0.5,
 Dinkel flakes (špaldové lupínky) dmBio,363,13,68,2.4,7.9
 Oreo Milka,561,4.8,56,35,1.6
-Müsli Do plavek! Mixit,393,15,51,14,13
-Mysli na zdraví ovesné sušenky čokoládové Emco,450,8.2,58,19,5.8
 Jogurt nugát K-Jarmark 3.7%,100,3.4,13,3.7,
 Matylda bio eidam 30% plátky Milko,261,28,1.5,16,
 High protein white hazelnut crisp Fin Carré,503,30,28,32,5.2
 bramborový salát bez majonézy,79.7,1,14,2,1
-"Mléko čerstvé polotučné 1,5% tuku Karlova Koruna",45.9,3.3,4.7,1.5,
 Paprika Pringles,517,6.4,56,29,3.8
 Primator 45% plátky Madeta,372,28,0.5,29,
 Kuřecí paličky pečené v troubě,173,15.9,0.6,15,
@@ -7046,7 +6855,6 @@ Erdbeeren Haribo Primavera,383,2.9,91,0.5,
 Attack Milk Sedita,551,7,51,35,3
 Laktosefrei fettarmer Joghurt mild K-free,55.2,4.4,5.9,1.5,
 Mléčná rýže višeň Kunín,114,2.9,19,2.9,
-Gouda plátky 48% Boni,345,24,0.1,28,
 15g protein vanille geschmack pudding Danone Yopro,72.4,10.2,5.9,0.8,
 Night native protein strawberry Survival,355,78,5.3,1.9,
 Caesar wrap Crocodille,208,10.3,22.3,8.6,
@@ -7085,7 +6893,6 @@ Protein crispbread herbs Vilgain,354,28.2,50,1.9,10.1
 káva s mlékem a sladidlem,33.4,2.2,5.3,1.1,
 Puszysty serek twarogowy jogurtowy Almette,256,7.1,3.8,24,
 Kinderini Kinder,497,5.9,67.2,22.2,
-Tvarohová svačinka z Poděbrad paprika Milko,93.9,9,6.5,3.5,
 Quick oats minutové ovesné vločky Bonavita,367,12,62,5.7,8.5
 Seditky Mini piškoty Sedita,405,11,79,4,2
 Protein bar! coconut flavour Nutrend,420,23,45.1,16,3.5
@@ -7142,12 +6949,11 @@ kynuté knedlíky borůvkové,221,5.1,43.7,2.5,2
 Pfannengemüse Feinschmecker Art K-Classic,75.5,2.6,7.2,3.4,3
 rybí prsty,172,12,14,7.5,
 32% Protein wafer with hazelnuts GymBeam,551,32,20,39,
-Toustový chléb celozrnný Tesco,257,8.1,43,4.4,5.3
 Dušená zelenina s bylinkovým máslem (Buttergemusse - a table) Belgie,84.5,2.6,6.5,4.8,
 Polooštěpek neuzený Boni,288,24.2,1.9,20.6,
 Lososová pomazánka Chef select,290,12.4,2.6,25.9,
 skyr,105,8.5,14.3,1.6,
-Tuňáková pomazánka Chef Select,262,12.8,1.9,22.9,
+Tuňáková pomazánka Chef Select,263,12.8,1.9,22.9,0.3
 High protein chocholate Dream & Co,155,8.7,21,4.4,
 Tuňák paprika a kapary Albert Fresh Bistro,289,9.2,29,15,
 Smetanová pomazánka jemná a krémová Tesco,313,3,6.6,31,
@@ -7160,11 +6966,9 @@ Jihočeská tradiční zakysaná smetana 11% Madeta,128,3.1,4.4,11,
 Marzipan čokoláda Ritter Sport,494,7,52,27,
 Rohlíkova hamburgerová bulka,324,11,55,5.9,2.1
 Fermentovaná rajčatová omáčka červená řepa Fermato,54,0.9,11.6,0.2,
-Ovesná kaše čokoláda Crip Crop,394,10.3,62.6,9.1,8.7
 Kaše protein čoko & mandle Mixit,451,25,36,22,7.4
 Turistický salám Řezníkův talíř,406,19,2.6,36,
 "Jogurt meruňka 3,5 % tuku K-Jarmark",92.7,3.6,11.4,3.5,
-Tuna in brine Kaiser Franz Josef,81.4,19,0.5,0.5,
 Máslo bez laktózy Nature's Promise,730,0.6,0.8,82,
 Křehké plátky pšeničné tesco,354,12,65,2.1,11
 mléko plnotučné čerstvé z Orlických hor Bohemilk,63.5,3.3,4.7,3.5,
@@ -7191,7 +6995,6 @@ Pizza večka Albert,232,8.7,36,5.1,
 Donut čokoládový Lidl,433,6.4,40.3,27.1,2.1
 Savoiardi Sponge Fingers italian style Italiamo,386,7.8,78,3.8,
 Smoked tofu Lunter,146,15,1.9,8.5,1
-"Tvaroh měkký 0,5% tuku K-Jarmark",88.1,16.9,3.7,0.5,
 Eidam 30% Milko,259,27,2,16,
 Light mayonnaise GymBeam,337,0.4,8.5,34,
 Wummis Haribo,343,6.3,77,0.5,
@@ -7261,14 +7064,12 @@ Pomazánka tvarůžková Karlova Koruna,245,11,5.9,20,
 Sultaninen K-Classic,305,2.7,70,0.4,3.5
 Tofinek caramel wafer TG,455,4.6,70,17,
 Mascarpone Lovilio,395,5.5,2.5,41,
-Latte macchiato Nescafé Dolce Gusto,33,1.6,3,1.5,0.4
 Špaldová bageta z kamenné pece Tesco Finest,289,11,44,6.2,5.4
 Cfm pure performance vanilka Prom-in,392,76.3,4.2,6.9,0
 Šulánky plněné makovou náplní Culinea,231,6.3,40.6,4.6,
 Uherská klobása Pikok,514,22,2.3,47,
 víno bílé suché Rulandské šedé Moravíno,69.3,0,0.59,0,
 Královská směs Naturalia,495,8,53,28,
-Jemný tavený sýr klasik Pilos,187,10.5,5,14,
 rohlík anglický Tesco,332,13,36,15,1.8
 Mixitka Jiří Procházka Caramel Chocholate Mixit,326,30,33,13,24
 Arizonky rýžové B.M. Kávoviny,383,3.6,90.5,0.38,1.4
@@ -7277,7 +7078,6 @@ Magnesia Red Brusinka,19,0,4.5,0,0
 Cranberry big Corny,394,5.5,71.8,8,
 Chia seeds bio Nature's Promise,438,21,4.9,31,
 Almond butter coconut and white choco GymBeam,657,14.5,17.8,59.1,10.6
-Extra panenský olivový olej Primadonna,809,0,0,91.6,
 Kofola grape,32.5,0.5,8,0.5,
 Bryndza Boni,267,16,0.5,23,
 Protein bar salty peanut Barebells,369,37,27,15,5.6
@@ -7338,7 +7138,6 @@ Protein Cookies & cream Corny,497,26,39.5,25.4,2
 Smoothie 100% fresh banana mango orange apple Deva,49,0.5,11,0.2,1
 hovězí Stroganoff,193,16.7,3,13.3,0.34
 Foccacia s rozmarýnem a olivovým olejem,202,7.3,40,0.9,1.6
-Protein vanilla flavour MaxSport,433,26,34,20,6.4
 Kolínka Penny,362,11,74,1.2,
 Cheesimo Gouda K-Classic,278,15,4.9,22,
 Jogurtový nápoj mango Krajanka,68.8,3.4,11,1.3,
@@ -7347,7 +7146,6 @@ Ananas sušený mrazem lyofilizovaný Crip Crop,356,3,79.7,1,6.4
 Tuna salad lentils Kaiser Franz Josef,192,11,9.3,12,
 Prawns with truffle dip Deluxe,270,12.9,0.7,23.8,0
 Špenát sekaný Albert,27.9,2.3,2.8,0.2,
-"Insalatissime tuna salad corn with peas, carrots and olives Rio mare",190,8.8,6.4,14,
 Greek style natural yogurt 10% fat Tesco,123,3.7,5.1,10,
 Trhané vepřové Deli,267,11,30.8,11,
 Arašídové máslo Nature's Promise,598,27,12,48,9
@@ -7375,7 +7173,6 @@ Owsiane smoothie mango i banan Vemondo,57.8,0.5,12.7,0.2,1
 Mungo fazole klíčky,114,7,17.1,0.9,5
 Mini müsli tyčinky višňové kids Nature's Promise,380,6.2,51,14,11
 rozinky sultánky,313,2.3,71.2,0.5,8
-High protein pudding vanilla Milbona,75.5,10,5.2,1.5,0.2
 Classic Surimi Sticks Vici,110,8.1,12,3.2,
 Vláknina psyllium Green Food nutrition,0,0,0,0,60
 Udon Noodles Vitasia Japanese style,354,11.1,72.4,1.1,2.7
@@ -7400,22 +7197,18 @@ Pramenitá voda jemně perlivá Karlova Koruna,0,0,0,0,
 Chicken tikka masala Chef Select,140,5.7,18,4.6,1.8
 Jogurt nugát Karlova Koruna,100,3.4,13,3.7,
 vanilkové rohlíčky,462,8,55,23,2
-Chléb Šumava krájený Tesco,239,7.7,47,1.2,3.8
 Tavený syr Karička,189,10,5,14.5,
 Plombir caramel flavour Gelatelli,248,3.5,34.2,10.4,0.2
-Super sandwich vícezrnný american style K-Classic,273,9.5,47,3.8,5.8
 šunkový salám 70% masa Chodura,143,10,3.2,10,
 Kuřecí nugetky Culinea,137,16.1,15.5,0.9,
 tuňák v olivovém oleji Sun & Sea,195,26.3,0,10,
 Oven baked crisp bread with vegetable Beetroot DanVita,396,14.5,53.6,10.6,13.6
 Proteinový Drink Banán & Jahoda Mixit,337,41,27,7.1,15
-Pečené fazole v rajčatové omáčce s chilli Freshona,94.6,4.8,15.5,0.4,3.8
 Pistácie a arašídy v hořké čokoládě Crownfield,550,15,39,36,6.5
 Honey Mud Chicken McWrap McDonald's,236,9,23,12,1.3
 Vepřová šunka prémium 96%,120,19,0.8,2.5,
 Kuřecí filety smažené Vodňanské kuře,192,17,13,8,
 Lindor Double Chocolate Lindt,627,5.6,38,50,
-Prosecco vino frizzante Allini,65,0,1.8,0,0
 valašská kyselice,123,4.4,7.5,8.4,0.1
 Poctivá slavnostní francouzská polévka Vitana,42.8,1.6,7.5,0.5,
 věneček žloutkový se šlehačkou,234,5,22,14,
@@ -7447,8 +7240,7 @@ True whey caramel flavour GymBeam,401,74,12,6.1,
 Light Philadelphia,146,7.4,5.2,11,0.3
 Parenica uzená K-Classic,289,25,2.3,20,0.5
 Pasta Integrali Wheat Fusilli No. 28 La Molisana,357,15,65,2,8
-Salted Lay's,524,6.6,51,32,4.5
-Smetanito se šunkou Želetava,202,10,5,16,
+Smetanito se šunkou Želetava,170,13,5,11,
 Chia semínka Bonitas organic,438,21.2,4.9,31.4,33.7
 Energy Cookie Chocolate Hazelnut Vilgain,448,6.6,47,24,11
 Velkopopovický Kozel 10°,36.3,0,0,0,
@@ -7489,7 +7281,6 @@ Whey protein Milk cocoa Kulturistika.com,395,69.4,8.7,8.8,2.8
 Müsli jablko a skořice v jogurtové polevě Crip Crop,398,4.6,68,11,2.8
 kysaná smetana z Valašska 15%,159,2.8,3.4,15.1,
 Hazelnut bites HealthyCo,530,7,49.3,34.8,5.9
-Oat flakes fine wholegrain Tesco,375,14,62,5.7,8.5
 kuřecí steak,107,20,0,3,
 Thajské zelené kari Albertova Tržnice,103,4.7,13,3.3,
 krupice dětská,360,11,76,1,2
@@ -7520,7 +7311,6 @@ Coconut milk original (kokosové mléko) Aroy-D,182,1.6,2,19,
 Pasta d'oro 100% corn pasta Fusilli SamMills,350,5.5,79,0.8,
 řepný cukr hnědý,381,0,95.5,0,
 No sugars oat Alpro,40.4,0.2,5.8,1.5,1.2
-Tvaroh polotučný bez laktózy Nature's Promise,94.8,10.2,3.6,4.4,
 čaj sáčkový BERCOFF Fat Burner Pu-erh Grep 95%,0,0,0,0,
 Viva Brusinky,161,0.5,38.9,0.3,
 Vajíčková pomazánka K-Jarmark,222,9.7,5.9,18,
@@ -7587,7 +7377,6 @@ Coconut Papita,486,6.5,66.3,21.2,1.6
 Kokos-mandel creme dmBio,619,14,17,54,12
 grapefruit červený,41.8,0.8,9,0.1,1.7
 Houbová polévka s kroupami Albert Fresh Bistro,43,2.1,4.3,1.4,2.4
-Rýžové nudle široké A.T. International,365,6.1,82,0.7,0.8
 Whole green beans K-Classic,23.9,2,3.7,0.1,4.4
 Chicken tikka masala s basmati rýží Albert,136,5.6,17,4.9,
 Jogobella mango Zott,89.1,3.5,11.7,2.7,
@@ -7600,7 +7389,6 @@ choco sticks Milka,500,7.2,64,23,2
 Vývar s játrovou rýží a zeleninou Chef Select,32.5,2.7,2.7,1.2,
 Roasted almond drink unsweetened Tesco,21.5,0.6,0.5,2,0.5
 Kitkat salted caramel Nestlé,522,7.2,58.5,28.4,1.6
-Proteinové müsli Adama Ondry s čokoládou Mixit,455,29,30,25,5.7
 Vitality marakuja a mate Birell,18.6,0,4.3,0,0
 Tvarohový závin 60% náplně Confiserie Firenze,237,11,39,3.6,1
 Soft cheese 60% fat Milkeria,353,17,1,32,0
@@ -7608,7 +7396,6 @@ Cyrilovy pekařské tyčinky solené Krajči,415,9.5,57.9,15.4,
 Smíšek tvarohový Ballino,260,7.2,23.1,15.2,1.2
 Hummus s rajčaty a bazalkou Chef Select,265,4.9,12.3,21.7,1.7
 "mléko polotučné čerstvé 1,5% Bohemilk",45.9,3.3,4.7,1.5,
-Řecký jogurt bílý Váš Výběr,63.8,10,3.5,1,
 Čoko-kokosky s 60% hořkou čokoládou Biopekárna Zemanka,518,6.8,48,33,8
 tvaroh odtučnený hrudkovitý Rajo,70.7,14,3,0.2,
 Křupavé luštěninové tyčinky naslano Semix,430,16,47,17,12
@@ -7622,7 +7409,6 @@ Kukuřičné lupínky mořská sůl Nový věk,431,4.5,76.7,10.6,4.5
 Salám rio ebro Kostelecké uzeniny,207,14,0.5,17,
 rajská polévka s rýží,48.3,1,6.7,1.9,0.5
 Jemča pravý zelený čaj,0,0,0,0,
-Sardinky ve vlastní šťávě Giana,187,24,0.5,10,
 Zajíček Kinder,576,8.8,53.9,36.2,
 Kaiserka podmáslová Tesco,246,8,45.3,3.3,
 Classic Thai Sweet Chili Sauce,216,0.8,52.8,0,
@@ -7641,7 +7427,6 @@ Winter edition is coming plum&cinnamon Big Shock,50.4,0,12,0,
 Cheese balls sýrové koule Snack day,530,5.8,55.1,32.7,
 Chlebíčky rýžové s jogurtovou polevou Česká cena,478,6.3,67.7,19.8,1.6
 Klassisches porridge 60% vollkorn K-Classic,114,3,19,2.3,2.1
-Sýrové nitě neuzené Pilos,265,22,1.9,19,
 High protein raspberry quark Pilos,70.5,12.5,3.6,0.5,0.4
 Energy drink HELL Classic,46.3,0,10.9,0,
 česneková bageta,279,8.3,47,6.1,1.9
@@ -7661,7 +7446,6 @@ Kornspitz klasik Sázava,339,12,54,7.6,
 špecle vařené,149,6,27.6,1.4,
 Pistachio Bar in Dark Chocolate Tesco,404,26,37,15,8.4
 Intense orange dark Lindt Excellence,532,6.9,51,32,
-High protein semolina pudding cocoa Milbona,88.1,7.9,9.4,1.7,0.9
 Holandské kakao se sníženým obsahem tuku Kávoviny,299,23,10,11,31
 kuřecí řízek s cornflakes v troubě,191,21,20,3,
 Active křehké plátky sýrové Bonavita,371,9.3,74,2.4,5.7
@@ -7672,14 +7456,11 @@ Hafer Kleie mit keim dmBio,361,16,52,7.6,13
 Fazolový mix s cizrnou ve slaném nálevu Giana,102,7.1,13,1,
 Parenica neuzená Tesco,287,24.2,1.6,19.9,
 Kuře na paprice s těstovinami Albert,156,8.8,17,5.7,0
-Extra virgin olive oil Kaiser Franz Josef,809,0,0,92,
 křížaly,317,2,77,0.2,
 Špička s makovou naplní 50% náplně Náš kraj,387,8.6,56,13,4.9
 Protein 30% hazelnut & cocoa Bombus,405,30,35,18,7.3
 "Soooo yummy oat drink 3,5% tuku Vemondo",53,0.8,3.9,3.5,1.1
 Bauernschinken Familie Wein,242,26,1,15,
-Tuňák a vejce sendvič s tuňákem a vejci Simply Fresh,243,12,27,9.6,
-Jaroměřické žervé čerstvý sýr Jaroměřická mlékárna,233,5.5,2.4,22.5,
 Psyllium fit&slim glucomannan Topnatur,0,0,0,0,53.6
 rýže bílá dlouhozrnná,355,7.1,79.9,0.66,1.1
 čerstvá podestýlková vejce z Polabí,149,12.5,0.9,10.2,
@@ -7706,7 +7487,6 @@ Whey protein vanilla Allnutrition,407,70,16,6.6,0
 "Rybí olej Omega 3 EPA a DHA,1000mg tobolky",899,0,0,100,
 protein barbecue chips popcrop piramids,413,12.6,72.4,7,3.1
 Attack hazelnut Sedita,543,8,52,33,4
-Fit den večerní chlebík Penam,237,26,4,10,13
 Corny rohlík,306,11,49,6.7,
 Kimchi Vitasia Korean style,53,1.3,10.4,0.3,1.5
 chléb očeský s žitným kváskem,211,7.1,39.2,1.2,6.2
@@ -7731,7 +7511,6 @@ Peanut butter smooth Maribel,650,29.6,15.9,51.8,3.7
 Ice Tea Green & Citrus Freeway,24.8,0.5,6.1,0.5,0.5
 Crisp bread with cheese Danvita,405,17.8,47.5,12.9,13.6
 Pesto alla genovese with basil and extra virgin olive oil Italiamo,463,5,7.7,46,
-Topping prebiotic forest fruit Vilgain,215,0.3,32,0.1,44
 Thunfischstücke in öl K-Classic,130,28,0,2,
 Minutová ovesná kaše Bonavita,369,11,65,5.2,7.7
 iKaffe ovesné mléko Barista Edotion OAT-LY!,61.4,1.1,7.1,3,0.8
@@ -7786,7 +7565,6 @@ S povidlovou náplní Hukvaldské Mrkvánky,382,3.8,54.9,15.8,
 mléko plnotučné Nature's Promise,65.2,3.2,4.8,3.7,
 Meruňková pomazánka se sníženým obsahem cukru Maribel,168,0.5,38.5,0.2,2.5
 100% Whey Chocolate Reflex Nutrition,371,70,9,5.2,
-Plnotučná hořčice Alba,102,4.6,10,4.5,
 "Tvaroh jemný z olešnice 2,1% tuku K-Jarmark",104,17,4,2.1,
 Makovky makové krekry Vest,437,9.1,58,19,
 Erdbeer Knusper Müsli K-Classic,450,8.2,67,15,6.5
@@ -7800,7 +7578,6 @@ Dark chocolate 56% Almond & Orange J. D. Gross,569,6,45.3,39.4,0
 Mandle blanšírované Emma Grown For Good,629,18,19,52,
 Serek puszysty klasyczny Delikate,237,7.6,3.2,22,0
 Toastový chlieb svetlý s pšeničným kváskem K-Classic,247,7.8,49,1.4,2.1
-Granko Exclusive Orion,381,6.8,71.7,4.4,10.2
 Gouda 45% tuku,344,26,1.4,26.1,
 mozzarella strouhaná,283,26,2.1,18.2,
 Impact Whey protein Banana MyProtein,360,83.3,3.7,0,
@@ -7860,11 +7637,9 @@ Qwizz 35% protein bar crunchy almond & chocolate (mandle + čokoláda) Nutrend,3
 Almette s křenem,244,6.3,5.5,22,
 Collagen good caffè latte Dr. Max,358,50.7,19.3,7,6
 Panna cotta s lesním ovocem,105,12,9,2,
-"Mléko trvanlivé polotučné 1,5% Boni",46.6,3.3,4.9,1.5,
 pórek vařený,94,1.5,14.2,1,1.8
 Řecký jogurt čokoláda-kokos Pilos FREE FROM lactose,150,3.6,13,9.3,0.4
 Severáček s kokosovou příchutí Ballino,309,2.7,25.5,21.9,
-Tatarská omáčka bez konzervantů Karlova Koruna,378,0.6,7.2,39.2,
 Alpine Milk Chocolate Schogetten,558,5.4,55,35,
 Hummus with Olive oil Papp Udio!,244,6.6,12.1,19,
 Milch brötle Ölz Der Meisterbäcker,333,9.4,54,8.2,2
@@ -7881,7 +7656,6 @@ Coconut Ground Tesco,657,7.3,6.6,64,18
 Konopná semínka Albert,593,32,6.4,51,3.5
 pohanková kaše 100% GRIZLY,341,12,67,2.3,4.9
 moravský vrabec,198,7,6.5,16,0
-Ořechy & protein pistácie Emco,463,26,18,27,21
 Oven baked grilled vegetables flavoured Lay's,444,5.6,70,14,4.9
 Kimchi Živina,31.8,2,4,0.5,3
 Cashews natural Emma Grown For Good,589,18,30,44,3
@@ -7976,7 +7750,6 @@ Lind lindor 60 % cacao extra dark,643,4.6,35,54,
 Gouda 48% tuku Billa,344,25,1,27,
 Dort s mascarpone a ovocem,170,16,11.6,4.8,0.6
 3in1 Irish cream flavour with roasted coffee Mokate,451,3,81,12,
-100% whey protein lactose free vanilla cream Vilgain,391,76.5,6.8,6,
 Tradiční pomazánkové pažitka Pilos,316,3,7.2,31.1,4.3
 75% Erdbeere Fruchtaufstrich BIO (zavařenina jahoda 75%) dmBio,104,0.5,23,0.5,2.1
 Paté de tofu brusnice Lunter,272,6.8,9.2,23,3.4
@@ -8038,7 +7811,6 @@ City secco white frizzanté Mertes,69.5,0.5,3.5,0.5,
 Čočkové chipsy smetana s cibulkou 25% protein Golden Snack,469,25,47.6,19,3.3
 Chocolate Chip Cookies Billa,502,7,58,26,0
 Multivitamín šumivé tablety bez cukru pomeranč Vitar,0,0,0,0,0
-Toastový chléb celozrnný s pšeničným kváskem K-Classic,249,10,44,2.3,4.9
 Soy protein isolate vanilla GymBeam,390,86,6.1,1.5,
 Choceňský smetanový jogurt borůvka Choceňská mlékárna,135,3,12,8.4,
 DeNuts protein almond & coconut dark chocolate Nutrend,481,20,34.5,27.7,8.1
@@ -8079,7 +7851,6 @@ Plant chef smoked tofu Tesco,146,15,1.9,8.5,1
 Rohschinken fettreduziert K-Classic,140,27,1,3,0
 Kobliha s ovocnou náplní s meruňkovou příchutí Mimo Bohemia,414,6,50,20,2
 oříšky piniové,609,24,14.2,50.7,4.5
-Light omega 3&6 Flora,247,0.5,0.5,28,
 bandur celozrnný slunečnicový Albert,214,9.1,42.9,2.7,6
 Mléko plnotučné čerstvé Srdce domova,62.6,3.2,4.6,3.5,
 Muesli bar Strawberry K-Classic,388,4.1,78,5.7,2.2
@@ -8101,7 +7872,6 @@ Kombucha matcha Prager's,24.1,0.5,6,0.5,
 100% Whey protein lactose free blueberry Vilgain,384,74,8,6,
 "Free from lactose delaktózované mlieko polotučné 1,5% tuku Pilos",45.4,3.2,4.7,1.5,0
 Tuna salad mexican style Billa,129,10,6.4,6,
-Ovesná kaše jahody Crip Crop,366,11,64,4.8,9.4
 Chicken Berlinki,180,15,1.1,13,
 Protein Porridge Vanilla GymBeam,405,37,37,11,6.1
 Zelný salát s rajčetem Billa ready,46.3,1,10,0.5,
@@ -8118,7 +7888,7 @@ Jogurtová zmrzka v belgické bílé čokoládě Hollandia,285,3.6,23,20,
 čokoládová roláda s krémem,382,5,55,15,1.5
 "Vepřové výpečky se zelím, bramborový knedlík",177,7.1,20.8,6.9,
 Kolonáda lázeňské oplatky čokoládové,530,6.1,55,31,3.8
-Poctivá majonéza Vitana,669,1.3,3.5,76,
+Poctivá majonéza Vitana,700,1.7,3.5,77,
 Tatarská omáčka Penny,398,0.4,8.3,41,0
 Cheesimo classic K-Classic,219,12,7,16,
 Nakládané okurky Freshona,35.1,0.5,7.1,0.1,
@@ -8135,7 +7905,6 @@ Sweet Nuts Peanut & Cocoa Vilgain,598,26,26,42,8.4
 Tastino GingerBread multifruit,368,6,67.5,7.1,3.3
 Raciolky mléčnokakaové Racio,465,5.2,67.3,18.8,2.7
 bazalka čerstvá,22.2,3.2,0.3,0.6,1.6
-Jahody plátky sušené mrazem Emco,366,3.4,81,0,14
 Chocolate crispy bar high protein 30% Iso,381,30,38,11,
 Almonds for baking & cooking Tesco,619,25,6.9,54,6.8
 Rohlík Pekařství a cukrářství Sázava,365,11,59,8.6,
@@ -8152,7 +7921,6 @@ Vital+ fit Harry,242,7.7,38,4.9,6.9
 Whey protein mango vanilla flavour Kulturistika.com,394,75.4,6.4,7,1
 Onigiri kuře teriyaki Mowi,142,6.3,23.4,2.2,
 Vajíčková pomazánka Srdce domova,246,7.4,7.4,21,
-Gouda Światowid,332,23,0.1,27,
 Konjac fettuccine Usui,6,0,0,0,2.7
 Plant Chef Hummus Trio Tesco,245,6.5,11,18,7.6
 Toastový chléb vícezrnný s pšeničným kváskem K-Classic,282,10,46,5.4,3.8
@@ -8174,7 +7942,6 @@ medailonky z vepřové panenky,143,19,0.9,7.2,0
 Whey protein 100% jahoda Extrifit,388,75,9,5.3,1.7
 Napoletana Panzani,48.5,1.2,6.2,1.8,1.3
 "Halušky s uzeným masem, kysané zelí Chef Select",150,5.2,20.6,4.7,1.8
-Smetanový jogurt bílý 10% K-Jarmark,119,3.2,4.1,10.1,
 IsoPrime CFM Isolate Vanilla Cream flavour Amix Nutrition,389,90,1.8,1.8,
 Celozrnný chléb,237,13,41,3.3,7
 Wafle K Classic,470,8.1,50,26,2.3
@@ -8205,7 +7972,6 @@ Sweet chilli bageta Bageterie Boulevard,228,9,25,10,
 Space runners Gelatelli,73.6,0,18.1,0,
 Crunchy cheese cheddar & chilli Mixit,572,39,5.2,44,2.7
 Wheat flakes of whole grain K-Classic,307,12,56,1.6,9
-Žervé klasik Pilos,204,10,5.5,16,
 Milka čokoláda,576,5.2,52.5,38,3
 Tilsit sýr - K-Classic,352,25,0.5,28,
 Snídaně plná bílkovin kokos Zdravý protein,364,24,62.7,1.9,1.2
@@ -8215,10 +7981,8 @@ Classic Racipe mléčná čokoláda Lindt,544,7,56,32,
 Pink Aromatic Berry Kinley,34.6,0,8,0,
 Premium knuspermüsli honig&nuss K-Favourites,464,10,64,17,6.7
 Beef Pepper Jerky Fine Gusto,288,34.4,18.1,8.5,
-Čočkové chipsy limetka & chilli high protein Vital snack,447,16.2,58.8,15.3,3.7
 Žluté kari rýže jasmínová Chef Select,168,5.9,24,5.4,0
 Rýže Basmati Lagris,361,9,79,0.5,0.7
-Oreo Milka,555,5.3,55,35,1.3
 Strawberry extra jam Gustona,255,0.5,62,0.5,
 Choceňský nuty čokoládovo-oříškový krém Choceňská mlékárna,271,4,30,15,
 "Toustový chléb světlý, krájený Aro",254,9,51,2,
@@ -8257,7 +8021,6 @@ Ostrá chilli omáčka J-Lek,174,0.6,41.7,0.3,
 Masové kuličky v rajské omáčce Nowaco,111,4.6,9.9,5.6,
 nudle čínské vařené,181,5.3,25.7,6.2,1
 Plums pitted Emma Grown For Good,263,1.9,56,0.6,9.7
-Protein tvarohová tyčinka s příchutí skořice v kakaové polevě Pilos,344,19.2,26.3,17.8,1.1
 Erdnüsse im Paprika-Knuspermantel K-Classic,549,15,44,34,4.8
 Käse Aufschnitt Gutes Land,260,28,0.1,16,
 7 Vitamins calcium&iron Nesquick,382,8.7,74.6,3,9.3
@@ -8277,7 +8040,6 @@ Chocolate salted caramel big Corny,418,4.8,65.6,14.2,
 Kiri z tvarohu a smetany,267,5.5,2.5,26.5,
 Champignons Sliced Penny,18.2,2.1,0.2,0.4,1.5
 rybí pomazánka z uzené makrely,253,35,15,18,
-True whey protein chocolate GymBeam,392,74,8.9,5.6,
 Bramborové šišky s mákem,261,4.9,36,10.1,3
 100% Clear whey isolate lemon splash Vilgain,350,84.2,1.6,0.1,
 šunkový salám Tesco,135,16.4,0.1,7.7,0
@@ -8332,7 +8094,6 @@ High Protein Bar Plum Monsters,343,35.6,26.1,8,0
 žampiónová omáčka,108,3.2,5.8,7.8,0.11
 18g protein pudding caramel flavour Danone Yopro,73.6,10.2,6.1,0.8,
 Psyllium organic bio Apotheke,176,1.6,0.1,0.6,86
-Smetanito se šunkou Želetava,170,13,5,11,
 Bageta sedmizrnná Albert,310,12.7,42.4,8.8,
 Multicereální croissant s máslem Tesco,369,6.8,37,21,1.9
 Night native protein francouzská vanilka Survival,355,78,5.3,1.9,
@@ -8361,7 +8122,7 @@ Tuc Milka,520,6.4,60,28,1.9
 krůtí stehenní plátek bez kůže,120,21,0.2,4,
 Passata di pomodoro World's market,25.6,1.2,4.3,0.5,
 Probio nápoj kakaová příchuť Benu,386,9.3,72.7,4.7,9
-Ořechový chléb Pekárna Kabát,530,6.9,36.2,10.9,4
+Ořechový chléb Pekárna Kabát,279,6.9,36.2,10.9,4
 Erdnusscreme crunchy dmBio,619,28,7.1,52,10
 Premium pork ham 95% meat Dacello,109,18.9,0.8,3.2,
 Basilico Barilla,64,1.6,7.6,2.6,1.9
@@ -8395,7 +8156,6 @@ Delifika Punčová rolka Ikea,472,5,58,24,
 Fried Chicken Style Chio,509,3.4,58,29,
 Fanta pomeranč méně cukru,28.9,0,6.9,0,0
 Teriyaki Sauce with Toasted Sesame Kikkoman,231,4.8,44,2.6,0
-Ořechy & protein arašídy a arašídové máslo Emco,454,26,42,19,4
 Vegan tatarská omáčka Helmann´s,411,0.5,11,41,
 Bertyčky trvanlivé sýrové,481,12,59,21,
 Zelené olivy plněné mandlemi Freshona,198,3.4,1.9,19,
@@ -8407,11 +8167,9 @@ Protein bar digestive cookie milk chocolate Accelerate,425,24,42,16,8.1
 Wafer Curls with peanut flavoured cream Sondey,490,10.1,60,22.4,
 Šunkové koleno Čerstvá porce,164,14.5,0.3,11.6,
 Mazanec s mandlemi a rozinkami bez lepku Albertovo pekařství,308,4.3,52,8.5,2.6
-Mozzarella Galbani,219,17,2,16,
 Ramen noodle soup,118,6.2,13.5,4.2,0.9
 Chlebíčkové plátky ultratenké sýr typu cheddar Laktos,361,23,0.5,30,
 Stonebaked Pizza Mozzarella Trattoria Alfredo,216,9.5,24,8.6,2.3
-Ganze haselnüsse Milka,560,8.2,47,37,3.7
 Čočkové chipsy solené 25% protein Golden Snack,470,25,47.7,19,3.5
 Chléb bílkovinový se sójovým šrotem dmBio,247,20,14,10,11
 Pesto alla genovese Barilla,475,4.7,9.8,46,5
@@ -8554,7 +8312,6 @@ Protein 50% straciatella flavour WellMix,367,50,26,10,0.5
 Perla Máslová příchuť se špetkou soli,345,0,0,39,
 mrkev dušená na másle a oleji,127,1,9.7,9,2
 Mini gnocchi Pappudia,154,4.2,32,0.5,1.1
-Tvaroh polotučný Tatra,85.7,10,3.5,3.5,
 hokaido dýně dušená,49.8,2,9,0.23,2
 Zinger KFC,262,15,21,13,
 Jahody bez barviv Giana,60.9,0.5,14,0.5,
@@ -8621,12 +8378,10 @@ psylium Vemica,27.7,1.4,2.8,0.5,90
 Energy ball Vilgain,397,21,42,16,6
 Lesní směs 3% tuku Karlova Koruna,91,3.1,13,3,
 Fine ovesné vločky jemné Tesco,372,13.5,58.7,7,12
-Kidney beans in chilisauce Sancho,86.5,5.3,13,0.5,4.1
 Happy hippo cacao Kinder,590,6.7,53.6,38.6,
 Mini müsli tyčinky banánové Nature's Promise,342,6.8,45,13,9.9
 Křupky Arašídové 35% arašídů Solty,521,12,46,31,4.8
 pečený tvaroh,115,8.1,7.7,5.5,0.5
-Rybí salát v majonéze Varmuža,210,2.6,4.4,20.7,
 Čočka červená Gustito,345,27,52,0.9,9.8
 palačinky ze špaldové mouky (bez náplně),154,7,24,2.8,2.5
 Premium arašídový krém jemný Grizly,626,29,19,49,8
@@ -8662,14 +8417,12 @@ mrkev hrášek mix Albert,48.5,2.2,9,0.3,
 Ravioli 5 formaggi World's market,287,9.7,46,6.2,
 Řemeslný kvasový chléb Odkolek,230,7,45,1.1,5.1
 Kozí jogurt bílý Nature's promise,56.1,3.6,3.7,3,
-Big coconut Corny,464,5.2,60.3,21.4,5.2
 Obilná kaše s chia semeny jablkem a skořicí bez lepku Nature's Promise,398,12,63,8.5,9
 Fitneska s lískovými oříšky Ovesná svačinka,474,7.9,65,19,2.3
 Jojo zmrzlinky,325,5.5,76,0.5,0.5
 Tatranka arašídová Opavia,545,10,53,31,3.3
 "Radler 0,0% s příchutí citrón, bezový květ&máta Zlatopramen",26,0,6.3,0,
 Excellence Dark Chocolate Chili Lindt,540,6,51,33,
-Tuna steak in brine Kaiser Franz Josef,109,25,0,0.8,
 Makovka bez lepku Albertovo pekařství,308,4.2,48,10,
 Jogobella broskev-dračí ovoce Zott,92.4,3.5,12.4,2.7,
 chléb Brodský Slovácká pekárna,241,7.6,48,1,3.8
@@ -8773,7 +8526,6 @@ Valkuainen Munax,44.9,11,0,0,0
 Špaldová mouka hladká Babiččina volba,352,15,67,1.3,
 Prolinie granátové jablko bez cukru Poděbradka,0.96,0,0,0,0
 Torta Tiramisu San Fabio,362,4.4,51.3,15.2,
-Majonéza light s řepkovým olejem 50% K-Classic,451,0.7,6,48,
 BCAA 4:1:1 s příchutí GymBeam,333,83.3,0,0,
 "Oštiepok neuzený, poloměkký, středně tučný, plátky, Liptov",281,25,2.8,19,
 raženka,264,8.3,60,5.9,
@@ -8842,7 +8594,6 @@ Chalupářský chléb žitnopšeničný Pekařství Cais,230,6.6,48,1,
 Whey protein salted caramel Vilgain,393,72,11,6.1,0.3
 olej olivový extra panenský Ballester,812,0,0,92,0
 brambory opékané na Crispu bez tuku,157,5.1,34.2,2,
-Sushi Mowi,163,6.2,22.8,4.8,
 Brown Rice Chips Sea Salt & Black Pepper Rice up!,451,7.6,71,14,4.3
 "Jogurt s vlašskými ořechy a medem 4,7% tuku Karlova Koruna",109,3.5,13,4.7,
 Topping prebiotic maple Vilgain,204,0,29,0,45
@@ -8882,7 +8633,6 @@ Tiramisu Billa Premium 180g,228,4.2,30,8.7,
 Eidam plátky Pilos,341,26,1.4,26,0
 Emmentaler 45% matured cheese slices Tesco,352,28,0.5,27,0
 Apricot Muesli Bar Yoghurt K-Classic,396,3.4,70,10,3.8
-Korbáčik Karlova Koruna,220,27,1.7,12,
 kynutá buchta plněná švestkami,182,3.4,32.7,3.8,2
 Polotvrdý sýr s oky Original Lacki Dammer,348,26,1,27,
 Emmental grated Miil,365,29,0,28,
@@ -8915,7 +8665,6 @@ Rondelé Sel de Camargue Président,302,6,3,30,0
 Camembert salát Chef Select,235,9.9,3,20.7,
 Coca Cola orange zero,0.45,0,0,0,0
 Cola Café+Co,43,0,11,0,
-Ovesné vločky velké celozrnné Bonavita,375,14,62,5.7,8.5
 "Buttermilk strawberry 1,5% Pilos",72.1,3.5,11,1.5,0
 Haribo Konfekt lékořicové bonbony,354,4.5,82,0.5,
 Gnocchi di patate Gustic,167,5.1,34.3,0.4,
@@ -8925,8 +8674,6 @@ jablečný kompot,86.5,0.2,21.1,0.15,
 BIFIDORA Kozí probiotický nápoj DoRa,46.3,2.6,4,2,
 Protein palačinky natural Albert,373,32,50,3.3,5
 Protein Crispies 72% Protein Vilgain,366,72,14.4,2.5,
-Žervé natur Krajanka,196,9,5.5,15.5,
-Tuna in brine Kitchin,98.9,23,0,0.7,0
 Šunka Marina nejvyšší jakosti 92% masa LE & CO,109,18.9,0.8,3.2,
 tekuté koření Maggi,25.6,3.5,2.8,0.1,0.1
 Gemüsemischung chinesischer art K-Classic,25.1,1.6,13,1,2
@@ -9047,8 +8794,6 @@ Belgická pralinka Leonidas,559,8.8,50,35.3,
 Keto šunka nejvyšší jakosti 94% Krásno,105,20,0,2.3,
 Voda Jahoda a malina -40%cukru Dobrá voda,10,0,2.4,0,
 Pekelníkovy tousty Viva,169,8.2,3.9,16,
-"Corn waffles with millet, pepper and sea salt Tastino",386,10.1,76,2.7,6.8
-Müllermilch protein banana taste Müller,62.1,6.5,5.4,1.5,
 Zárubova Chipotle Barbecuee,461,0.7,5.9,49,
 Indická tikka masala Albertova Tržnice,113,5.1,14,3.7,
 Smetanový jogurt bílý Billa,119,3.2,4.1,10.1,
@@ -9169,7 +8914,6 @@ holandská omáčka,239,4.5,6.5,21.6,
 Müsli srdcem Čokoládové Topnatur low carb,460,7.8,39,31,12
 Hafer Drink Vanille dmBio,40.1,0.6,6,1.4,0.5
 1 Minute Protein Rice Porridge Strawberry Cream Vilgain,397,26,51,9.2,2.1
-High Protein Bar Strawberry Monsters,339,35.5,25,8,
 Diet shake kokos Zdravý protein,398,59.2,28.2,4.2,0.5
 Sýr a křup s tyčinkami s příchutí pizza Veselá kráva,286,10,25.5,16,
 Cappuccino 100% arabica Milbona,59.2,3,8.6,1.3,
@@ -9179,7 +8923,6 @@ Krevety koktejlové předvařené 71/90 Mylord,57.3,12,0.2,0.8,
 Müsliriegel banane milchschokolade K-Classic,443,4.2,73,14,3
 Fidorka mléčná s kakaovou náplní Opavia,535,6.6,56,31,2.8
 drožďová pomazánka,127,14.3,5,5.6,
-Cottage cheese natur Milki line,109,11,2.7,6,0
 Soy Protein Isolate Vanilla MyVegan,339,81,4.8,1.4,0
 Helles Brot geschnitten K-free,235,8.3,37,3.9,8.9
 oyster sauce asia world Kaiser Food,73.1,0.1,18,0.5,
@@ -9187,7 +8930,6 @@ Hukvaldské mrkvánky bez lepku s povidlovou náplní Hukvaldské Mrkvánky,389,
 Vídeňské mini párky 80% masa Prantl,265,13,2.2,23,
 Forest fruit mix Tesco,34.2,1,5.7,0.1,3.2
 Kalifornské pistácie pražené solené Naturalia,621,26,15,52,
-3Bit Mondeléz,546,5.1,57,33,1.3
 Raspberry bio Nature's Promise,203,0.7,47,0.5,
 Farfalle San Fabio,352,13.1,67.9,1.6,
 Salát Caesar Fit s pečeným kuřetem Ugo,137,7.2,8.8,7.9,1.2
@@ -9229,7 +8971,6 @@ chřest zelený,27.8,2.9,1.9,0.6,1.7
 mátová čokoláda Mint chocolate thins After Eight Nestle,431,2.3,74.1,12.9,2.7
 Kitkat hazelnut Nestlé,530,5.9,57.8,30.9,2.5
 Debrecínská Crocodille,265,8.8,27.7,12.8,
-Tatranky čokoládové Opavia,525,6.1,57,29,4.8
 Monte -30% sugar Zott,164,2.7,10.7,12.2,
 "Skyr natur tuk 0,1% Ranko",61.9,12,3,0.1,
 Olivy bez pecky Giana,123,0.5,0,13,
@@ -9237,7 +8978,6 @@ High protein skyr vanilla Ehrmann,43.9,8.1,4,0.1,
 Joya Cereal Baar Coconut & Cocoa Fit,437,5.3,62,16,5.2
 Iso whey prozero cookies & cream Nutrend,380,84,5,2,0.5
 Sweet & sour sauce Hellmann's,119,0.8,27,0.5,
-Ražný kváskový chlieb Tastino,236,7.9,42,2.9,4.2
 Mysli na zdraví exotické ovoce křupavé Emco,428,7,66,13,6.1
 Strawberries Lyophilized Tesco,311,6,61,1,16
 Lesní směs Agro Jesenice,29.1,0.91,6.1,0.1,1.8
@@ -9284,14 +9024,12 @@ High protein quark-creme himbeere K-Classic,70.5,12.5,3.6,0.5,
 Primitivo di Puglia,76,0,0,0,
 1 Minute Oatmeal Chocolate Delight Vilgain,393,11,60,9.5,10
 Vanilkový Bobík,239,6.6,16.7,16.3,
-Excelent 25% protein bar marzipan flavour with almonds and real milk chocolate Nutrend,433,24.8,44,17.5,2
 Fusilli 100% green peas Combino,346,22.5,53.9,1.8,10.6
 Pizza Guseppe Ham Dr.Oetker,223,8.8,29,7.7,1.5
 Míšánek tvarohová svačinka vanilka Olma,109,8.3,12,3,
 Jahody v mírně sladkém nálevu K-Classic,60.9,1,14,0.5,1.3
 Kroužky jarní cibulka B,490,8.2,58.6,24.1,2.9
 zeleninový vývar čistý,5.3,0.1,1,0.1,
-Polotmavý citrón Birell,28.9,0,6.5,0,
 Insalatissime tuna salad quinoa Rio mare,209,9.5,10,14,
 Nut Butter Cups Coconut Vilgain,626,4.9,35,51,5.5
 Čínská kuřecí pikantní do hrnečku Vitana,25.6,0.8,4.2,0.5,0
@@ -9306,7 +9044,6 @@ Crispins Bio Protein křehký plátek Extrudo,346,22.2,58.8,1.2,3.5
 Rajčata sekaná Gustona,26.7,1.3,4,0.2,1.2
 Smoothie Strawberry Hello,48.7,0.1,12,0.1,
 Jizerky s příchutí karamel Enjoy,542,5.8,57,32,
-Sweetcorn natural sweet Freshona,77.6,2.6,12,1.7,
 Florian smetanový jogurt slaný karamel Olma,138,2.7,13,8.4,
 Kratom,399,0,100,0,0
 Becherovka 38%,248,0,10,0,
@@ -9355,7 +9092,6 @@ Moi Müv hazelnut protein spread GymBeam,479,17.4,41.7,32.5,
 řepová pomazánka s žervé,97.9,3.5,8.3,5.5,2
 hovězí kýta,154,20.6,0.16,7.8,
 Sriracha sauce mit chili K-Classic Asia,140,1.1,33,0.5,0.6
-Peanut butter smooth Vilgain,620,25,11.8,52,6.8
 Cereální rohlík Pekařství a cukrářství Sázava,335,11,56,6.5,3.5
 Excelent gold rajče a bazalka Bohemilk,336,22,2,27,
 Šlehačka sprej neslazená Rioba,332,2.5,3,35,
@@ -9388,7 +9124,6 @@ kokosový cukr,367,0,92,0,
 Arašídy a kešu Crip Crop,560,15.1,38.6,37.7,
 Romadur tavený sýr Madeta,233,12,1.8,20,
 Bánh Phở oriental style noodles Flying goose brand,344,7,76,0.8,
-Buchtičky tvarohové Karlova Koruna,276,9.6,45,6.1,
 100% pohankové chlebíčky s mořskou solí Celpo,329,9.7,61,2.1,12
 Bianco frizzante Una,65.7,,,,
 Skautky Tastino,536,9.3,52.2,31.6,3.9
@@ -9446,7 +9181,7 @@ Vlašská jádra Naturalia,706,15,14,65,
 Müsli Jahodový mix Mixit,417,12,54,15,12
 Sekaná v housce Simply snack,275,8,24.8,15.8,
 Active drink power boost růžový grapefruit DrWitt,21,0,5,0,
-tuk pomazánkový roztíratelný 20% tuku Promienna rodinná,177,20,,,
+tuk pomazánkový roztíratelný 20% tuku Promienna rodinná,177,0,,20,
 Dunajská klobása Řezníkův Talíř,548,28,1,48,
 Z Valašska kefírové mléko meruňkové Mlékárna Valašské Meziříčí,63.5,2.8,11.1,0.8,
 Hot dog taštička Penny,296,8.5,20,20,1
@@ -9497,7 +9232,6 @@ British cheddar vintage Milbona,413,25.4,0.1,34.9,0
 Smetanový sýr Tesco,275,6.8,2.5,26.5,
 Spring rolls with chicken Chef Select,155,5.1,20.4,5.1,1.9
 Tortilla chips nacho cheese Antica Cantina,497,6,65,23,
-Original czech lager Budweiser Budvar,42,0.4,3.2,0,0.02
 Holandské kakao Thymos,313,22,13,11,
 Aloe Vera original,43,0.5,9,0.5,
 Hot chocolate by pruyem BrainMax,398,63.5,8.1,8.9,9.1
@@ -9524,7 +9258,6 @@ Extra pražené solené arašídy Bohemia,595,24,13,48,8.1
 Farmář jogurt bílý Hollandia,67.6,3.8,4.6,3.8,
 BIO Premium Panenský Kokosový olej Allnature,884,0,0,100,
 Rýžový olej Kaiser Franz Josef exclusive,826,0,0,91.9,
-Hovězí tatarák Gurmet,119,19.5,0,4.2,0
 Ovesné vločky hrubé Clever,405,13,68,6.9,7.2
 celerové hranolky v troubě,64.5,1,7,2.5,4.5
 Nori chips teriyaki Sen Soy,584,21,29,44,
@@ -9532,7 +9265,6 @@ Caramel city protein pudding Chiefs,74.3,10,4.9,1.5,
 jablečný štrůdl z listového těsta light 30%,223,4.1,33.2,11,2
 Zátkovy vaječné válcované polévkové nudle,369,12,72,2.3,
 Bohemia Chips paprika,521,6.2,50,32,4.9
-Kostíci barvíci vanilka Danone,96,4.9,10.8,3.2,2
 Délice snack Kinder,454,5.5,58.8,22.6,
 Repre time jablko/banán/jahoda Machland,59.5,0.5,12,0.5,
 Protein Porridge Cocoa GymBeam,403,36,37,11,6.8
@@ -9596,8 +9328,6 @@ Hrachové chlebíčky Bonavita,341,21,55,0.9,13
 Mista MIX salát,20.5,1.2,1.9,0.2,3.2
 Kokos riegel vollmilch dmBio,498,4.3,46,32,5.9
 Těstoviny Panzani se špenátem a kuřecím masem,137,5.5,12.6,7,
-Pinguí Kinder,447,7,37.8,29.7,
-Sushi box toshi Select&GO,144,5,20.9,4.1,0
 Cold cuts semi-dried Well Well,203,30,9.7,4.5,0.5
 Premium sushi set nigiri with norwegian salmon Select&Go,162,8.1,22.8,4.1,
 Losos bez kůže a kosti v rajčatové omáčce s kari Franz Josef,176,9,6,13,
@@ -9631,7 +9361,6 @@ Protein bread walnut KetoDiet,260,18,13.6,12,15
 Café au lait Bella Caffè by Bellarom,23.9,1.2,2.8,0.9,
 "Premium Müsli with fruit, pumpkin seeds, almonds, pekan nuts and hazelnuts Crownfield",379,7.9,60.5,9.7,8.2
 Krevety česnek bylinky K-Blue bay,122,12.8,1.1,7.4,0.33
-Ovesná kaše kokos Dr.Oetker,111,3.5,16,2.9,2.3
 Mustang 11 světlý ležák Ostravar,41.8,0.5,3.9,0,
 Protein Mug Cake Strawberry & White Chocolate Vilgain,437,29,43,16,4.3
 "Cool+ vitality mango ananás a pomaranč 0,0% Staropramen",19.1,0.5,4.7,0,
@@ -9642,7 +9371,6 @@ One Stop Xtreme Chocolate Reflex Nutrition,385,38,49,3,2.5
 šnek s rozinkami a vanilkovým pudinkem,334,6,45,15,1.5
 Cooking rice Alpro,94.1,0.5,5.4,7.9,0
 Tiger Energy Drink Mango,35.3,0,8.3,0,0
-Tuna steak in brine Kaiser Franz Josef,120,27,0,1,
 Eisschoko Hochwald,63.1,2.9,9.4,1.4,
 Energy drink jablečná přichuť Crazy Wolf,46.6,0,11,0,0
 Cottage čerstvý sýr ve smetaně Globus,119,11,3,7,
@@ -9679,7 +9407,6 @@ CFM 80 choco coco Extrifit,396,75,8.1,7.2,1.7
 jablečná kapsa Lidl,290,3.3,29.7,17.4,0.8
 dýňový kompot,114,0.3,29.3,0.1,1.5
 Uzené vepřové filé K-Mistři od fochu,123,18.5,2.1,4.5,0
-Crinkle cut beetroot Freshona,49.4,0.9,9.8,0.1,1.2
 Jogurt typu greckiego naturalny Tolonis,124,3.8,5,10,
 Riso vegan choco-caramel taste Müller,114,1.1,17.4,4.3,
 dýňové pyré,108,2.9,13.8,4,2.8
@@ -9689,7 +9416,6 @@ pomazánka z krabích tyčinek,222,7,9,19,
 Jogurt čokoláda Pilos,89.3,3.5,12,2.9,0.4
 Insalatissime tuna salad autumn Rio mare,194,9.7,11,12,
 Steakhouse frites Gustona,118,1.9,20,3,
-Sunflower seeds hulled & roasted salted Alesto,638,20,4,59,10
 Rýžové nudle,380,5.3,84.5,1.4,
 Jihočeské pomazánkové tradiční máslo křen Madeta,315,3.5,6.7,31,
 100% pure whey apple pie flavoured BioTechUSA,382,73,9.6,5,
@@ -9710,7 +9436,6 @@ Chicken sandwich deluxe Popeyes,229,10.4,15,14.1,1.1
 Almonds sliced Tesco,632,22,14,55,
 Smetana na vaření 10% tuku Meggle,119,3.2,4.3,10,
 pyré mrkev hruška banán jablko 100% Relax,63.3,0.8,13.3,0.3,1.8
-Low carb kokos malina Topnatur,369,7.3,15,22,44
 Škvarková rostlinná pomazánka Lunter,327,5.2,10,30,
 Smetana ke šlehání 31% tuku K-Jarmark,294,2.1,2.9,31,
 Excellence intense orange dark chocolate Lindt,532,6.9,51,32,0
@@ -9735,14 +9460,12 @@ Authentic greek yogurt high protein natural Koliós,53.3,8.3,4.8,0,
 Spaghetti San Fabio,352,13.1,67.9,1.6,
 Salted caramel Carte d'Or,197,3,29,7.3,0.5
 Perfect chocolate protein Syntrax Matrix,388,74.2,9.7,4.8,3.2
-Eidam uzený 30% plátky Pilos,263,27,0.5,17,
 Velikonoční zajíček čokoládový zlatý Franz Hauswirth,542,7.1,57.2,31.2,
 ser carski Pilos,341,26,1.3,26,
 Reis waffeln mit sesam gesalzen dmBio,385,8.8,76,3.7,3.6
 Active křehké plátky žitné Bonavita,323,8.4,62,1.4,13
 Smoothie apricot carrot apple banana Deva,58,0.6,12,0.2,1.7
 Protein tortilla chips paprika Sportness,410,33,37,11,15
-Jogurt jahoda Pilos,93.6,3.3,13.8,2.7,0.2
 mražená zelenina čínská směs Agro,26.3,1.3,3.8,0.75,2.5
 Erdnusscreme crunchy Billa,616,25,15,50,
 Protein bar 23% strawberry flavour with yoghurt coating (jahoda v jogurtové polevě) Nutrend,427,22.6,44,17,3.3
@@ -9816,7 +9539,6 @@ Vánoční skořicové big bueno krém Big Boy,557,13,43,36,5.3
 bageta kuřecí FRENCL,314,15,41,10,
 Espresso macchiato chilled coffee drink Milbona,56.6,3,8.2,1.2,
 Smíšek jahodový Ballino,215,1,27.9,10.6,
-Maxivita Magnézium a B6,664,0,0,0,0
 Active protein coffee caffé latte Rajo,72.8,10,6.9,0.2,1.2
 Hovězí s příchutí slaniny prémiové sušené maso Jim Jerky,318,42,8.2,13,
 Acidofilní mléko Srdce domova,61.1,3.3,3.9,3.6,
@@ -9865,7 +9587,6 @@ Pierot prémiový smetanový jogurt hruška Olma,134,2.5,13,8,
 "Cool+ mind 0,0% marhuľa a broskyňa Staropramen",16.5,0.5,4,0,
 Perníkář Perník Velikonoční nadílka s náplní ovocnou a polevou čokoládovou,385,6.3,63.3,10.8,2
 Zárubova jihočeská Majonéza z Budějc,765,1.8,0.2,85,
-Eidam plátky 45% Zlatý sýr,328,24,0.1,26,
 Sójová tyčinka s náplní s příchutí vanilka Enjoy,429,10,55,20,3.3
 sójové mléko,40.5,2.8,3.1,1.9,1.3
 Sandwich šunka a vejce Tesco,223,9.2,21,11,2.9
@@ -9873,7 +9594,6 @@ Voscarini Prosecco DOC,65,,,,
 Beef Jerky Sweet & Hot Jack Link's,286,39,24,3.4,0
 Mais waffeln gesalzen dmBio,388,7,85,1.4,1.7
 Strong Cheese & Jalapeno Lays,535,6.3,53,32,4.3
-Jogurt smetanový 10% tuku Karlova Koruna,114,3,3.3,10,0
 Bavorská grilovací klobása Ponnath,308,14.8,0.9,27.7,
 Pletýnka bez lepku Albertovo pekařství,231,1,50,2.3,
 VROUBKY s příchutí sýr s jarní cibulkou Bohemia,530,6.3,51,32,5.3
@@ -9881,7 +9601,6 @@ sýr Koliba 30% tuku,257,27.8,3,14.9,
 Bio tapiokový sirup Nature's Promise,313,0,77,0,
 buchta s tvarohem a ovocem,154,7.3,20.3,3.3,5.4
 Chléb tmavý krájený žitno-pšeničný Pekárna Tanvald,229,7.1,44.5,1,5.4
-Mysli na zdraví borůvky a maliny křupavé Emco,435,8.3,63,13,6.2
 Cranberry with blueberry St. Dalfour,207,0,50,0,1.9
 vaječná tlačenka,230,6.2,2.2,22,
 chléb toastový tmavý Albert,250,8.8,46.2,3.1,
@@ -9899,11 +9618,9 @@ Mango kousky sušené mrazem Emco,256,5,67,1.5,8
 trdelník,376,13.2,65.8,6.8,
 Riso višeň Müller,108,3,18.7,2.2,
 100% Whey Protein Professional Kiwi Banana Scitec Nutrition,387,75,7.8,5.8,
-Svačinka Hamé,165,8.1,1.3,14.3,
 Caesar salát Bageterie Boulevard,143,7.5,7,9.5,
 Molke Rieger vanilka,400,16,46,15,8
 Ovocný sirup extra hustý jablko Hello,361,0,89,0,
-Hermelín provensálské bylinky Král Sýrů,323,18,0.6,28,0
 Pudding proteinowy smak czekoladowy Go Active,81.7,10,6.4,1.5,0.9
 Smetanový jogurt bezlaktózový čokoláda-višeň Boni,140,2.6,13.9,8.3,
 Ličenský chléb řemeslný,228,8.9,46.4,1.2,5
@@ -9931,12 +9648,10 @@ koprová polévka,63.5,1,6,4,
 Psyllium powder BrainMax,193,1.5,2.2,0.24,88.2
 Šlehačka Kapucín,201,0.44,8.8,18.3,
 Nut bar peanuts & pistachios in dark chocolate Clever,557,16,38,37,
-Rybí salát s jogurtem Rybex,186,5.2,8.8,15,
 Premium hořčík magnesium Maxi Víta,0,0,0,0,0
 Ratatouille,44.4,1.1,7.3,1.2,1.6
 Seitan speciál Nature's Promise,160,18,7,6.6,0
 Scitec 100% whey protein professional ice coffee flavored,381,72,8.7,5.6,
-Gnocchi italian style Chef Select,166,4.3,35,0.4,1.2
 AW Silvestrovské pusinky Pravé olomoucké tvarůžky,127,28,2.6,0.4,
 Křehké plátky grahamové Michelské Pekárny,355,11,69,1.6,7
 Skittles Crazy Sours,402,0,87.9,4,
@@ -9948,7 +9663,6 @@ Tvaroh ochutený jablko - škorica Rajo,135,14,16,1.5,
 Rohlík slunečnicový Tesco,342,11,44,12,5
 Worcester Kucharek,91.9,0.1,19,0.5,
 Rýžové extra tenké jogurtová poleva Bonavita,450,4.9,66,18,1.5
-Maliny celé sušené mrazem Emco,320,5.5,83,0,26
 Whey Protein + kolagen Čokoláda Venira,283,71.1,4.3,5,
 Tuňák ve vlastní šťávě Aveiro,141,24,0,4.9,
 Poličan K-Jarmark,439,23,1,39,
@@ -9961,7 +9675,6 @@ Creatine Monohydrate Survival,0,0,0,0,0
 Sweet nuts peanuts&salted caramel Vilgain,652,22,36,46,7.2
 brown Rice cakes Amaranth and Buckwheat,405,9.3,80,3.9,2.3
 Chips s příchutí Slanina Bohemia,522,6.6,50,32,4.5
-Bio datlový sirup Country Life,400,1.6,98,0.1,0
 Gumoví medvídci Enjoy,331,5.8,74.2,0.5,
 Gnocchi di patate Carlo Crivellin,156,4,33.3,0.3,1.3
 semolinové Penne Rigate Rummo,361,14.5,69.5,1.6,2.9
@@ -9979,14 +9692,12 @@ Spaghetti integrale K-Classic,349,14,61,2.9,10
 Sójový suk se sladidly Celita,401,14,39,19,8.3
 Kukuřičné plátky se sýrem bez lepku Nature's Promise,384,9,75,3.6,6
 Třešeň šťavnaté ovoce pod vrstvou jogurtu krémový Hollandia,83.1,3.2,11,3,
-Poctivá majonéza Vitana,700,1.7,3.5,77,
 Greek apricot Teekanne,0,0,0,0,0
 True Whey protein Chocolate Cherry GymBeam,401,74,10.4,6.4,
 králičí maso pečené,203,30,0.3,9.2,
 extra hořká čokoláda 75 % LIDL,537,8.9,29.2,40,
 Gouda 48% fett Aro,355,23,0.1,29,
 Se šunkou Veselá kráva,165,12.5,5,10.5,
-Tuňáková pomazánka Chef Select,263,12.8,1.9,22.9,0.3
 Cocos & Choco LIDL,481,3.6,59.3,24.7,
 Vejce kuře šunka Crocodille,280,10,24,13.7,
 Kuřecí párky Vodňanské kuře,191,12,4.6,14,
@@ -9994,208 +9705,4 @@ Kuřecí párky Vodňanské kuře,191,12,4.6,14,
 Tradiční pomazánkové máslo s pažitkou K-Classic,315,3,7.2,31,0.5
 Řemeslný jogurt ve skle (borůvka) Lidl,168,3,17.4,9.4,0.5
 Cookie Crisp Nestlé,395,6.9,76.1,5.2,5.9
-Mysli na zdraví med a oříšky křupavé Emco,432,10,61,15,6.4
-,,,,,
-,,,,,
-nazev,kcal,bílkoviny,sacharidy,tuky,vláknina
-banán,94,1.2,22,0.2,2
-voda čistá,0,0,0,0,
-voda kohoutková,0,0,0,0,0
-káva s mlékem bez cukru,12.3,0.5,1,0.7,
-vejce slepičí,151,12.4,0.94,10.9,
-okurka salátová,15.8,0.82,2.3,0.18,0.93
-Řecký jogurt bílý 0% tuku Milko,57.6,10,3.5,0.3,
-brambory vařené bez slupky,84.5,1.7,18.6,0.1,1.4
-"mléko polotučné 1,5% tuku",47.3,3.4,4.9,1.5,
-vejce (vajíčko) na tvrdo,143,13,1.1,10.6,
-Čekankový originál 5% cukru 71% vlákniny 4Slim,155,0,4.7,0,71
-máslo,748,0.7,0.52,82.6,
-káva espresso,4.4,0.2,0,0.4,0
-šunka vepřová dušená nejvyšší jakosti,118,19,0.5,4.5,0
-jablko červené,73.2,0.4,17,0,2
-rajčata cherry,21.5,0.9,3.6,0.2,1.2
-chléb konzumní kmínový,244,8,45,1.1,4
-mrkev,42,1,7.3,0.22,3.5
-"kuřecí prsa syrová (bez kůže, bez kosti)",106,23.1,0,1.5,
-"eidam sýr 30% tuku, plátkový",263,30.3,1.4,15.2,0
-čaj ovocný bez cukru,1.2,0,0.3,0,0
-chia semínka,495,21.2,20,31.4,41
-mandarinka,56.7,0.72,12,0.3,1.7
-rohlík bílý,310,9.8,57.5,3.7,4.5
-med včelí,333,0.27,81.7,0.04,
-rajče keříkové,20,0.9,3.9,0.2,1
-jahody,34.4,0.79,6.2,0.37,1.8
-kapie sladká paprika,27,0.9,4.6,0.2,1.7
-Eidam 30% plátky Pilos,263,27,0.5,17,
-ovesné vločky,400,13.1,68.1,6.9,7.2
-rýže bílá dlouhozrnná vařená,126,2.7,28,0.28,0.4
-jasmínová rýže vařená,113,2.7,25,0.2,0.5
-míchaná vejce (vajíčka),166,12.4,2.2,11.9,
-olej olivový extra panenský,819,0,0,91,0
-ledový salát,16.1,0.7,2,0.14,1.2
-paprika červená,35.1,1,6,0.3,1.7
-kuřecí prsa restovaná,184,28.9,0.6,7.4,0
-borůvky kanadské,57,0.74,12.1,0.33,2.4
-avokádo,159,1.6,6,13.1,5.5
-pomeranč,49.7,0.92,11,0.22,3.1
-rohlík tukový,286,9,55,3,2
-Originál selský zraje v kelímku Hollandia,66.6,3.9,4.4,3.7,
-Kváskový tousťáček žitný Breadway,195,6.6,34,2.5,4.1
-"volské oko (sázené vejce, buličí oko)",194,13.5,1.4,15,
-Tvaroh odtučněný Pilos,67.6,12,4,0.5,
-High protein cheese slices Milbona,215,31,0.1,10,0.5
-Fött csirkemellsonka 92% Pikok,92.2,19.3,0.5,1.3,0
-Cottage cheese light 3% Pilos,80.5,11,2.3,3,0
-kaiserka cereální,262,10,43,5,3
-těstoviny vařené,133,3.5,23.7,2.5,1.2
-bylinkový čaj,0,0,0,0,0
-šunka nejvyšší jakosti 95% masa Pikok,109,18.9,0.1,3.2,
-jablko,62.7,0.37,12.9,0.4,3.1
-cibule,43.4,1.4,8.9,0.25,2.6
-rajčata cherry oválná,21,0.9,3.1,0.2,1.6
-"Klasik originál 2,7% tuku Olma",59.9,4.9,4,2.7,
-káva rozpustná bez cukru a mléka,2,0.1,0.4,0,0
-"Tvaroh polotučný 3,8% Pilos",90.5,10,4,3.8,
-"mléko plnotučné 3,5%",63.7,3.2,4.8,3.5,
-Kuřecí prsní šunka nejvyšší jakosti 93% masa Řezníkův talíř,94.1,16,1.4,2.5,
-FitProtein Gervais,144,7.5,2.5,11.5,
-"Trvanlivé mlieko polotučné 1,5% Pragolaktos",47,3.4,4.9,1.5,
-chléb žitný,241,7.5,48.3,1,6
-Jihočeský cottage natur Madeta,119,11,3,7,
-bramborová kaše,115,2.7,19.5,2.8,1
-Ovesné vločky jemné s vlákninou Emco,353,14,55,5.1,16
-hroznové víno bílé bezsemenné,75.5,0.6,17,0.4,0.9
-káva turecká,1.3,0.1,0.13,0.04,
-kedlubna bílá,28.1,1.9,3.5,0.14,2.7
-Jogurt řeckého typu bílý 2% tuku Pilos,60.4,6,4.5,2,0
-ředkvičky,24.1,1.1,3.9,0.14,1.5
-Eidam plátky 30% Karlova Koruna,263,27,0.4,17,
-Šunka nejvyšší jakosti 95% masa Řezníkův talíř,109,18.9,0.8,3.2,
-"Skyr islandská tradice 0,1% tuku natur Bohušovická mlékárna",61.9,12,3,0.1,
-Wholegrain toast bread Tastino,267,8.8,42,5.5,6.5
-čaj černý bez cukru,0,0,0,0,
-"Jogurt bílý krémový 3,7% Pilos",66.4,3.9,4.4,3.7,
-brambory pečené v troubě,141,1.8,26,3,1.7
-Jihočeský eidam 30% plátky Madeta,264,29,1.2,16,
-čaj zelený bez cukru,0.4,0,0.1,0,
-High protein cottage cheese natural Pilos,92.7,14,2.3,3,0
-ořechy vlašské,718,15.8,18.4,63.4,5.9
-Jihočeský eidam 20% plátky Madeta,235,32,2,11,
-Olomoucké tvarůžky malé A.W.,129,28,2.6,0.5,
-High protein natur skyr Pilos,61.9,12,3,0.1,
-kiwi,70.7,1,13.9,0.63,3
-High protein kuřecí prsní šunka 99% Pikok,105,24,0.4,0.7,0
-High protein pudding chocolate flavour Milbona,82.2,10,6.4,1.6,0.7
-káva rozpustná s mlékem,15.2,0.95,2,0.4,
-rajčata,25.3,0.96,4.1,0.23,1.6
-kuřecí stehno pečené,225,25,3.5,12.3,0.2
-brambory syrové,88.4,2,19,0.2,1.5
-"Tvaroh z Poděbrad polotučný 3,8% tuku Milko",90.5,10,4,3.8,
-Svěží Lučina,240,5.9,3.2,23,0
-Žitný kváskový chléb Breadway,195,6.6,34,2.5,4.1
-voda s citrónem,1.8,0,0.4,0,0.1
-Zero Coca-Cola,0.21,0,0,0,
-černá káva,0,0,0,0,0
-Mozzarella light Pilos,165,19,2,9,
-Tvaroh odtučněný Karlova Koruna,67.6,12,4,0.5,
-"zelenina čerstvá rajčata, okurka, ledový salát",21.1,0.8,3.2,0,2.7
-"Tvaroh z Poděbrad odtučněný 0,5% tuku Milko",67.6,12,4,0.5,
-hruška,58.3,0.44,13.4,0.33,3.3
-Řecký jogurt bílý 0.3% tuku Pilos,57.6,10,3.5,0.3,
-rajče cherry keříčkové,23.6,1,3.9,0.2,1.2
-Žitamoc Odkolek,221,8.8,41,0.9,5.5
-Kuřecí prsní šunka 92% Pikok Pure,91.9,19.3,0.5,1.3,
-Cottage sýr Boni,101,11,3,5,
-Ovesné vločky jemné 100% celozrnné Crownfield,354,12,61,4.6,9.4
-"chléb domácí kváskový, pšenično žitný",176,6,35,0.8,2.5
-houska obyčejná,288,8.4,60.1,1,3
-kuřecí maso pečené,174,27,0,7.4,
-hroznové víno červené,77.6,0.6,17,0.4,2
-jablko Gala,53.7,0.2,11.4,0.4,2
-knedlík houskový,212,6.9,42,1.7,1.4
-Šunka zvonařka 95% masa nejvyšší jakost LE & CO,155,19.1,1.4,8,
-Just whey grass fed whey protein chocolate milkshake GymBeam,382,74.9,6.6,5.6,
-Linie o 30% méně tuku Lučina,187,7.3,4,16,
-borůvky,67.1,0.5,13.9,0.5,2.7
-"High protein milk 0,9% tuku Olma",53,6,5.1,0.9,
-Kečup jemný Hellmann's,109,1.2,24,0.5,
-Řecký jogurt čokoláda 0% tuku Milko,85.5,8.4,12,0.3,
-Žervé klasik Pilos,204,10,5.5,16,
-cukr bílý,401,0,100,0,0
-kuřecí smažený řízek,314,21.9,15,18.3,1.2
-Jihočeský cottage fit -50% tuku Madeta,93.1,11,4.3,3.5,
-bramborová kaše s mlékem a máslem,114,1.9,16.8,4.2,1
-Slovanský krajánek Odkolek,256,9.9,45,3.1,3
-Řecký jogurt bílý 5% tuku Milko,94.6,8.4,4,5,
-Original Gervais,186,6,3,17,
-Jihočeské máslo 82% Madeta,731,0.8,0.8,82,
-Mini tvarůžky klasik Lidl,123,29,0.1,0.5,
-ořechy kešu,583,17.5,26,45.6,2.1
-olej slunečnicový,897,0.1,0.1,100,
-chléb pšenično žitný,217,8,41.5,1.2,4.6
-Toustový chléb celozrnný Karlova Koruna,257,8.1,43,4.4,5.3
-cappuccino,33.4,2.1,3.4,1.3,
-Tvaroh odtučněný K-Classic,67.1,12,4.1,0.2,
-Dušená šunka 95% masa Pikok Pure,108,18.9,0.8,3.2,
-"Jihočeské trvanlivé mléko polotučné 1,5% Madeta",45.9,3.2,4.8,1.5,
-Tvaroh polotučný Karlova Koruna,85,9.8,3.5,3.5,
-High protein natural yogurt Pilos,67.8,11,3.6,0.4,0
-jablko Golden Delicious,66.4,0.6,14,0.17,3.5
-okurka kyselá,30.3,0.4,6.5,0.1,1
-High protein super jogurt bílý Milko,67.6,12,4,0.3,
-rýže Basmati vařená,121,3.8,25.2,0.38,0.4
-Whey! protein chocolate flavour Nutrend,392,74,7.1,6,5
-High protein caramel flavour pudding Milbona,81,10,6.7,1.5,
-Tatarská omáčka Hellmann's,400,0.8,8.2,41,
-Mistrovská dušená šunka shaved 98% masa Řezníkův talíř,111,19.8,0.5,3.2,
-Krůtí prsní šunka 92% masa Pikok Pure,84.8,19.1,0.5,0.6,
-Tomato ketchup Heinz,104,1.2,23.2,0.1,
-Gouda 48% plátky Albert,345,24,0.1,28,
-"Olomoucký tvaroh polotučný 3,5% tuku Olma",85,9.8,3.5,3.5,
-špagety vařené,142,4.8,28.3,0.67,1.8
-Selský jogurt bílý Hollandia,67.3,3.7,4.6,3.8,
-rýže,346,8,78,0.3,1.2
-hranolky,275,3.9,35,12.5,3
-Řecký jogurt 1% tuku Karlova Koruna,63.8,10,3.5,1,
-Tvaroh polotučný Tatra,86.5,10,3.5,3.5,
-skořice mletá,248,3.9,27.5,2.2,53.4
-High protein pudding vanilla flavour Milbona,80.2,10,6.5,1.5,0
-Kuřecí šunka nejvyšší jakosti 93% Česká chuť,94.1,16,1.4,2.5,
-Mozzarella light Galbani,165,19,2,9,
-Tortilla wraps wholemeal 25 cm Snack Day,311,10,53,7.6,6.6
-Amálka šunka nejvyšší jakosti 92% masa Krásno,105,20,0,2.3,
-Tvaroh odtučněný Pilos,64,11,3.4,0.5,0
-Vital&fit vícezrnný chléb s lněnými a slunečnicovými semínky Tastino,257,8.5,40,5.5,5.8
-High protein eidam pro Madeta,243,34,2,11,
-Výběrová šunka 85% masa Řezníkův talíř,97.2,15.6,1.2,3.2,
-brambory vařené ve slupce,91.7,1.5,20.6,0.1,1.4
-Proteinový chlebík Tastino,300,29.4,9.5,14.1,9.2
-"Mléko polotučné 1,5% tuku Tatra",45.4,3.3,4.7,1.5,
-Latte macchiato neslazené,33.9,1.8,2.6,1.8,0.1
-"Jihočeské trvanlivé mléko plnotučné 3,5% Madeta",63.5,3.2,4.8,3.5,
-Tortilla wraps classic Snack Day,313,9.9,52,6.5,2.3
-chléb Šumava,234,7.7,47.7,0.8,3
-Mini tvarůžky s ušlechtilou plísní Lidl,123,29,0.1,0.5,
-Vařená šunka ve vlastní šťávě 98% masa Pikok,112,20,0.5,3.2,
-High protein vepřová šunka 99% Pikok,119,23,0.4,2.7,0
-Just whey grass fed whey protein vanilla ice cream GymBeam,382,74.9,6.6,5.6,
-Můj skyr vanilka 0% tuku Milko,100,10,14,0.3,
-Cheese cottage light Albert,67.3,11,1,2.1,
-Tradiční pomazánkové klasik Pilos,315,3.9,6.1,31,
-mango,75.3,0.6,16.5,0.45,1.7
-Máslo 82% Milkpol,730,0.7,0.7,82,
-Jihočeský tvaroh polotučný Madeta,94.8,10.2,3.6,4.4,
-mandle neloupané,613,20.4,7,53.4,11.9
-káva rozpustná s cukrem a mlékem,41.8,1.1,6,1.5,
-Nutella Ferrero,538,6.3,57.5,30.9,
-Eidam plátky 30% K-Classic,263,27,0.4,17,
-Hermelín originál Král sýrů,322,18,0.5,28,
-Protein tvarohová tyčinka s příchutí skořice v kakaové polevě Pilos,340,19.2,26.3,17.8,1.1
-Handkäse classic 0.5% Harzbube,126,30,0.1,0.5,
-tvaroh polotučný Albert,86.5,10,3.5,3.5,0.1
-kváskový chléb,237,6.3,49.9,0.97,2
-Skyr natur Karlova Koruna,61.9,12,3,0.1,
-Whey! protein vanilla flavour Nutrend,394,74,8,5.5,6.5
-Jihočeský tvaroh odtučněný Madeta,63.5,11,4.2,0.2,
-Harzer cheese with caraway Milkeria,127,30,0.5,0.5,0
 arónie (temnoplodec) čerstvá,47,1.4,9.6,0.5,5.6
