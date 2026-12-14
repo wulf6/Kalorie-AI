@@ -1918,11 +1918,14 @@ async function testApiKey(){
   if(!key || !res_el) return;
   res_el.style.display="block"; res_el.style.background="#f8fafc"; res_el.style.border="1px solid var(--border)"; res_el.style.color="var(--muted)"; res_el.textContent="⏳ Testuji…";
   try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`;
-    const r = await fetch(url, {method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:'test'}]}]})});
-    if(r.status===200||r.status===400){ res_el.style.background="#f0fdf4"; res_el.style.border="1px solid #bbf7d0"; res_el.style.color="#16a34a"; res_el.textContent="✅ Gemini funguje!"; }
-    else { res_el.style.background="#fef2f2"; res_el.style.border="1px solid #fca5a5"; res_el.style.color="#ef4444"; res_el.textContent="❌ Chyba "+r.status; }
-  } catch(e) { res_el.style.background="#fef9ec"; res_el.style.border="1px solid #fde68a"; res_el.style.color="#92400e"; res_el.textContent="⚠️ Nelze se připojit."; }
+    localStorage.removeItem("gemini_model");
+    await callGemini(key,"Odpověz jen: OK");
+    res_el.style.background="#f0fdf4"; res_el.style.border="1px solid #bbf7d0"; res_el.style.color="#16a34a"; res_el.textContent="✅ Gemini funguje (model "+localStorage.getItem("gemini_model")+")";
+  } catch(e) {
+    const m=String(e&&e.message||e);
+    res_el.style.background="#fef2f2"; res_el.style.border="1px solid #fca5a5"; res_el.style.color="#ef4444";
+    res_el.textContent = /Failed to fetch|NetworkError/i.test(m) ? "⚠️ Nelze se připojit." : /API key not valid|API_KEY_INVALID/i.test(m) ? "❌ Neplatný klíč – zkontroluj, že je celý (AIza…)" : "❌ "+m.slice(0,160);
+  }
 }
 function clearApiKey(){ profile={...profile,geminiKey:"",geminiKeyTs:Date.now()}; sv("prof2",profile); setToast("Klíč smazán"); render(); }
 function confirmReset(){ showModal("Uložit dnešní jídla do historie a začít nový den?",()=>{ if(entries.length>0){hist[TODAY()]=entries.filter(e=>!e._del);sv("hist2",hist);} entries=[]; sv("ent_"+TODAY(),entries); render(); scheduleSync(); }); }
@@ -2049,16 +2052,35 @@ function handlePhotoDrop(ev){ const file=ev.dataTransfer.files[0]; if(!file||!fi
 function loadPhoto(file){ _photoMime=file.type||"image/jpeg"; const reader=new FileReader(); reader.onload=e=>{_photoBase64=e.target.result.split(",")[1];document.getElementById("ai-photo-img").src=e.target.result;document.getElementById("ai-photo-preview").style.display="block";document.getElementById("ai-photo-placeholder").style.display="none";document.getElementById("ai-photo-area").style.borderColor="#6366f1";}; reader.readAsDataURL(file); }
 function clearPhoto(){ _photoBase64=null; document.getElementById("ai-photo-preview").style.display="none"; document.getElementById("ai-photo-placeholder").style.display="block"; document.getElementById("ai-photo-area").style.borderColor=""; document.getElementById("ai-photo-inp").value=""; }
 
-const GEMINI_MODELS=["gemini-2.5-flash","gemini-2.5-flash-lite"];
+// Modely s bezplatnou úrovní; starší Google postupně vypíná, proto fallback + automatické hledání
+const GEMINI_MODELS=["gemini-3.6-flash","gemini-3.8-flash","gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-3-flash-preview","gemini-2.5-flash-lite"];
+function gemText(d){ return ((d&&d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).filter(p=>p.text&&!p.thought).map(p=>p.text).join(""); }
+async function discoverGeminiModels(key){
+  try{
+    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":key}});
+    if(!r.ok) return [];
+    const d=await r.json();
+    return (d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent"))
+      .map(m=>m.name.replace(/^models\//,""))
+      .filter(n=>/flash/.test(n) && !/image|tts|live|audio|transcribe|embed|thinking/.test(n))
+      .sort((a,b)=>{const v=x=>parseFloat((x.match(/gemini-(\d+(?:\.\d+)?)/)||[0,0])[1]);return (v(b)-v(a))||(/lite/.test(a)-/lite/.test(b));});
+  }catch(_){return [];}
+}
 async function callGemini(key,prompt,imageBase64=null,imageMime="image/jpeg"){
   const parts=[]; if(imageBase64)parts.push({inline_data:{mime_type:imageMime,data:imageBase64}}); parts.push({text:prompt});
   const body={contents:[{parts}]}; let lastError=null;
-  for(const model of GEMINI_MODELS){
+  const ok=localStorage.getItem("gemini_model");
+  let order=[...new Set([ok,...GEMINI_MODELS].filter(Boolean))];
+  let discovered=false;
+  for(let i=0;i<order.length;i++){
+    const model=order[i];
+    if(i===order.length-1 && !discovered){ discovered=true; const more=(await discoverGeminiModels(key)).filter(m=>!order.includes(m)); order.push(...more); }
     try{
       const proxyUrl=profile.proxyUrl; let resp;
       if(proxyUrl){resp=await fetch(proxyUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key,body,model})});}
       else{const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;resp=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});}
-      const data=await resp.json(); if(resp.status===200)return data;
+      const data=await resp.json().catch(()=>({})); if(resp.status===200){ try{localStorage.setItem("gemini_model",model);}catch(_){} return data; }
+      if(resp.status===404||resp.status===429||resp.status===503){ if(model===ok) localStorage.removeItem("gemini_model"); lastError=new Error((data?.error?.message||"HTTP "+resp.status)); continue; }
       if(resp.status===404||(data?.error?.message||"").includes("not found"))continue;
       if((data?.error?.message||"").includes("quota")||(data?.error?.message||"").includes("limit: 0")||(data?.error?.message||"").includes("RESOURCE_EXHAUSTED"))continue;
       throw new Error(data?.error?.message||"HTTP "+resp.status);
@@ -2075,7 +2097,7 @@ async function handleAI(){
     const g=parseFloat(document.getElementById("ai-g").value)||100;
     const textPrompt=GEMINI_PROMPT+"\n\n"+(txt?"Jídlo: "+txt:"Analyzuj jídlo na fotce")+(g!==100?" (porce "+g+"g)":"");
     const data=await callGemini(key,textPrompt,_photoBase64,_photoMime);
-    const raw=(data.candidates?.[0]?.content?.parts?.[0]?.text||"").replace(/```json|```/g,"").trim();
+    const raw=(gemText(data)).replace(/```json|```/g,"").trim();
     if(!raw)throw new Error("Prázdná odpověď");
     const parsed=JSON.parse(raw);
     if(!parsed.jidlo||typeof parsed.kcal!=="number")throw new Error("Neplatná data");
@@ -2091,12 +2113,9 @@ async function handleAI(){
 async function handleAiPhotoFromScan(base64Data){
   const key=profile.geminiKey; if(!key){document.getElementById("scan-status").innerHTML=`<span style="color:#fca5a5">Kód nerozpoznán</span>`;return;}
   try{
-    const geminiUrl=`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`;
     const base64Content=base64Data.split(',')[1];
-    const body=JSON.stringify({contents:[{parts:[{inline_data:{mime_type:"image/jpeg",data:base64Content}},{text:GEMINI_PROMPT+"\n\nIdentifikuj produkt z obalu a odhadni nutriční hodnoty na 100g."}]}]});
-    const r=await fetch(geminiUrl,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body});
-    const d=await r.json();
-    const raw=(d.candidates?.[0]?.content?.parts?.[0]?.text||"").replace(/```json|```/g,"").trim();
+    const d=await callGemini(key,GEMINI_PROMPT+"\n\nIdentifikuj produkt z obalu a odhadni nutriční hodnoty na 100g.",base64Content);
+    const raw=(gemText(d)).replace(/```json|```/g,"").trim();
     const parsed=JSON.parse(raw);
     if(parsed.jidlo){if(document.getElementById("scanner").style.display!=="none")closeScanner();openAdd();addEntry({...parsed,porce_g:parsed.porce_g||100,source:"ai"});showOk("AI: "+parsed.jidlo);setTimeout(closeAdd,1500);}
     else throw new Error("nerozpoznáno");
