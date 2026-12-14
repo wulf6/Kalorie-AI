@@ -1369,8 +1369,8 @@ function render(){
           <button onclick="saveSyncConfig()" style="width:100%;padding:11px;background:linear-gradient(135deg,#0ea5e9,#0284c7);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:13px;cursor:pointer">💾 Uložit a synchronizovat</button>
           ${syncOk
             ?`<div style="font-size:11px;color:#16a34a;margin-top:8px;padding:8px 10px;background:#f0fdf4;border-radius:8px">
-                ✅ Sync aktivní · <b>${escH(profile.syncUsername)}</b><br>
-                <span style="color:var(--muted)">Stejné jméno zadej na Androidu pro sdílení dat</span>
+                ✅ Sync aktivní · <b>${escH(profile.syncUsername)}</b> · ID účtu <b style="font-family:monospace">${escH((syncToken()||"").slice(-6).toUpperCase())}</b><br>
+                <span style="color:var(--muted)">Na všech zařízeních musí být stejné ID účtu. Jiné ID = jiné heslo → každé zařízení má vlastní data.</span>
               </div>`
             :`<div style="font-size:11px;color:var(--muted);margin-top:6px">Data se ukládají jen lokálně, dokud nezadáš jméno a heslo.</div>`}
           <div id="sync-status-line" style="font-size:11px;color:var(--muted);margin-top:8px;padding:5px 10px;background:var(--surface);border-radius:8px;text-align:center">${localStorage.getItem("last_sync_status")||"Čekám na sync…"}</div>
@@ -2340,6 +2340,14 @@ function getDeviceId(){ let id=localStorage.getItem("device_id");if(!id){id=cryp
 const DEVICE_ID = getDeviceId();
 let syncTimeout = null;
 
+// Spojení seznamů podle id/klíče – novější _t vyhrává (i smazání)
+function mergeById(local, server, idf){
+  const m=new Map((local||[]).map(x=>[idf(x),x]));
+  for(const se of (server||[])){ const k=idf(se); if(k==null) continue; const le=m.get(k); if(!le||(se._t||0)>(le._t||0)) m.set(k,se); }
+  return Array.from(m.values());
+}
+const SYNC_DAYS = 14;   // kolik posledních dní jídel se synchronizuje oběma směry
+function recentDays(n){ const out=[]; const d=new Date(); for(let i=0;i<n;i++){ const x=new Date(d); x.setDate(d.getDate()-i); out.push(dayStr(x)); } return out; }
 async function doSync(){
   const username = (localStorage.getItem("_sync_username") || profile.syncUsername || "").trim();
   if(!username || !syncToken()){ return; }
@@ -2371,16 +2379,21 @@ async function doSync(){
       }
     }
 
-    const serverToday = (serverData.entries || {})[today] || [];
-    const localMap = new Map(entries.map(e => [String(e.id), e]));
-    for(const se of serverToday){
-      const key = String(se.id);
-      const local = localMap.get(key);
-      if(!local) localMap.set(key, se);
-      else if((se._t||0) > (local._t||0)) localMap.set(key, se);
+    // Jídla: posledních SYNC_DAYS dní (dřív jen dnešek – změny ve včerejšku se nepřenesly)
+    const srvEnt = serverData.entries || {};
+    for(const d of recentDays(SYNC_DAYS)){
+      if(!srvEnt[d] || !srvEnt[d].length) continue;
+      const loc = d === today ? entries : ls("ent_" + d, []);
+      const merged = mergeById(loc, srvEnt[d], e => String(e.id));
+      sv("ent_" + d, merged);
+      if(d === today) entries = merged;
     }
-    entries = Array.from(localMap.values());
-    sv("ent_" + today, entries);
+    autoRollover();   // starší dny ze serveru hned přesuň do historie, kde se zobrazují
+    // Váha: dřív se ze serveru vůbec nepřebírala
+    if(serverData.weight_log && serverData.weight_log.length){
+      const wl = mergeById(ls("weight_log", []), serverData.weight_log, e => e.d);
+      sv("weight_log", wl);
+    }
 
     if(serverData.aktivity && serverData.aktivity.length){
       const localA = ls("act_log", []);
@@ -2413,7 +2426,7 @@ async function doSync(){
       body: JSON.stringify({
         device_id: DEVICE_ID, username,
         profile: {...profile, _profileTs: profile._profileTs || Date.now()},
-        entries: {[today]: entries},
+        entries: Object.fromEntries(recentDays(SYNC_DAYS).map(d => [d, d === today ? entries : ls("ent_" + d, [])]).filter(([,l]) => l && l.length)),
         history: hist,
         receptar: ls("saved_foods", []), ...syncExtras(),
         aktivity: ls("act_log", []),
