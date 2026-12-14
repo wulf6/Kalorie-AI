@@ -514,11 +514,11 @@ function getTypicalGrams(name){
 
 async function loadFoodDB(){
   const splashStatus = document.getElementById("splash-status");
-  const CACHE_KEY = "food_db_cache_v10";
-  const CACHE_TIME_KEY = "food_db_cache_time_v10";
+  const CACHE_KEY = "food_db_cache_v11";
+  const CACHE_TIME_KEY = "food_db_cache_time_v11";
   const GITHUB_RAW = "https://raw.githubusercontent.com/wulf6/Kalorie-AI/main/db.json";
 
-  ["food_db_cache_v8","food_db_cache_v9","food_db_cache_time_v8","food_db_cache_time_v9"]
+  ["food_db_cache_v8","food_db_cache_v9","food_db_cache_v10","food_db_cache_time_v8","food_db_cache_time_v9","food_db_cache_time_v10"]
     .forEach(k=>{ try{localStorage.removeItem(k);}catch(_){} });
 
   try {
@@ -604,7 +604,6 @@ function parseCSVtoDB(text){
     const s=idx.sach>=0?parseFloat(vals[idx.sach])||0:0;
     const t=idx.tuky>=0?parseFloat(vals[idx.tuky])||0:0;
     const vl=idx.vlak>=0?parseFloat(vals[idx.vlak])||0:0;
-    if(kcal===0&&b===0&&s===0&&t===0&&vl===0) continue;
     const key=nazev.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
     if(key) db[key]=[nazev,kcal,b,s,t,vl];
   }
@@ -652,7 +651,7 @@ function lookupLocal(q){
   const startMatch = Object.entries(FOOD_DB).find(([key]) => key.startsWith(k));
   if(startMatch) return startMatch[1];
   const found = Object.entries(FOOD_DB).find(([key]) => key.includes(k));
-  return found ? found[1] : null;
+  return found ? found[1] : (searchDB(q,1)[0] || null);
 }
 function makeEntry(entry, grams){
   const [name,k100,b100,s100,t100,vl100] = entry;
@@ -1916,7 +1915,7 @@ function renderEditorIngredients(){
 }
 function removeEditorIng(id){ editorIngredients=editorIngredients.filter(i=>String(i.id)!==String(id)); renderEditorIngredients(); }
 let _selectedEditorEntry = null;
-function onEditorIngInput(){ _selectedEditorEntry=null; const inp=document.getElementById("editor-ing-name"); const q=dbKey(inp.value); if(q.length<2){hideGlobalSuggest();return;} const matches=Object.entries(FOOD_DB).filter(([k])=>k.includes(q)).slice(0,8).map(([,e])=>e); showGlobalSuggest(inp,matches,(entry)=>{_selectedEditorEntry=entry; document.getElementById("editor-ing-name").value=entry[0]; document.getElementById("editor-ing-g").value=isLiquid(entry[0])?250:100; hideGlobalSuggest();}); }
+function onEditorIngInput(){ _selectedEditorEntry=null; const inp=document.getElementById("editor-ing-name"); const q=dbKey(inp.value); if(q.length<2){hideGlobalSuggest();return;} const matches=searchDB(inp.value,8); showGlobalSuggest(inp,matches,(entry)=>{_selectedEditorEntry=entry; document.getElementById("editor-ing-name").value=entry[0]; document.getElementById("editor-ing-g").value=isLiquid(entry[0])?250:100; hideGlobalSuggest();}); }
 function onEditorIngKey(ev){ if(ev.key==="Enter"){ev.preventDefault();addEditorIngredient();} if(ev.key==="Escape"){hideGlobalSuggest();} }
 function addEditorIngredient(){ const name=document.getElementById("editor-ing-name").value.trim(); if(!name)return; const g=parseFloat(document.getElementById("editor-ing-g").value)||100; const entry=_selectedEditorEntry||lookupLocal(name)||[name,0,0,0,0,0]; _selectedEditorEntry=null; const r=g/100; editorIngredients.push({id:Date.now()+Math.random(),j:entry[0]||name,g,k:entry[1]*r,b:entry[2]*r,s:entry[3]*r,t:entry[4]*r,vl:(entry[5]||0)*r,isWater:isLiquid(name)}); document.getElementById("editor-ing-name").value=""; document.getElementById("editor-ing-g").value=100; renderEditorIngredients(); }
 function saveFoodEditorAndAdd(){ const name=document.getElementById("food-editor-name").value.trim(); if(!name){alert("Zadej název.");return;} if(!editorIngredients.length){alert("Přidej složku.");return;} const tot=editorIngredients.reduce((a,i)=>({k:a.k+i.k,b:a.b+i.b,s:a.s+i.s,t:a.t+i.t,vl:a.vl+(i.vl||0),g:a.g+i.g}),{k:0,b:0,s:0,t:0,vl:0,g:0}); const food={jidlo:name,porce_g:Math.round(tot.g),kcal:tot.k,b:tot.b,s:tot.s,t:tot.t,vl:tot.vl,isWater:false,source:"moje",slozky:[...editorIngredients]}; const saved=ls("saved_foods",[]); const existing=saved.findIndex(s=>s.jidlo===name); if(existing>=0){saved[existing]=food;}else{saved.push(food);} sv("saved_foods",saved); addEntry({...food,slot:activeSlot}); editorEditIdx=null; editorIngredients=[]; closeAdd(); setToast("✓ "+name+" uloženo a přidáno"); }
@@ -1973,7 +1972,7 @@ async function forceUpload(){
 }
 
 let _aiMatches=[];
-function onAiInput(){ const inp=document.getElementById("ai-input"); const q=dbKey(inp.value); if(q.length<2){hideGlobalSuggest();return;} const matches=Object.entries(FOOD_DB).filter(([k])=>k.includes(q)).slice(0,8).map(([,e])=>e); showGlobalSuggest(inp,matches,(entry)=>{inp.value=entry[0];hideGlobalSuggest();const gInp=document.getElementById("ai-g");if(gInp)gInp.value=getTypicalGrams(entry[0]);}); }
+function onAiInput(){ const inp=document.getElementById("ai-input"); const q=dbKey(inp.value); if(q.length<2){hideGlobalSuggest();return;} const matches=searchDB(inp.value,8); showGlobalSuggest(inp,matches,(entry)=>{inp.value=entry[0];hideGlobalSuggest();const gInp=document.getElementById("ai-g");if(gInp)gInp.value=getTypicalGrams(entry[0]);}); }
 
 let _photoBase64=null, _photoMime="image/jpeg";
 function handlePhotoSelect(inp){ const file=inp.files[0]; if(!file)return; loadPhoto(file); }
@@ -2079,7 +2078,26 @@ async function searchOpenFoodFacts(query){
 }
 
 function dbKey(s){ if(!s)return""; return s.toLowerCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,""); }
-function searchDB(q,limit=10){ if(!q||q.length<1)return[]; const needle=dbKey(q);if(!needle)return[]; const starts=[],contains=[]; for(const[key,val]of Object.entries(FOOD_DB)){if(key.startsWith(needle))starts.push(val);else if(key.includes(needle))contains.push(val);if(starts.length+contains.length>=limit*2)break;} return[...starts,...contains].slice(0,limit); }
+function searchDB(q,limit=10){
+  if(!q) return [];
+  const needle=dbKey(q); if(!needle) return [];
+  const words=normKey(q).split(/\s+/).filter(w=>w.length>1);
+  const stems=words.map(w=> w.length>5 ? w.slice(0,-2) : w.length>3 ? w.slice(0,-1) : w);
+  const out=[];
+  for(const [key,val] of Object.entries(FOOD_DB)){
+    let sc=0;
+    if(key===needle) sc=1000;
+    else if(key.startsWith(needle)) sc=600;
+    else if(key.includes(needle)) sc=300;
+    else if(stems.length && stems.every(st=>key.includes(st))) sc = 150 + (key.startsWith(stems[0])?100:0);
+    else continue;
+    sc -= val[0].length*0.8;                         // kratší = obecnější potravina
+    if(words.length && normKey(val[0]).split(' ')[0]===words[0]) sc+=150; // celé první slovo sedí (tvaroh × tvarohový)
+    if(/^[a-záčďéěíňóřšťúůýž]/.test(val[0])) sc+=40;   // generické názvy (malým písmenem) před značkami
+    out.push([sc,val]);
+  }
+  return out.sort((a,b)=>b[0]-a[0]).slice(0,limit).map(x=>x[1]);
+}
 
 let _sugCallback=null;
 function showGlobalSuggest(inputEl,items,onSelect){
