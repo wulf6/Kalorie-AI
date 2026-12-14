@@ -524,11 +524,11 @@ function getTypicalGrams(name){
 
 async function loadFoodDB(){
   const splashStatus = document.getElementById("splash-status");
-  const CACHE_KEY = "food_db_cache_v13";
-  const CACHE_TIME_KEY = "food_db_cache_time_v13";
+  const CACHE_KEY = "food_db_cache_v14";
+  const CACHE_TIME_KEY = "food_db_cache_time_v14";
   const GITHUB_RAW = "https://raw.githubusercontent.com/wulf6/Kalorie-AI/main/db.json";
 
-  ["food_db_cache_v8","food_db_cache_v9","food_db_cache_v10","food_db_cache_v11","food_db_cache_v12","food_db_cache_time_v8","food_db_cache_time_v9","food_db_cache_time_v10","food_db_cache_time_v11","food_db_cache_time_v12"]
+  ["food_db_cache_v8","food_db_cache_v9","food_db_cache_v10","food_db_cache_v11","food_db_cache_v12","food_db_cache_v13","food_db_cache_time_v8","food_db_cache_time_v9","food_db_cache_time_v10","food_db_cache_time_v11","food_db_cache_time_v12","food_db_cache_time_v13"]
     .forEach(k=>{ try{localStorage.removeItem(k);}catch(_){} });
 
   try {
@@ -596,7 +596,7 @@ const MICRO = [
   {k:"d",col:"vitd_ug",n:"Vitamín D",u:"µg",ref:5},
   {k:"e",col:"vite_mg",n:"Vitamín E",u:"mg",ref:12},
   {k:"b12",col:"vitb12_ug",n:"Vitamín B12",u:"µg",ref:2.5},
-  {k:"fol",col:"folat_ug",n:"Kyselina listová",u:"µg",ref:200},
+  {k:"fol",col:"folat_ug",n:"Folát",u:"µg",ref:200},
 ];
 function sumMicro(list){ const o={}; let any=false; list.forEach(m=>{ if(!m) return; any=true; for(const k in m) o[k]=(o[k]||0)+m[k]; }); return any?o:undefined; }
 function scaleMicro(m, grams){ if(!m) return undefined; const r=(parseFloat(grams)||100)/100, o={}; for(const k in m) o[k]=m[k]*r; return o; }
@@ -1882,7 +1882,7 @@ function microHTML(){
     return `<div class="micro-row"><span class="micro-n">${m.n}</span><span class="micro-bar"><span style="width:${Math.min(pct,100)}%;background:${pct>=100?"#22c55e":"var(--accent)"}"></span></span><span class="micro-v">${fmt(v,m.u)}</span><span class="micro-p">${v==null?"":pct+" %"}</span></div>`;}).join("");
   return `<div class="macro-row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${lim}</div>
     <div class="micro-list">${rows}</div>
-    <div style="font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.5">Údaje má ${M.withData} z ${M.food} dnešních položek (USDA, Open Food Facts, AI). % = podíl z referenční hodnoty příjmu pro dospělé (EU). Součty jsou proto spíš orientační.</div>`;
+    <div style="font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.5">Údaje má ${M.withData} z ${M.food} dnešních položek. Zdroj: USDA, u českých jídel odhad z receptury, Open Food Facts, AI. % = podíl z referenční hodnoty příjmu pro dospělé (EU). Součty jsou orientační.</div>`;
 }
 let ringMode = "remaining";
 function toggleRing(){ ringMode = ringMode==="remaining"?"eaten":"remaining"; render(); }
