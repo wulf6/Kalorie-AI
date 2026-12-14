@@ -65,17 +65,20 @@ input[type=number]::-webkit-inner-spin-button{opacity:1}
 .skin-slate.dark{--bg:#020617;--card:#0f172a;--surface:#1e293b;--border:#334155;--text:#f8fafc;--muted:#94a3b8;--track:#334155}
 
 /* Kobalt – tmavý, kobaltově modrý */
-.skin-kobalt,.skin-kobalt.dark{--bg:#121212;--card:#1e1e1e;--surface:#262626;--border:rgba(255,255,255,.08);--text:#f8fafc;--muted:#9ca3af;--track:rgba(255,255,255,.08);--accent:#3b82f6;--accent2:#2563eb}
+.skin-kobalt{--bg:#f3f5f9;--card:#ffffff;--surface:#eef2f8;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--track:#e2e8f0;--accent:#2563eb;--accent2:#1d4ed8}
+.skin-kobalt.dark{--bg:#121212;--card:#1e1e1e;--surface:#262626;--border:rgba(255,255,255,.08);--text:#f8fafc;--muted:#9ca3af;--track:rgba(255,255,255,.08);--accent:#3b82f6;--accent2:#2563eb}
 .skin-kobalt .card{border-radius:22px}
 .skin-kobalt .week-strip .day{background:var(--card);border:1px solid var(--border);border-radius:14px}
 .skin-kobalt .week-strip .day.today{background:linear-gradient(180deg,#3b82f6,#2563eb);border-color:rgba(147,197,253,.45);box-shadow:0 6px 18px rgba(37,99,235,.35)}
 .skin-kobalt .nav-plus{border-radius:16px;border:none;width:50px;height:50px;margin-top:-20px;background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 10px 24px rgba(37,99,235,.35)}
 .skin-kobalt .nav-plus.open{transform:rotate(45deg)}
-.skin-kobalt .bottom-nav{background:rgba(18,18,18,.96);backdrop-filter:blur(14px)}
-.skin-kobalt .nav-item.active{color:#60a5fa}
-.skin-kobalt .plus-btn{border-radius:10px;width:30px;height:30px;font-size:18px;background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.35)}
+.skin-kobalt.dark .bottom-nav{background:rgba(18,18,18,.96);backdrop-filter:blur(14px)}
+.skin-kobalt .nav-item.active{color:var(--accent)}
+.skin-kobalt.dark .nav-item.active{color:#60a5fa}
+.skin-kobalt .plus-btn{border-radius:10px;width:30px;height:30px;font-size:18px;background:rgba(59,130,246,.12);color:var(--accent);border:1px solid rgba(59,130,246,.35)}
+.skin-kobalt.dark .plus-btn{background:rgba(59,130,246,.16);color:#93c5fd}
 .skin-kobalt .btn-pri{background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 8px 20px rgba(37,99,235,.35)}
-.skin-kobalt .plus-sheet{background:#17191f}
+.skin-kobalt.dark .plus-sheet{background:#17191f}
 .skin-kobalt .meal-card{border-radius:20px}
 
 @media all and (display-mode: standalone){
@@ -2568,7 +2571,8 @@ function applySkin(skin){
   skins.forEach(s => document.body.classList.remove('skin-'+s));
   if(skin && skin !== 'indigo') document.body.classList.add('skin-'+skin);
   // midnight je vždy tmavý
-  if((skin === 'midnight' || skin === 'kobalt') && !dark){ dark=true; document.body.classList.add('dark'); sv('dark2',true); }
+  if(skin === 'kobalt' && localStorage.getItem('dark2')===null && !dark){ dark=true; document.body.classList.add('dark'); sv('dark2',true); }
+  if(skin === 'midnight' && !dark){ dark=true; document.body.classList.add('dark'); sv('dark2',true); }
 }
 function setSkin(skin){
   profile = {...profile, skin, _profileTs:Date.now()};
