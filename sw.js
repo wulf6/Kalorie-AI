@@ -1,4 +1,4 @@
-const CACHE = "kalorie-v22";
+const CACHE = "kalorie-v23";
 const ASSETS = [
   "./index.html",
   "./manifest.json",
