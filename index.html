@@ -707,7 +707,7 @@ function makeEntry(entry, grams){
 
 const dayStr = (d=new Date()) => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const TODAY = () => dayStr();
-const APP_VERSION = "2026-12-15";
+const APP_VERSION = "2026-12-15b";
 const ls = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch{ return d; } };
 const sv = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} };
 // Bezpečnost: texty z cizích zdrojů (Open Food Facts, Gemini, server) nikdy nevkládat do HTML neošetřené
@@ -1384,7 +1384,8 @@ function render(){
             </div>
             <button onclick="pushProfile()" style="width:100%;padding:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;color:#fff;font-weight:600;font-size:13px;cursor:pointer">⬆️ Nahrát MŮJ profil na server</button>
             <button onclick="forceDownload()" style="width:100%;padding:9px;background:#ef4444;border:none;border-radius:10px;color:#fff;font-weight:600;font-size:13px;cursor:pointer">📥 Stáhnout profil ze serveru (přepíše lokální)</button>
-          </div>`:""}
+          </div>`:`<div style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center">Po přeinstalaci: zadej výše stejné jméno a heslo, ulož a pak stáhni data.</div>
+            <button onclick="forceDownload()" style="width:100%;margin-top:6px;padding:9px;background:#ef4444;border:none;border-radius:10px;color:#fff;font-weight:600;font-size:13px;cursor:pointer">📥 Stáhnout profil ze serveru</button>`}
         </div>
         <div style="background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(139,92,246,.08));border:1px solid #a5b4fc;border-radius:12px;padding:16px">
           <div style="font-weight:700;font-size:13px;margin-bottom:4px">📋 Denní report</div>
@@ -1402,23 +1403,6 @@ function render(){
           <div style="display:flex;gap:8px">
             <button onclick="saveProxyUrl()" style="flex:1;padding:11px;background:linear-gradient(135deg,#0f766e,#0d9488);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:13px;cursor:pointer">💾 Uložit proxy</button>
             ${profile.proxyUrl?`<button onclick="clearProxy()" style="padding:11px 14px;background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;color:#ef4444;font-weight:600;font-size:13px;cursor:pointer">× Smazat</button>`:""}
-          </div>
-        </div>
-
-        <div style="padding:14px;background:var(--surface);border-radius:12px;border:1px solid var(--border)">
-          <div style="font-weight:700;font-size:13px;margin-bottom:10px">🎨 Skin / Barevné téma</div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
-            ${(()=>{
-              const SKINS=[['kobalt','Kobalt','#3b82f6','#2563eb'],['indigo','Indigo','#6366f1','#8b5cf6'],['forest','Forest','#16a34a','#15803d'],['sunset','Sunset','#f97316','#ef4444'],['ocean','Ocean','#0ea5e9','#0284c7'],['midnight','Midnight','#e94560','#a855f7'],['rose','Rose','#f43f5e','#e11d48'],['amber','Amber','#f59e0b','#d97706'],['teal','Teal','#14b8a6','#0d9488'],['slate','Slate','#475569','#334155']];
-              return SKINS.map(([id,name,c1,c2])=>{
-                const active=(profile.skin||'kobalt')===id;
-                const border=active?c1:'var(--border)';
-                const shadow=active?'0 0 0 3px '+c1:'none';
-                const fw=active?700:500;
-                const fc=active?c1:'var(--muted)';
-                return '<button onclick="setSkin(\''+id+'\')" style="padding:10px 6px;border:2px solid '+border+';border-radius:12px;background:var(--surface);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:all .2s"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,'+c1+','+c2+');box-shadow:'+shadow+'"></div><span style="font-size:11px;font-weight:'+fw+';color:'+fc+'">'+name+'</span></button>';
-              }).join('');
-            })()}
           </div>
         </div>
 
@@ -2502,7 +2486,7 @@ async function pushProfile(){
 
 async function forceDownload(){
   const username = (localStorage.getItem("_sync_username")||"").trim();
-  if(!username || !syncToken()){ setToast("⚠️ Nastav jméno a heslo pro sync"); return; }
+  if(!username || !syncToken()){ setToast("⚠️ Nejdřív nahoře zadej jméno a heslo a dej Uložit"); alert("Nejdřív zadej uživatelské jméno a heslo pro sync (stejné jako na druhém zařízení) a klepni na „Uložit a synchronizovat“. Pak stáhni data."); return; }
   setToast("⏳ Stahuji ze serveru…");
   setSyncStatus("⏳ Stahuji profil…");
   try {
@@ -2914,7 +2898,7 @@ const _savedUsername = localStorage.getItem("_sync_username");
 if(_savedUsername) profile.syncUsername = _savedUsername;
 if(!profile._profileTs){ profile._profileTs = 1; sv("prof2", profile); }
 if(profile.fontSize) applyFontSize(profile.fontSize);
-applySkin(profile.skin || 'kobalt');
+applySkin('kobalt');
 setTimeout(()=>{const s=document.getElementById("splash");if(s&&s.style.display!=="none"){s.style.opacity=0;setTimeout(()=>s.style.display="none",400);render();}},5000);
 
 // ← OPRAVA: autoRollover se volá před načtením DB a renderem
