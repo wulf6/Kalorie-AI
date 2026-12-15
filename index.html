@@ -416,6 +416,7 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
         <input class="inp" type="number" id="ai-g" value="100" min="1" style="width:80px"/>
       </div>
       <button class="btn-pri" id="ai-btn" onclick="handleAI()">🤖 Analyzovat přes Gemini</button>
+      <div id="ai-result" style="display:none;flex-direction:column;gap:8px;margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)"></div>
     </div>
 
     <div id="panel-manual">
@@ -441,6 +442,7 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
         <div><label style="font-size:10px;font-weight:700;color:#8b5cf6;display:block;margin-bottom:4px">VLÁKN.</label><input class="inp" type="number" id="m-vl" placeholder="0g"/></div>
       </div>
       <button class="btn-pri" onclick="handleManual()">✅ Přidat</button>
+      <button onclick="handleManual(true)" style="width:100%;margin-top:8px;padding:11px;background:var(--surface);border:1px solid var(--accent);border-radius:12px;color:var(--accent);font-weight:700;font-size:14px;cursor:pointer">💾 Přidat a uložit do databáze</button>
     </div>
 
     <div id="panel-ean" style="display:none;flex-direction:column;gap:10px">
@@ -707,7 +709,7 @@ function makeEntry(entry, grams){
 
 const dayStr = (d=new Date()) => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const TODAY = () => dayStr();
-const APP_VERSION = "2026-12-15c";
+const APP_VERSION = "2026-12-15d";
 const ls = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch{ return d; } };
 const sv = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} };
 // Bezpečnost: texty z cizích zdrojů (Open Food Facts, Gemini, server) nikdy nevkládat do HTML neošetřené
@@ -2145,13 +2147,46 @@ async function handleAI(){
     if(!raw)throw new Error("Prázdná odpověď");
     const parsed=JSON.parse(raw);
     if(!parsed.jidlo||typeof parsed.kcal!=="number")throw new Error("Neplatná data");
-    const aiM={}; ["cukry","sul","nas"].forEach(k=>{ if(typeof parsed[k]==="number") aiM[k]=parsed[k]; delete parsed[k]; });
-    addEntry({...parsed,porce_g:parsed.porce_g||g,m:Object.keys(aiM).length?aiM:undefined,source:"ai"});
-    document.getElementById("ai-input").value=""; document.getElementById("ai-g").value="100"; clearPhoto(); hideGlobalSuggest();
-    showOk(parsed.jidlo+" přidáno ("+Math.round(parsed.kcal)+" kcal)");
-    setTimeout(closeAdd,1200);
+    const aiM={}; ["cukry","sul","nas"].forEach(k=>{ if(typeof parsed[k]==="number") aiM[k]=parsed[k]; });
+    _aiRes={jidlo:cleanName(parsed.jidlo),porce_g:parsed.porce_g||g,kcal:parsed.kcal,b:parsed.b,s:parsed.s,t:parsed.t,vl:parsed.vl,cukry:aiM.cukry,sul:aiM.sul,nas:aiM.nas};
+    renderAiResult();
   }catch(e){showErr("Chyba: "+e.message);}
   btn.disabled=false; btn.innerHTML="🤖 Analyzovat přes Gemini";
+}
+
+// Výsledek AI se nejdřív ukáže k úpravě – pak Přidat, nebo Přidat a uložit do databáze
+let _aiRes=null;
+const AI_FIELDS=[["porce_g","Porce","g"],["kcal","Energie","kcal"],["b","Bílkoviny","g"],["s","Sacharidy","g"],["t","Tuky","g"],["vl","Vláknina","g"],["cukry","Cukry","g"],["nas","Nasycené tuky","g"],["sul","Sůl","g"]];
+function renderAiResult(){
+  const el=document.getElementById("ai-result"); if(!el) return;
+  if(!_aiRes){ el.style.display="none"; el.innerHTML=""; return; }
+  const r=_aiRes;
+  el.style.display="flex";
+  el.innerHTML=`<div style="font-size:12px;color:var(--muted)">Výsledek AI – zkontroluj a případně uprav (hodnoty za celou porci):</div>
+    <input class="inp" id="air-jidlo" value="${escH(r.jidlo)}" oninput="_aiRes.jidlo=this.value"/>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">${AI_FIELDS.map(([k,l,u])=>`<label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:2px">${l} (${u})
+      <input class="inp" type="number" inputmode="decimal" step="any" value="${r[k]==null?"":Math.round(r[k]*10)/10}" ${k==="porce_g"?`onchange="aiScalePorce(this.value)"`:`oninput="_aiRes['${k}']=this.value===''?null:parseFloat(this.value)"`} style="padding:8px;font-size:14px"/></label>`).join("")}</div>
+    <button class="btn-pri" onclick="aiResultAdd(false)">✅ Přidat do jídelníčku</button>
+    <button onclick="aiResultAdd(true)" style="padding:11px;background:var(--surface);border:1px solid var(--accent);border-radius:12px;color:var(--accent);font-weight:700;font-size:14px;cursor:pointer">💾 Přidat a uložit do databáze</button>
+    <button onclick="_aiRes=null;renderAiResult()" style="padding:8px;background:transparent;border:none;color:var(--muted);font-size:13px;cursor:pointer">Zrušit</button>`;
+}
+// Změna porce přepočítá ostatní hodnoty poměrem
+function aiScalePorce(v){
+  const g=parseFloat(v); const old=parseFloat(_aiRes.porce_g)||100; if(!g||g<=0) return;
+  const f=g/old; AI_FIELDS.forEach(([k])=>{ if(k!=="porce_g"&&typeof _aiRes[k]==="number") _aiRes[k]=_aiRes[k]*f; });
+  _aiRes.porce_g=g; renderAiResult();
+}
+function aiResultAdd(saveDb){
+  const r=_aiRes; if(!r) return;
+  const name=cleanName(r.jidlo); if(!name){ showErr("Zadej název."); return; }
+  const m={}; ["cukry","sul","nas"].forEach(k=>{ if(typeof r[k]==="number"&&isFinite(r[k])) m[k]=r[k]; });
+  const data={jidlo:name,porce_g:r.porce_g||100,kcal:r.kcal||0,b:r.b||0,s:r.s||0,t:r.t||0,vl:r.vl||0,m:Object.keys(m).length?m:undefined,source:"ai"};
+  addEntry(data);
+  let msg=name+" přidáno ("+Math.round(data.kcal)+" kcal)";
+  if(saveDb && saveOwnFood(data,"AI")) msg+=" · uloženo do databáze";
+  _aiRes=null; renderAiResult();
+  document.getElementById("ai-input").value=""; document.getElementById("ai-g").value="100"; clearPhoto(); hideGlobalSuggest();
+  showOk(msg); setTimeout(closeAdd,1200);
 }
 
 async function handleAiPhotoFromScan(base64Data){
@@ -2278,7 +2313,7 @@ function selectManualSug(entry){ _currentManualEntry=entry; const inp=document.g
 function fillManualFromEntry(entry,g){ const r=(parseFloat(g)||100)/100; const liquid=isLiquid(entry[0]); const glabel=document.getElementById("m-g-label"); if(glabel)glabel.textContent=liquid?"MNOŽSTVÍ (ml)":"MNOŽSTVÍ (g)"; const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;}; set("m-kcal",Math.round(entry[1]*r));set("m-b",(entry[2]*r).toFixed(1));set("m-s",(entry[3]*r).toFixed(1));set("m-t",(entry[4]*r).toFixed(1));set("m-vl",((entry[5]||0)*r).toFixed(1)); const info=document.getElementById("m-autofill-info"); if(info){info.textContent="✓ Načteno z databáze";info.style.display="block";} }
 function onManualGrams(){ if(!_currentManualEntry)return; const g=parseFloat(document.getElementById("m-g")?.value)||100; fillManualFromEntry(_currentManualEntry,g); }
 function onManualKey(ev){ if(ev.key==="Escape"){hideGlobalSuggest();return;} if(ev.key==="Enter"){ev.preventDefault();hideGlobalSuggest();handleManual();} }
-function handleManual(){ const name=document.getElementById("m-name").value.trim();if(!name){showErr("Zadej název.");return;}   const liquid=isLiquid(name); const g=parseFloat(document.getElementById("m-g").value)||(liquid?250:100); const kcal=parseFloat(document.getElementById("m-kcal").value)||0; if(!liquid&&!kcal){showErr("Zadej kalorie.");return;} const mSrc=(_currentManualEntry&&_currentManualEntry[0]===name)?_currentManualEntry[7]:microOfName(name); addEntry({jidlo:name,porce_g:g,kcal,m:scaleMicro(mSrc,g),b:parseFloat(document.getElementById("m-b").value)||0,s:parseFloat(document.getElementById("m-s").value)||0,t:parseFloat(document.getElementById("m-t").value)||0,vl:parseFloat(document.getElementById("m-vl").value)||0,isWater:liquid,source:"manual"});
+function handleManual(saveDb){ const name=document.getElementById("m-name").value.trim();if(!name){showErr("Zadej název.");return;}   const liquid=isLiquid(name); const g=parseFloat(document.getElementById("m-g").value)||(liquid?250:100); const kcal=parseFloat(document.getElementById("m-kcal").value)||0; if(!liquid&&!kcal){showErr("Zadej kalorie.");return;} const mSrc=(_currentManualEntry&&_currentManualEntry[0]===name)?_currentManualEntry[7]:microOfName(name); addEntry({jidlo:name,porce_g:g,kcal,m:scaleMicro(mSrc,g),b:parseFloat(document.getElementById("m-b").value)||0,s:parseFloat(document.getElementById("m-s").value)||0,t:parseFloat(document.getElementById("m-t").value)||0,vl:parseFloat(document.getElementById("m-vl").value)||0,isWater:liquid,source:"manual"}); if(saveDb){ const e=entries[entries.length-1]; if(e&&saveOwnFood(e,"ručně")) setToast("💾 "+e.jidlo+" uloženo do databáze"); }
   ["m-name","m-kcal","m-b","m-s","m-t","m-vl"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
   document.getElementById("m-g").value="100";
   document.getElementById("m-autofill-info").style.display="none";
@@ -2660,6 +2695,22 @@ function mergeUserFoods(sd){
   applyUserFoods();
 }
 
+// Uloží jídlo do vlastní databáze: hledá se pak jako běžná potravina (hodnoty na 100 g),
+// je v „Moje jídla“ pro rychlé přidání a synchronizuje se mezi zařízeními.
+function saveOwnFood(o, zdroj){
+  const name=cleanName(o.jidlo); const g=parseFloat(o.porce_g)||100; if(!name) return false;
+  const f=100/g, r1=v=>Math.round((parseFloat(v)||0)*f*10)/10;
+  const m100={}; Object.entries(o.m||{}).forEach(([k,v])=>{ if(typeof v==="number") m100[k]=Math.round(v*f*1000)/1000; });
+  const id="x-"+dbKey(name), db=eanDB();
+  db[id]={ean:id,jidlo:name,porce_g:g,kcal:Math.round((parseFloat(o.kcal)||0)*f),b:r1(o.b),s:r1(o.s),t:r1(o.t),vl:r1(o.vl),m:m100,zdroj:zdroj||"vlastní",_t:Date.now()};
+  sv("ean_db",db);
+  const saved=ls("saved_foods",[]).filter(x=>x.jidlo!==name);
+  saved.push({jidlo:name,porce_g:g,kcal:Math.round(parseFloat(o.kcal)||0),b:+o.b||0,s:+o.s||0,t:+o.t||0,vl:+o.vl||0,m:o.m,_t:Date.now()});
+  sv("saved_foods",saved);
+  applyUserFoods(); markDirty(); scheduleSync();
+  return true;
+}
+
 let _ean=null;
 async function fetchOff(code){
   try{
@@ -2692,6 +2743,7 @@ function editProduct(code){
   const mine=eanDB()[code]; if(!mine) return;
   _ean={code,mine,off:null,label:null,offStatus:"…",name:mine.jidlo,porce:mine.porce_g||"",vals:null,dbIdx:0};
   openEanEdit();
+  if(String(code).startsWith("x-")){ _ean.offStatus="–"; return; }
   fetchOff(code).then(({status,off})=>{ if(!_ean||_ean.code!==code) return; _ean.off=off; _ean.offStatus=status; if(addMode==="eanedit") renderEanEdit(); });
 }
 function useProduct(p,fromSaved){
@@ -2700,7 +2752,7 @@ function useProduct(p,fromSaved){
   const g=p.porce_g||100; const gi=document.getElementById("m-g"); if(gi) gi.value=g;
   fillManualFromEntry(e,g); _currentManualEntry=e;
   const info=document.getElementById("m-autofill-info");
-  if(info){ info.innerHTML=`${fromSaved?"✓ Tvůj uložený výrobek":"✓ Výrobek uložen"} · EAN ${escH(p.ean)} <button onclick="editProduct('${escH(p.ean)}')" style="margin-left:6px;padding:3px 8px;border-radius:6px;border:1px solid #16a34a;background:transparent;color:#16a34a;font-size:11px;font-weight:700;cursor:pointer">✏️ Upravit / porovnat</button>`; info.style.display="block"; }
+  if(info){ info.innerHTML=`${fromSaved?"✓ Z tvé databáze":"✓ Uloženo"}${String(p.ean).startsWith("x-")?"":" · EAN "+escH(p.ean)} <button onclick="editProduct('${escH(p.ean)}')" style="margin-left:6px;padding:3px 8px;border-radius:6px;border:1px solid #16a34a;background:transparent;color:#16a34a;font-size:11px;font-weight:700;cursor:pointer">✏️ Upravit / porovnat</button>`; info.style.display="block"; }
 }
 
 function dbCands(){
@@ -2860,10 +2912,10 @@ function renderEanList(){
   const prods=Object.values(eanDB()).filter(p=>p&&!p._del).sort((a,b)=>(b._t||0)-(a._t||0));
   const ups=Object.values(dbUpravy()).filter(u=>u&&!u._del);
   if(!prods.length&&!ups.length){ el.innerHTML=""; return; }
-  el.innerHTML=(prods.length?`<div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.05em;margin:6px 0">MOJE VÝROBKY (${prods.length})</div>`+
+  el.innerHTML=(prods.length?`<div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.05em;margin:6px 0">MOJE POTRAVINY A VÝROBKY (${prods.length})</div>`+
     prods.map(p=>`<div style="display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:6px">
       <div style="flex:1;min-width:0" onclick="useProduct(eanDB()['${escH(p.ean)}'],true)"><div style="font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escH(p.jidlo)}</div>
-      <div style="font-size:11px;color:var(--muted)">${Math.round(p.kcal)} kcal/100 g · ${escH(p.zdroj||"")} · ${escH(p.ean)}</div></div>
+      <div style="font-size:11px;color:var(--muted)">${Math.round(p.kcal)} kcal/100 g · ${escH(p.zdroj||"")}${String(p.ean).startsWith("x-")?"":" · "+escH(p.ean)}</div></div>
       <button onclick="editProduct('${escH(p.ean)}')" style="background:transparent;border:1px solid var(--border);border-radius:8px;padding:6px 8px;cursor:pointer;color:var(--text)">✏️</button></div>`).join(""):"")+
     (ups.length?`<div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.05em;margin:10px 0 6px">OPRAVY DATABÁZE (${ups.length})</div>`+
     ups.map(u=>`<div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:4px 2px"><span style="flex:1">${escH(u.e[0])}: ${Math.round(u.orig?u.orig[1]:0)} → <b>${Math.round(u.e[1])}</b> kcal</span>
