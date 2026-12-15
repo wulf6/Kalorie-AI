@@ -707,7 +707,7 @@ function makeEntry(entry, grams){
 
 const dayStr = (d=new Date()) => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const TODAY = () => dayStr();
-const APP_VERSION = "2026-12-15b";
+const APP_VERSION = "2026-12-15c";
 const ls = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch{ return d; } };
 const sv = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} };
 // Bezpečnost: texty z cizích zdrojů (Open Food Facts, Gemini, server) nikdy nevkládat do HTML neošetřené
@@ -2334,10 +2334,20 @@ function mergeById(local, server, idf){
 }
 const SYNC_DAYS = 14;   // kolik posledních dní jídel se synchronizuje oběma směry
 function recentDays(n){ const out=[]; const d=new Date(); for(let i=0;i<n;i++){ const x=new Date(d); x.setDate(d.getDate()-i); out.push(dayStr(x)); } return out; }
-async function doSync(){
+let _syncBusy = false, _lastSyncAt = 0;
+async function doSync(opts){
+  const auto = !!(opts && opts.auto);
   const username = (localStorage.getItem("_sync_username") || profile.syncUsername || "").trim();
   if(!username || !syncToken()){ return; }
-  setToast("🔄 Synchronizuji data…");
+  // Nikdy dvě synchronizace najednou; automatické nejvýš jednou za 25 s
+  if(_syncBusy){ if(opts && opts.change) _dirty = true; return; }   // změna se pošle při dalším cyklu
+  if(auto && !opts.change && Date.now() - _lastSyncAt < 25000) return;
+  _syncBusy = true; _lastSyncAt = Date.now();
+  try { await _doSyncInner(auto); } finally { _syncBusy = false; }
+}
+async function _doSyncInner(auto){
+  const username = (localStorage.getItem("_sync_username") || profile.syncUsername || "").trim();
+  if(!auto) setToast("🔄 Synchronizuji data…");
   const today = TODAY();
   try {
     const getR = await fetch(BACKEND_URL + "/data", {headers: syncHeaders()});
@@ -2917,7 +2927,7 @@ function checkDayChange(){
 }
 setInterval(checkDayChange, 60000);
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) checkDayChange(); });
-loadFoodDB().then(()=>{ applyUserFoods(); render(); setTimeout(()=>checkGeminiModels(false).catch(()=>{}),15000); return doSync(); }).catch(err=>{console.error(err);render();});
+loadFoodDB().then(()=>{ applyUserFoods(); render(); setTimeout(()=>checkGeminiModels(false).catch(()=>{}),15000); return doSync({auto:true}); }).catch(err=>{console.error(err);render();});
 if(profile.notifEnabled) scheduleNotification();
 
 // ── Auto-sync ─────────────────────────────────────────────────────────────────
@@ -2939,20 +2949,20 @@ function markDirty(){ _dirty = true; }
 function scheduleSync(){
   clearTimeout(syncTimeout);
   markDirty();
-  syncTimeout = setTimeout(doSync, 2000);
+  syncTimeout = setTimeout(()=>doSync({auto:true, change:true}), 2000);
 }
 
 setInterval(()=>{
   const username = (localStorage.getItem("_sync_username")||"").trim();
   if(!username) return;
   const hash = _stateHash();
-  if(_dirty || hash !== _lastSyncHash){ _dirty = false; _lastSyncHash = hash; doSync(); }
+  if(_dirty || hash !== _lastSyncHash){ _dirty = false; _lastSyncHash = hash; doSync({auto:true}); }
 }, 30000);
 
 setInterval(()=>{
   const username = (localStorage.getItem("_sync_username")||"").trim();
   if(!username) return;
-  doSync();
+  doSync({auto:true});
 }, 5 * 60 * 1000);
 
 if('serviceWorker' in navigator){
