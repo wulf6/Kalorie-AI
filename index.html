@@ -714,7 +714,7 @@ function makeEntry(entry, grams){
 
 const dayStr = (d=new Date()) => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const TODAY = () => dayStr();
-const APP_VERSION = "2026-12-15g";
+const APP_VERSION = "2026-12-15h";
 const ls = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch{ return d; } };
 const sv = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} };
 // Bezpečnost: texty z cizích zdrojů (Open Food Facts, Gemini, server) nikdy nevkládat do HTML neošetřené
@@ -2131,13 +2131,20 @@ async function callGemini(key,prompt,imageBase64=null,imageMime="image/jpeg",opt
     try{
       const proxyUrl=profile.proxyUrl; let resp;
       if(proxyUrl){ try{ resp=await fetch(proxyUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key,body,model})}); if(!resp.ok) resp=null; }catch(_){ resp=null; } }
-      if(!resp){const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;resp=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});}
+      if(!resp){
+        const url=`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+        // Výpadek sítě (Failed to fetch) zkus ještě jednou, než se přejde na další model
+        for(let att=0;att<2;att++){
+          try{ resp=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)}); break; }
+          catch(ne){ if(att===1){ const err=new Error("NET: "+ne.message); err.net=true; throw err; } await new Promise(r=>setTimeout(r,1500)); }
+        }
+      }
       const data=await resp.json().catch(()=>({})); if(resp.status===200){ try{localStorage.setItem("gemini_model",model);}catch(_){} return data; }
       if(resp.status===404||resp.status===429||resp.status===503){ if(model===ok) localStorage.removeItem("gemini_model"); if(model===pin&&resp.status===404) localStorage.removeItem("gemini_model_manual"); lastError=new Error((data?.error?.message||"HTTP "+resp.status)); continue; }
       if(resp.status===404||(data?.error?.message||"").includes("not found"))continue;
       if((data?.error?.message||"").includes("quota")||(data?.error?.message||"").includes("limit: 0")||(data?.error?.message||"").includes("RESOURCE_EXHAUSTED"))continue;
       throw new Error(data?.error?.message||"HTTP "+resp.status);
-    }catch(e){lastError=e;if(e.message.includes("model_not_found")||e.message.includes("404"))continue;throw e;}
+    }catch(e){lastError=e;if(e.net||e.message.includes("model_not_found")||e.message.includes("404"))continue;throw e;}
   }
   throw lastError||new Error("Žádný Gemini model není dostupný");
 }
@@ -2171,7 +2178,12 @@ async function handleAI(){
       zdroj: srcWeb ? {title:cleanName(srcWeb.title||""), uri:/^https?:\/\//.test(srcWeb.uri||"")?srcWeb.uri:""} : (/^https?:\/\//.test(srcTxt)?{title:"",uri:srcTxt}:null),
       odhad: !srcWeb && !/^https?:/.test(srcTxt) };
     renderAiResult();
-  }catch(e){showErr("Chyba: "+e.message);}
+  }catch(e){
+    const m=String(e&&e.message||e);
+    showErr(/NET:|Failed to fetch|NetworkError|Load failed/i.test(m)
+      ? "Nepodařilo se spojit s Gemini (síť). Zkontroluj internet, případně vypni štít Brave pro tuto stránku a zkus to znovu."
+      : "Chyba: "+m);
+  }
   btn.disabled=false; btn.innerHTML="🤖 Analyzovat přes Gemini";
 }
 
