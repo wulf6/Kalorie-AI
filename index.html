@@ -665,7 +665,7 @@ const GEMINI_PROMPT = `Odpověz POUZE tímto JSON formátem bez jakéhokoli dal�
 {"jidlo":"Název česky","porce_g":100,"kcal":100,"b":10,"s":10,"t":5,"vl":2,"cukry":3,"sul":0.5,"nas":1.5}
 Hodnoty jsou za celou porci porce_g. Když je na fotce nebo v textu výživová tabulka, opiš z ní hodnoty (na 100 g) a přepočti je na porci – nic neodhaduj. Jinak doplň reálné hodnoty pro zadané jídlo. Vždy vrať validní JSON.`;
 // Pro textový dotaz: dohledat skutečné údaje výrobku na webu (obal, e-shop obchodu nebo výrobce)
-const GEMINI_SEARCH_PROMPT = `Vyhledej na webu skutečné výživové údaje zadaného jídla nebo výrobku. Pokud jde o konkrétní výrobek, značku nebo zboží z obchodu (Tesco, Albert, Lidl, Kaufland, Billa, Rohlík…), použij přesně hodnoty z výživové tabulky na stránce obchodu nebo výrobce – na 100 g – a přepočti je na porci. Jen když nic nenajdeš, hodnoty odhadni.
+const GEMINI_SEARCH_PROMPT = `Vyhledej na webu skutečné výživové údaje zadaného jídla nebo výrobku. Pokud jde o konkrétní výrobek, značku nebo zboží z obchodu (Tesco, Albert, Lidl, Kaufland, Billa, Rohlík…), použij přesně hodnoty z výživové tabulky na stránce obchodu nebo výrobce – na 100 g – a přepočti je na porci. Každé číslo opiš přesně tak, jak je v tabulce (tuky, nasycené, sacharidy, cukry, vláknina, bílkoviny, sůl) – nic nezaokrouhluj, neopravuj ani nekombinuj z různých zdrojů. Jen když nic nenajdeš, hodnoty odhadni.
 Odpověz POUZE tímto JSON bez dalšího textu a bez markdown:
 {"jidlo":"Název česky","porce_g":100,"kcal":100,"b":10,"s":10,"t":5,"vl":2,"cukry":3,"sul":0.5,"nas":1.5,"zdroj":"odkaz na stránku s údaji, nebo odhad"}
 Hodnoty jsou za celou porci porce_g.`;
@@ -714,7 +714,7 @@ function makeEntry(entry, grams){
 
 const dayStr = (d=new Date()) => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const TODAY = () => dayStr();
-const APP_VERSION = "2026-12-15f";
+const APP_VERSION = "2026-12-15g";
 const ls = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch{ return d; } };
 const sv = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} };
 // Bezpečnost: texty z cizích zdrojů (Open Food Facts, Gemini, server) nikdy nevkládat do HTML neošetřené
@@ -2188,17 +2188,25 @@ function renderAiResult(){
   el.innerHTML=`<div style="font-size:12px;color:var(--muted)">Výsledek AI – zkontroluj a případně uprav (hodnoty za celou porci):</div>${src}
     <input class="inp" id="air-jidlo" value="${escH(r.jidlo)}" oninput="_aiRes.jidlo=this.value"/>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">${AI_FIELDS.map(([k,l,u])=>`<label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:2px">${l} (${u})
-      <input class="inp" type="number" inputmode="decimal" step="any" value="${r[k]==null?"":Math.round(r[k]*10)/10}" ${k==="porce_g"?`onchange="aiScalePorce(this.value)"`:`oninput="_aiRes['${k}']=this.value===''?null:parseFloat(this.value)"`} style="padding:8px;font-size:14px"/></label>`).join("")}</div>
+      <input class="inp" type="number" inputmode="decimal" step="any" value="${r[k]==null?"":Math.round(r[k]*10)/10}" ${k==="porce_g"?`onchange="aiScalePorce(this.value)"`:`oninput="_aiRes['${k}']=this.value===''?null:parseFloat(this.value);aiEnergyCheck()"`} style="padding:8px;font-size:14px"/></label>`).join("")}</div>
+    <div id="air-echeck" style="font-size:12px;color:#f59e0b"></div>
     ${src}
     <button class="btn-pri" onclick="aiResultAdd(false)">✅ Přidat do jídelníčku</button>
     <button onclick="aiResultAdd(true)" style="padding:11px;background:var(--surface);border:1px solid var(--accent);border-radius:12px;color:var(--accent);font-weight:700;font-size:14px;cursor:pointer">💾 Přidat a uložit do databáze</button>
     <button onclick="_aiRes=null;renderAiResult()" style="padding:8px;background:transparent;border:none;color:var(--muted);font-size:13px;cursor:pointer">Zrušit</button>`;
+  aiEnergyCheck();
 }
 // Změna porce přepočítá ostatní hodnoty poměrem
 function aiScalePorce(v){
   const g=parseFloat(v); const old=parseFloat(_aiRes.porce_g)||100; if(!g||g<=0) return;
   const f=g/old; AI_FIELDS.forEach(([k])=>{ if(k!=="porce_g"&&typeof _aiRes[k]==="number") _aiRes[k]=_aiRes[k]*f; });
   _aiRes.porce_g=g; renderAiResult();
+}
+function aiEnergyCheck(){
+  const el=document.getElementById("air-echeck"); const r=_aiRes; if(!el||!r) return;
+  if([r.kcal,r.b,r.s,r.t].some(v=>typeof v!=="number")){ el.textContent=""; return; }
+  const calc=4*r.b+4*r.s+9*r.t+2*(r.vl||0); const dev=Math.abs(calc-r.kcal)/Math.max(r.kcal,1);
+  el.textContent = dev>0.12 ? `⚠️ Z maker vychází ${Math.round(calc)} kcal, uvedeno ${Math.round(r.kcal)} kcal – některá hodnota nesedí, porovnej s obalem.` : "";
 }
 function aiResultAdd(saveDb){
   const r=_aiRes; if(!r) return;
