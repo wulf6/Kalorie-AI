@@ -530,11 +530,11 @@ function getTypicalGrams(name){
 
 async function loadFoodDB(){
   const splashStatus = document.getElementById("splash-status");
-  const CACHE_KEY = "food_db_cache_v14";
+  const CACHE_KEY = "food_db_cache_v15";
   const CACHE_TIME_KEY = "food_db_cache_time_v14";
   const GITHUB_RAW = "https://raw.githubusercontent.com/wulf6/Kalorie-AI/main/db.json";
 
-  ["food_db_cache_v8","food_db_cache_v9","food_db_cache_v10","food_db_cache_v11","food_db_cache_v12","food_db_cache_v13","food_db_cache_time_v8","food_db_cache_time_v9","food_db_cache_time_v10","food_db_cache_time_v11","food_db_cache_time_v12","food_db_cache_time_v13"]
+  ["food_db_cache_v8","food_db_cache_v9","food_db_cache_v10","food_db_cache_v11","food_db_cache_v12","food_db_cache_v13","food_db_cache_v14","food_db_cache_time_v8","food_db_cache_time_v9","food_db_cache_time_v10","food_db_cache_time_v11","food_db_cache_time_v12","food_db_cache_time_v13"]
     .forEach(k=>{ try{localStorage.removeItem(k);}catch(_){} });
 
   try {
@@ -714,7 +714,7 @@ function makeEntry(entry, grams){
 
 const dayStr = (d=new Date()) => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const TODAY = () => dayStr();
-const APP_VERSION = "2026-12-16a";
+const APP_VERSION = "2026-12-16c";
 const ls = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch{ return d; } };
 const sv = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} };
 // Bezpečnost: texty z cizích zdrojů (Open Food Facts, Gemini, server) nikdy nevkládat do HTML neošetřené
@@ -2127,7 +2127,7 @@ async function callGemini(key,prompt,imageBase64=null,imageMime="image/jpeg",opt
   if(opts.url) body.tools=[...(body.tools||[]),{url_context:{}}];     // přečtení konkrétní stránky (odkaz z e-shopu)
   const perReq = (opts.search||opts.url) ? 45000 : 30000, budget = Date.now() + (opts.budgetMs||60000), t0 = Date.now();
   const ok=localStorage.getItem("gemini_model"), pin=localStorage.getItem("gemini_model_manual");
-  let order=[...new Set([pin,ok,...GEMINI_MODELS].filter(Boolean))];
+  let order=[...new Set([pin,...(opts.prefer||[]),ok,...GEMINI_MODELS].filter(Boolean))];
   let discovered=false, tried=0, notFound=0;
   for(let i=0;i<order.length;i++){
     if(tried>=3 || Date.now()>budget) break;
@@ -2147,7 +2147,7 @@ async function callGemini(key,prompt,imageBase64=null,imageMime="image/jpeg",opt
         }
       }
       const data=await resp.json().catch(()=>({}));
-      if(resp.status===200){ try{localStorage.setItem("gemini_model",model);}catch(_){} _gemLast={model,ms:Date.now()-t0}; return data; }
+      if(resp.status===200){ if(!opts.noRemember){ try{localStorage.setItem("gemini_model",model);}catch(_){} } _gemLast={model,ms:Date.now()-t0}; try{ data.__model=model; }catch(_){} return data; }
       const msg=(data&&data.error&&data.error.message)||("HTTP "+resp.status);
       if(resp.status===404||/not found/i.test(msg)){
         notFound++; if(model===ok) localStorage.removeItem("gemini_model"); if(model===pin) localStorage.removeItem("gemini_model_manual");
@@ -2164,47 +2164,93 @@ async function callGemini(key,prompt,imageBase64=null,imageMime="image/jpeg",opt
   throw lastError||new Error("Žádný Gemini model není dostupný");
 }
 
+// AI vyhledání jídla – víc dotazů souběžně:
+//  1) hned tvoje databáze (bez čekání), 2) rychlý odhad (Flash-Lite, pár vteřin),
+//  3) hledání skutečných údajů na webu – až doběhne, hodnoty v náhledu nahradí.
+let _aiRun=0;
+function aiNum(v){ const x=parseFloat(String(v==null?"":v).replace(",",".")); return isFinite(x)?x:null; }
+function aiParse(data,g){
+  const raw0=(gemText(data)).replace(/```json|```/g,"").trim();
+  if(!raw0) throw new Error("Prázdná odpověď");
+  const p=JSON.parse(raw0.slice(raw0.indexOf("{"),raw0.lastIndexOf("}")+1));
+  if(!p.jidlo||aiNum(p.kcal)==null) throw new Error("Neplatná data");
+  const gm=data.candidates&&data.candidates[0]&&data.candidates[0].groundingMetadata;
+  const chunks=((gm&&gm.groundingChunks)||[]).map(c=>c.web).filter(Boolean);
+  const srcTxt=String(p.zdroj||"");
+  const web=chunks.find(w=>/itesco|tesco|albert|lidl|kaufland|billa|rohlik|kosik|globus|penny/i.test((w.title||"")+(w.uri||"")))||chunks[0];
+  return {jidlo:cleanName(p.jidlo),porce_g:aiNum(p.porce_g)||g,kcal:aiNum(p.kcal),b:aiNum(p.b),s:aiNum(p.s),t:aiNum(p.t),vl:aiNum(p.vl),
+    cukry:aiNum(p.cukry),sul:aiNum(p.sul),nas:aiNum(p.nas),
+    zdroj: web ? {title:cleanName(web.title||""),uri:/^https?:\/\//.test(web.uri||"")?web.uri:""} : (/^https?:\/\//.test(srcTxt)?{title:"",uri:srcTxt}:null),
+    model: data.__model||"" };
+}
+function aiFromDb(txt,g){
+  const hit=searchDB(txt,1)[0]; if(!hit) return null;
+  const k=dbKey(hit[0]), q=dbKey(txt); if(!(k.startsWith(q)||q.startsWith(k.split("#")[0])||hit[6]==="moje")) return null;
+  const f=g/100, m=hit[7]||{};
+  return {own:hit[6]==="moje",jidlo:hit[0],porce_g:g,kcal:hit[1]*f,b:hit[2]*f,s:hit[3]*f,t:hit[4]*f,vl:hit[5]*f,cukry:m.cukry!=null?m.cukry*f:null,sul:m.sul!=null?m.sul*f:null,nas:m.nas!=null?m.nas*f:null};
+}
 async function handleAI(){
   const txt=document.getElementById("ai-input").value.trim(); if(!txt&&!_photoBase64){showErr("Zadej popis nebo foto.");return;}
   const key=profile.geminiKey; if(!key){showErr("Chybí Gemini API klíč.");return;}
   const btn=document.getElementById("ai-btn"); btn.disabled=true; clearMsg();
-  const tStart=Date.now(); const tick=()=>{ btn.innerHTML='<span class="spin">⏳</span> Analyzuji… '+Math.round((Date.now()-tStart)/1000)+' s'; }; tick();
+  const run=++_aiRun, tStart=Date.now(), secs=()=>Math.round((Date.now()-tStart)/1000);
+  const tick=()=>{ if(btn.disabled) btn.innerHTML='<span class="spin">⏳</span> Analyzuji… '+secs()+' s'; }; tick();
   const timer=setInterval(tick,1000);
+  const done=()=>{ clearInterval(timer); btn.disabled=false; btn.innerHTML="🤖 Analyzovat přes Gemini"; };
+  const g=parseFloat(document.getElementById("ai-g").value)||100;
+  const netMsg=m=>/NET:|Failed to fetch|NetworkError|Load failed|neodpovědělo včas/i.test(m)
+      ? "Nepodařilo se spojit s Gemini (síť). Zkontroluj internet, případně vypni štít Brave pro tuto stránku a zkus to znovu." : "Chyba: "+m;
+  // ── fotka: jeden dotaz (opisuje tabulku nebo odhadne jídlo na fotce)
+  if(_photoBase64){
+    try{
+      const data=await callGemini(key,GEMINI_PROMPT+"\n\n"+(txt?"Jídlo: "+txt:"Analyzuj jídlo na fotce")+" (porce "+g+" g)",_photoBase64,_photoMime,{budgetMs:45000});
+      if(run!==_aiRun) return;
+      _aiRes={...aiParse(data,g),odhad:true,searched:false,secs:secs()}; renderAiResult();
+    }catch(e){ if(run===_aiRun) showErr(netMsg(String(e&&e.message||e))); }
+    done(); return;
+  }
+  // ── text: databáze hned, pak rychlý odhad a web souběžně
+  const hasUrl=/https?:\/\/\S+/.test(txt);
+  const db=hasUrl?null:aiFromDb(txt,g);
+  _aiRes=null;
+  if(db){ _aiRes={...db,fromDb:true,pending:true,secs:0}; renderAiResult(); }
+  let edited=!!(db&&db.own); window._aiMarkEdited=()=>{ edited=true; };   // vlastní uložená potravina se nepřepisuje, web jen nabídne
+  const fastP = hasUrl ? Promise.reject(new Error("odkaz")) :
+    callGemini(key,GEMINI_PROMPT+"\n\nJídlo: "+txt+" (porce "+g+" g)",null,"image/jpeg",{budgetMs:25000,prefer:["gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-2.5-flash-lite"],noRemember:true});
+  const urlNote = hasUrl ? "\nV zadání je odkaz na stránku výrobku – otevři ho a hodnoty opiš přesně z jeho výživové tabulky (na 100 g), pak přepočti na porci." : "";
+  const webP = callGemini(key,GEMINI_SEARCH_PROMPT+"\n\nJídlo: "+txt+" (porce "+g+" g)"+urlNote,null,"image/jpeg",{search:true,url:hasUrl,budgetMs:50000});
+  let webDone=false, webOk=false, fastErr="";
+  fastP.then(data=>{
+    if(run!==_aiRun||webOk) return;
+    const r=aiParse(data,g);
+    if(_aiRes&&_aiRes.fromDb){ _aiRes={..._aiRes,pending:!webDone}; renderAiResult(); return; }   // databáze má přednost před odhadem
+    if(!edited){ _aiRes={...r,odhad:true,searched:false,pending:!webDone,secs:secs()}; renderAiResult(); }
+    done();
+  }).catch(e=>{ fastErr=String(e&&e.message||e); });
   try{
-    const g=parseFloat(document.getElementById("ai-g").value)||100;
-    const useSearch = !!txt && !_photoBase64;
-    const hasUrl = /https?:\/\/\S+/.test(txt);
-    const textPrompt=(useSearch?GEMINI_SEARCH_PROMPT:GEMINI_PROMPT)+"\n\n"+(txt?"Jídlo: "+txt:"Analyzuj jídlo na fotce")+" (porce "+g+" g)";
-    let data;
-    const urlNote = hasUrl ? "\nV zadání je odkaz na stránku výrobku – otevři ho a hodnoty opiš přesně z jeho výživové tabulky (na 100 g), pak přepočti na porci." : "";
-    let searchErr="";
-    try{ data=await callGemini(key,textPrompt+urlNote,_photoBase64,_photoMime,{search:useSearch,url:hasUrl,budgetMs:50000}); }
-    catch(e){ if(!useSearch) throw e; searchErr=String(e&&e.message||e).slice(0,140); data=await callGemini(key,GEMINI_PROMPT+"\n\nJídlo: "+txt+" (porce "+g+" g)",null,"image/jpeg",{budgetMs:30000}); }
-    const raw0=(gemText(data)).replace(/```json|```/g,"").trim();
-    if(!raw0)throw new Error("Prázdná odpověď");
-    const raw=raw0.slice(raw0.indexOf("{"),raw0.lastIndexOf("}")+1);
-    const parsed=JSON.parse(raw);
-    // zdroj: odkaz z vyhledávání Google, nebo co uvedl model
-    const gm=data.candidates&&data.candidates[0]&&data.candidates[0].groundingMetadata;
-    const chunks=((gm&&gm.groundingChunks)||[]).map(c=>c.web).filter(Boolean);
-    const srcTxt=String(parsed.zdroj||"");
-    const srcWeb=chunks.find(w=>/itesco|tesco|albert|lidl|kaufland|billa|rohlik|kosik|globus|penny/i.test((w.title||"")+(w.uri||"")))||chunks[0];
-    if(!parsed.jidlo||!isFinite(parseFloat(parsed.kcal)))throw new Error("Neplatná data");
-    const aiM={}; ["cukry","sul","nas"].forEach(k=>{ if(typeof parsed[k]==="number") aiM[k]=parsed[k]; });
-    const num=v=>{ const x=parseFloat(String(v).replace(",",".")); return isFinite(x)?x:null; };
-    _aiRes={jidlo:cleanName(parsed.jidlo),porce_g:num(parsed.porce_g)||g,kcal:num(parsed.kcal),b:num(parsed.b),s:num(parsed.s),t:num(parsed.t),vl:num(parsed.vl),cukry:num(parsed.cukry),sul:num(parsed.sul),nas:num(parsed.nas),
-      zdroj: srcWeb ? {title:cleanName(srcWeb.title||""), uri:/^https?:\/\//.test(srcWeb.uri||"")?srcWeb.uri:""} : (/^https?:\/\//.test(srcTxt)?{title:"",uri:srcTxt}:null),
-      odhad: !srcWeb && !/^https?:/.test(srcTxt), searchErr, searched: useSearch && !searchErr, secs: Math.round((Date.now()-tStart)/1000), model: _gemLast.model };
+    const data=await webP; webDone=true;
+    if(run!==_aiRun) return;
+    const r=aiParse(data,g);
+    if(r.zdroj&&r.zdroj.uri){
+      webOk=true;
+      if(edited&&_aiRes){ _aiRes={..._aiRes,pending:false,webAlt:{...r,secs:secs()}}; }   // nepřepisuj ruční úpravy – nabídni tlačítko
+      else _aiRes={...r,odhad:false,searched:true,pending:false,secs:secs()};
+    } else if(!_aiRes){ _aiRes={...r,odhad:true,searched:true,pending:false,secs:secs()}; }
+    else _aiRes={..._aiRes,pending:false,searched:true};
     renderAiResult();
   }catch(e){
-    const m=String(e&&e.message||e);
-    showErr(/NET:|Failed to fetch|NetworkError|Load failed/i.test(m)
-      ? "Nepodařilo se spojit s Gemini (síť). Zkontroluj internet, případně vypni štít Brave pro tuto stránku a zkus to znovu."
-      : "Chyba: "+m);
+    webDone=true; if(run!==_aiRun) return;
+    const m=String(e&&e.message||e).slice(0,140);
+    if(_aiRes){ _aiRes={..._aiRes,pending:false,searchErr:m}; renderAiResult(); }
+    else{
+      try{ await fastP; await new Promise(r=>setTimeout(r,50)); }catch(_){}
+      if(_aiRes){ _aiRes={..._aiRes,pending:false,searchErr:m}; renderAiResult(); }
+      else showErr(netMsg(fastErr||m));
+    }
   }
-  clearInterval(timer);
-  btn.disabled=false; btn.innerHTML="🤖 Analyzovat přes Gemini";
+  done();
 }
+function aiUseWeb(){ if(_aiRes&&_aiRes.webAlt){ _aiRes={..._aiRes.webAlt,odhad:false,searched:true,pending:false}; renderAiResult(); } }
 
 // Výsledek AI se nejdřív ukáže k úpravě – pak Přidat, nebo Přidat a uložit do databáze
 let _aiRes=null;
@@ -2214,25 +2260,27 @@ function renderAiResult(){
   if(!_aiRes){ el.style.display="none"; el.innerHTML=""; return; }
   const r=_aiRes;
   el.style.display="flex";
-  const src = r.zdroj&&r.zdroj.uri ? `<div style="font-size:12px;color:#16a34a">✓ Údaje dohledané na webu: <a href="${escH(r.zdroj.uri)}" target="_blank" rel="noopener" style="color:inherit">${escH(r.zdroj.title||"zdroj")}</a></div>`
+  const pend = r.pending ? `<div style="font-size:12px;color:#6366f1">⏳ Hledám přesné údaje na webu… (můžeš přidat hned, nebo počkat)</div>` : "";
+  const alt = r.webAlt ? `<button onclick="aiUseWeb()" style="padding:9px;background:rgba(22,163,74,.12);border:1px solid #16a34a;border-radius:10px;color:#16a34a;font-weight:700;font-size:13px;cursor:pointer">✓ Na webu nalezeno ${Math.round(r.webAlt.kcal)} kcal (${escH(r.webAlt.zdroj&&r.webAlt.zdroj.title||"web")}) – použít</button>` : "";
+  const src = r.fromDb ? `<div style="font-size:12px;color:#16a34a">✓ Z tvé databáze potravin</div>` : r.zdroj&&r.zdroj.uri ? `<div style="font-size:12px;color:#16a34a">✓ Údaje dohledané na webu: <a href="${escH(r.zdroj.uri)}" target="_blank" rel="noopener" style="color:inherit">${escH(r.zdroj.title||"zdroj")}</a></div>`
             : `<div style="font-size:12px;color:#f59e0b">⚠️ Odhad AI – ${r.searchErr?`vyhledávání na webu nebylo dostupné (${escH(r.searchErr)})`:(r.searched?"na webu nenašel údaje výrobku":"bez vyhledávání")}. U balených výrobků zkontroluj s obalem nebo vlož odkaz na výrobek z e-shopu.</div>`;
   el.innerHTML=`<div style="font-size:12px;color:var(--muted)">Výsledek AI – zkontroluj a případně uprav (hodnoty za celou porci):</div>
-    <input class="inp" id="air-jidlo" value="${escH(r.jidlo)}" oninput="_aiRes.jidlo=this.value"/>
+    <input class="inp" id="air-jidlo" value="${escH(r.jidlo)}" oninput="_aiRes.jidlo=this.value;window._aiMarkEdited&&_aiMarkEdited()"/>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">${AI_FIELDS.map(([k,l,u])=>`<label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:2px">${l} (${u})
-      <input class="inp" type="number" inputmode="decimal" step="any" value="${r[k]==null?"":Math.round(r[k]*10)/10}" ${k==="porce_g"?`onchange="aiScalePorce(this.value)"`:`oninput="_aiRes['${k}']=this.value===''?null:parseFloat(this.value);aiEnergyCheck()"`} style="padding:8px;font-size:14px"/></label>`).join("")}</div>
+      <input class="inp" type="number" inputmode="decimal" step="any" value="${r[k]==null?"":Math.round(r[k]*10)/10}" ${k==="porce_g"?`onchange="aiScalePorce(this.value)"`:`oninput="_aiRes['${k}']=this.value===''?null:parseFloat(this.value);aiEnergyCheck();window._aiMarkEdited&&_aiMarkEdited()"`} style="padding:8px;font-size:14px"/></label>`).join("")}</div>
     <div id="air-echeck" style="font-size:12px;color:#f59e0b"></div>
     <div style="font-size:11px;color:var(--muted)">${r.model?escH(r.model)+" · ":""}${r.secs!=null?r.secs+" s":""}</div>
-    ${src}
+    ${src}${pend}${alt}
     <button class="btn-pri" onclick="aiResultAdd(false)">✅ Přidat do jídelníčku</button>
     <button onclick="aiResultAdd(true)" style="padding:11px;background:var(--surface);border:1px solid var(--accent);border-radius:12px;color:var(--accent);font-weight:700;font-size:14px;cursor:pointer">💾 Přidat a uložit do databáze</button>
-    <button onclick="_aiRes=null;renderAiResult()" style="padding:8px;background:transparent;border:none;color:var(--muted);font-size:13px;cursor:pointer">Zrušit</button>`;
+    <button onclick="_aiRun++;_aiRes=null;renderAiResult()" style="padding:8px;background:transparent;border:none;color:var(--muted);font-size:13px;cursor:pointer">Zrušit</button>`;
   aiEnergyCheck();
 }
 // Změna porce přepočítá ostatní hodnoty poměrem
 function aiScalePorce(v){
   const g=parseFloat(v); const old=parseFloat(_aiRes.porce_g)||100; if(!g||g<=0) return;
   const f=g/old; AI_FIELDS.forEach(([k])=>{ if(k!=="porce_g"&&typeof _aiRes[k]==="number") _aiRes[k]=_aiRes[k]*f; });
-  _aiRes.porce_g=g; renderAiResult();
+  _aiRes.porce_g=g; window._aiMarkEdited&&_aiMarkEdited(); renderAiResult();
 }
 function aiEnergyCheck(){
   const el=document.getElementById("air-echeck"); const r=_aiRes; if(!el||!r) return;
@@ -2241,7 +2289,7 @@ function aiEnergyCheck(){
   el.textContent = dev>0.12 ? `⚠️ Z maker vychází ${Math.round(calc)} kcal, uvedeno ${Math.round(r.kcal)} kcal – některá hodnota nesedí, porovnej s obalem.` : "";
 }
 function aiResultAdd(saveDb){
-  const r=_aiRes; if(!r) return;
+  const r=_aiRes; if(!r) return; _aiRun++;
   const name=cleanName(r.jidlo); if(!name){ showErr("Zadej název."); return; }
   const m={}; ["cukry","sul","nas"].forEach(k=>{ if(typeof r[k]==="number"&&isFinite(r[k])) m[k]=r[k]; });
   const data={jidlo:name,porce_g:r.porce_g||100,kcal:r.kcal||0,b:r.b||0,s:r.s||0,t:r.t||0,vl:r.vl||0,m:Object.keys(m).length?m:undefined,source:"ai"};
