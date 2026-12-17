@@ -714,7 +714,7 @@ function makeEntry(entry, grams){
 
 const dayStr = (d=new Date()) => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const TODAY = () => dayStr();
-const APP_VERSION = "2026-12-16d";
+const APP_VERSION = "2026-12-17a";
 const ls = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch{ return d; } };
 const sv = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} };
 // Bezpečnost: texty z cizích zdrojů (Open Food Facts, Gemini, server) nikdy nevkládat do HTML neošetřené
@@ -1390,7 +1390,7 @@ function render(){
               <button onclick="debugProfile()" style="flex:1;padding:9px;background:transparent;border:1px solid #8b5cf6;border-radius:10px;color:#8b5cf6;font-weight:600;font-size:13px;cursor:pointer">🔍 Debug</button>
             </div>
             <button onclick="pushProfile()" style="width:100%;padding:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;color:#fff;font-weight:600;font-size:13px;cursor:pointer">⬆️ Nahrát MŮJ profil na server</button>
-            <button onclick="forceDownload()" style="width:100%;padding:9px;background:#ef4444;border:none;border-radius:10px;color:#fff;font-weight:600;font-size:13px;cursor:pointer">📥 Stáhnout profil ze serveru (přepíše lokální)</button>
+            <button onclick="forceDownload()" style="width:100%;padding:9px;background:#ef4444;border:none;border-radius:10px;color:#fff;font-weight:600;font-size:13px;cursor:pointer">📥 Stáhnout ze serveru (přepíše data v zařízení)</button>
           </div>`:`<div style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center">Po přeinstalaci: zadej výše stejné jméno a heslo, ulož a pak stáhni data.</div>
             <button onclick="forceDownload()" style="width:100%;margin-top:6px;padding:9px;background:#ef4444;border:none;border-radius:10px;color:#fff;font-weight:600;font-size:13px;cursor:pointer">📥 Stáhnout profil ze serveru</button>`}
         </div>
@@ -2523,7 +2523,8 @@ async function _doSyncInner(auto){
 
     if(serverData.profile && Object.keys(serverData.profile).length > 0){
       const serverTs = serverData.profile._profileTs || 0;
-      const localTs = profile._profileTs || 0;
+      const localTs = localStorage.getItem("_sync_fresh") ? 0 : (profile._profileTs || 0);
+      localStorage.removeItem("_sync_fresh");
       const localUsername = localStorage.getItem("_sync_username") || profile.syncUsername || "";
       const serverKeyTs = serverData.profile.geminiKeyTs || 0;
       const localKeyTs = profile.geminiKeyTs || 0;
@@ -2638,10 +2639,23 @@ async function saveSyncConfig(){
     setToast("⚠️ Po změně jména zadej i heslo"); return;
   }
   localStorage.setItem("_sync_username", username);
+  localStorage.setItem("_sync_fresh","1");   // první synchronizace po přihlášení: profil ze serveru vyhrává
   profile = {...profile, syncUsername: username, backendUrl: BACKEND_URL};
   sv("prof2", profile);
-  setToast("✅ Uživatelské jméno uloženo · synchronizuji…");
+  setToast("✅ Uloženo · zjišťuji data na serveru…");
   render();
+  // Po přihlášení nejdřív zjisti, jestli účet na serveru už data má – pak je stáhni,
+  // místo aby se do účtu nahrála (a smíchala) data z tohoto zařízení.
+  try{
+    const r=await fetch(BACKEND_URL+"/data?v="+Date.now(),{headers:syncHeaders(),signal:AbortSignal.timeout(70000)});
+    const d=r.ok?await r.json():{};
+    const has=(d.profile&&Object.keys(d.profile).length)||Object.values(d.entries||{}).some(l=>(l||[]).length)||Object.keys(d.history||{}).length;
+    if(has){
+      if(confirm("Účet „"+username+"“ už má na serveru data.\n\nOK = nahradit jimi data v tomto zařízení (doporučeno)\nZrušit = spojit data z tohoto zařízení s daty na serveru")){
+        await forceDownload({skipConfirm:true}); return;
+      }
+    }
+  }catch(_){}
   doSync();
 }
 
@@ -2661,14 +2675,15 @@ async function pushProfile(){
   } catch(e) { setToast("❌ "+e.message); }
 }
 
-async function forceDownload(){
+async function forceDownload(opts){
+  const skipConfirm = !!(opts&&opts.skipConfirm);
   const username = (localStorage.getItem("_sync_username")||"").trim();
   if(!username || !syncToken()){ setToast("⚠️ Nejdřív nahoře zadej jméno a heslo a dej Uložit"); alert("Nejdřív zadej uživatelské jméno a heslo pro sync (stejné jako na druhém zařízení) a klepni na „Uložit a synchronizovat“. Pak stáhni data."); return; }
   setToast("⏳ Stahuji ze serveru…");
   setSyncStatus("⏳ Stahuji profil…");
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(()=>controller.abort(), 15000);
+    const timeout = setTimeout(()=>controller.abort(), 70000);   // Render se z uspání probouzí až minutu
     const r = await fetch(BACKEND_URL + "/data?v=" + Date.now(), {headers: syncHeaders(), signal: controller.signal});
     clearTimeout(timeout);
     if(!r.ok) throw new Error(r.status===401?"neplatné jméno/heslo (401)":"server odpověděl chybou "+r.status);
@@ -2684,32 +2699,29 @@ async function forceDownload(){
       alert(msg);
       return;
     }
-    mergeUserFoods(serverData);
-    // Jídla: všechny dny ze serveru (server vyhrává při novějším _t, smazané zůstanou smazané)
-    for(const [d, list] of Object.entries(srvEnt)){
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(d) || !Array.isArray(list)) continue;
-      const loc = d === TODAY() ? entries : ls("ent_" + d, []);
-      const m = new Map(loc.map(e => [String(e.id), e]));
-      for(const se of list){ const k = String(se.id), le = m.get(k); if(!le || (se._t||0) >= (le._t||0)) m.set(k, se); }
-      const merged = Array.from(m.values());
-      sv("ent_" + d, merged);
-      if(d === TODAY()) entries = merged;
-    }
-    if(serverData.history){ hist = {...hist, ...serverData.history}; sv("hist2", hist); }
-    if(serverData.receptar && serverData.receptar.length){
-      const mp = new Map(ls("saved_foods", []).map(f => [f.jidlo, f]));
-      for(const sf of serverData.receptar){ const lf = mp.get(sf.jidlo); if(!lf || (sf._t||0) >= (lf._t||0)) mp.set(sf.jidlo, sf); }
-      sv("saved_foods", Array.from(mp.values()));
-    }
-    if(serverData.weight_log && serverData.weight_log.length) sv("weight_log", serverData.weight_log);
-    if(serverData.aktivity && serverData.aktivity.length) sv("act_log", serverData.aktivity);
+    if(!skipConfirm && !confirm("Přepsat data v tomto zařízení daty ze serveru?\n\nJídla, váha, historie, recepty a vlastní potraviny v tomto zařízení se nahradí tím, co je na serveru. Co jsi tady zapsal a ještě se nenahrálo, se ztratí.")){ setSyncStatus(""); return; }
+    // vlastní potraviny a opravy databáze
+    sv("ean_db", Object.fromEntries((serverData.produkty||[]).filter(x=>x&&x.ean).map(x=>[x.ean,x])));
+    sv("db_upravy", Object.fromEntries((serverData.db_upravy||[]).filter(x=>x&&x.key).map(x=>[x.key,x])));
+    applyUserFoods();
+    // jídla: dny ze serveru nahradí místní; místní dny posledních 14 dní, které server nemá, se smažou
+    const srvDays = new Set(Object.keys(srvEnt).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)));
+    for(const d of recentDays(SYNC_DAYS)) if(!srvDays.has(d)){ localStorage.removeItem("ent_"+d); if(d===TODAY()) entries=[]; }
+    for(const d of srvDays){ const list=Array.isArray(srvEnt[d])?srvEnt[d]:[]; sv("ent_"+d, list); if(d===TODAY()) entries=list; }
+    hist = serverData.history || {}; sv("hist2", hist);
+    sv("saved_foods", serverData.receptar || []);
+    sv("weight_log", serverData.weight_log || []);
+    sv("act_log", serverData.aktivity || []);
+    autoRollover();
     if(hasProfile){
       const localUsername = localStorage.getItem("_sync_username") || username;
       const winningKey = serverData.profile.geminiKey || profile.geminiKey || "";
-      profile = { ...profile, ...serverData.profile, geminiKey: winningKey, geminiKeyTs: serverData.profile.geminiKeyTs || profile.geminiKeyTs || 0, backendUrl: BACKEND_URL, syncUsername: localUsername, _profileTs: (serverData.profile._profileTs || Date.now()) + 1 };
+      profile = { ...serverData.profile, geminiKey: winningKey, geminiKeyTs: serverData.profile.geminiKeyTs || profile.geminiKeyTs || 0, backendUrl: BACKEND_URL, syncUsername: localUsername, _profileTs: (serverData.profile._profileTs || Date.now()) };
       sv("prof2", profile);
       if(profile.fontSize) applyFontSize(profile.fontSize);
     }
+    localStorage.removeItem("_sync_fresh");
+    try{ _lastSyncHash = _stateHash(); }catch(_){}
     render();
     setTimeout(()=>{
       ["vyska","vaha","cilVaha","vek"].forEach(key=>{ const el=document.getElementById("prof-inp-"+key); if(el){el.value="";el.value=profile[key]||"";} });
@@ -2720,7 +2732,7 @@ async function forceDownload(){
     setSyncStatus("📥 Staženo · " + new Date().toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"}));
   } catch(e) {
     if(e.name==="AbortError"){
-      setToast("⚠️ Timeout – server nereaguje (Render se probouzí, zkus za 30s)");
+      setToast("⚠️ Server neodpověděl ani za minutu – zkus to znovu");
       setSyncStatus("⚠️ Timeout – zkus znovu za 30s");
     } else {
       setToast("❌ Stažení selhalo: " + e.message);
